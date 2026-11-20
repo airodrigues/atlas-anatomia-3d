@@ -56,10 +56,10 @@
   }
   .loading {
     font-size: 12px;
-    opacity: 0.65;
+    color: var(--texto-suave);
   }
   .error {
     font-size: 12px;
-    color: #ff8080;
+    color: #c0392b;
   }
 </style>

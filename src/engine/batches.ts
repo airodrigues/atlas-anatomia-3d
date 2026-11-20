@@ -25,7 +25,14 @@ export class BatchStore {
     private readonly scene: THREE.Scene,
     private readonly materials: MaterialFactory,
     private readonly registry: StructureRegistry,
+    /** Chamado para cada lote novo (ex.: marcar sombras). */
+    private readonly onBatch: (batch: THREE.BatchedMesh) => void = () => {},
   ) {}
+
+  /** Todos os lotes já criados. */
+  get all(): THREE.BatchedMesh[] {
+    return [...this.byLayer.values()].flat();
+  }
 
   get loadedCount(): number {
     return this.slots.size;
@@ -87,6 +94,7 @@ export class BatchStore {
     }
     this.byLayer.set(layer, [...(this.byLayer.get(layer) ?? []), batch]);
     this.scene.add(batch);
+    this.onBatch(batch);
   }
 
   setLayerVisible(layer: Layer, on: boolean): void {

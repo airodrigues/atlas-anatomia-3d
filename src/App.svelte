@@ -1,20 +1,56 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { createEngine, type Engine } from './engine/engine';
+  import { cssColor } from './engine/color-math';
+  import { resolveTheme, THEME_STORAGE_KEY, THEMES, type ThemeId } from './engine/themes';
   import LayerPanel from './ui/LayerPanel.svelte';
   import HoverLabel from './ui/HoverLabel.svelte';
   import DebugOverlay from './ui/DebugOverlay.svelte';
+  import ThemeToggle from './ui/ThemeToggle.svelte';
 
   let canvas: HTMLCanvasElement;
   let engine: Engine | null = $state(null);
   let error = $state('');
 
+  const stored = (): string | null => {
+    try {
+      return localStorage.getItem(THEME_STORAGE_KEY);
+    } catch {
+      return null;
+    }
+  };
+
+  /** Cores da interface vêm da ficha do tema, como variáveis CSS. */
+  function applyUiTheme(id: ThemeId): void {
+    const ui = THEMES[id].ui;
+    const root = document.documentElement;
+    root.dataset.tema = id;
+    root.style.setProperty('--texto', cssColor(ui.text));
+    root.style.setProperty('--texto-suave', cssColor(ui.textDim));
+    root.style.setProperty('--painel', cssColor(ui.panel, 0.92));
+    root.style.setProperty('--borda', cssColor(ui.panelBorder));
+    root.style.setProperty('--destaque', cssColor(ui.accent));
+    root.style.setProperty('--faixa-rodape', cssColor(ui.footerBand, 0.9));
+    root.style.setProperty('--fundo', cssColor(THEMES[id].background.bottom));
+  }
+
+  const initialTheme = resolveTheme(location.search, stored());
+  applyUiTheme(initialTheme);
+
   onMount(() => {
     let disposed = false;
-    createEngine(canvas, { forceWebGL: new URLSearchParams(location.search).has('webgl') }).then(
+    createEngine(canvas, { forceWebGL: new URLSearchParams(location.search).has('webgl'), theme: initialTheme }).then(
       (e) => {
-        if (disposed) e.dispose();
-        else engine = e;
+        if (disposed) return e.dispose();
+        e.onTheme((id) => {
+          applyUiTheme(id);
+          try {
+            localStorage.setItem(THEME_STORAGE_KEY, id);
+          } catch {
+            // sem armazenamento (janela privada): o tema só não é lembrado
+          }
+        });
+        engine = e;
       },
       (e) => (error = (e as Error).message),
     );
@@ -35,6 +71,7 @@
     <p>Iniciando…</p>
   {:else}
     <LayerPanel {engine} />
+    <ThemeToggle {engine} />
   {/if}
 </aside>
 
@@ -53,8 +90,8 @@
     margin: 0;
     height: 100%;
     overflow: hidden;
-    background: #05090f;
-    color: #d8eef5;
+    background: var(--fundo);
+    color: var(--texto);
     font-family: system-ui, sans-serif;
   }
   canvas {
@@ -69,8 +106,9 @@
     top: 16px;
     left: 16px;
     padding: 12px 16px;
-    background: rgba(8, 18, 28, 0.78);
-    border: 1px solid rgba(61, 232, 255, 0.25);
+    background: var(--painel);
+    color: var(--texto);
+    border: 1px solid var(--borda);
     border-radius: 10px;
     font-size: 14px;
     max-width: 280px;
@@ -80,17 +118,19 @@
     margin: 0 0 6px;
   }
   .error {
-    color: #ff8080;
+    color: #c0392b;
   }
   footer {
     position: fixed;
-    bottom: 10px;
-    left: 16px;
-    right: 16px;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 6px 16px;
     display: flex;
     justify-content: space-between;
     font-size: 12px;
-    opacity: 0.7;
+    background: var(--faixa-rodape);
+    color: var(--texto);
     pointer-events: none;
   }
 </style>

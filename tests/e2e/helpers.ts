@@ -16,10 +16,13 @@ export const atlas = <T = any>(page: Page, expr: string): Promise<T> =>
 
 type Clip = { x: number; y: number; width: number; height: number };
 
-/** Estatísticas de cor de um recorte da tela: luminância média (0–255) e nº de pixels ciano. */
-export async function pixelStats(page: Page, clip: Clip): Promise<{ luma: number; cyan: number }> {
+/**
+ * Estatísticas de cor de um recorte da tela: luminância média e máxima (0–255), cor média, nº de pixels ciano
+ * e nº de pixels perto de `near` (±tol por canal).
+ */
+export async function pixelStats(page: Page, clip: Clip, near?: [number, number, number], tol = 60): Promise<{ luma: number; maxLuma: number; cyan: number; near: number; mean: [number, number, number] }> {
   const png = (await page.screenshot({ clip })).toString('base64');
-  return page.evaluate(async (b64) => {
+  return page.evaluate(async ([b64, near, tol]) => {
     const img = new Image();
     img.src = 'data:image/png;base64,' + b64;
     await img.decode();
@@ -30,11 +33,46 @@ export async function pixelStats(page: Page, clip: Clip): Promise<{ luma: number
     g.drawImage(img, 0, 0);
     const d = g.getImageData(0, 0, c.width, c.height).data;
     let luma = 0;
+    let maxLuma = 0;
     let cyan = 0;
+    let nearCount = 0;
+    const mean: [number, number, number] = [0, 0, 0];
+    const n = d.length / 4;
     for (let i = 0; i < d.length; i += 4) {
-      luma += 0.2126 * d[i]! + 0.7152 * d[i + 1]! + 0.0722 * d[i + 2]!;
+      const l = 0.2126 * d[i]! + 0.7152 * d[i + 1]! + 0.0722 * d[i + 2]!;
+      luma += l;
+      maxLuma = Math.max(maxLuma, l);
+      mean[0] += d[i]! / n;
+      mean[1] += d[i + 1]! / n;
+      mean[2] += d[i + 2]! / n;
       if (d[i + 2]! > 180 && d[i + 1]! > 150 && d[i]! < 130) cyan++;
+      if (near && Math.abs(d[i]! - near[0]) <= tol && Math.abs(d[i + 1]! - near[1]) <= tol && Math.abs(d[i + 2]! - near[2]) <= tol) nearCount++;
     }
-    return { luma: luma / (d.length / 4), cyan };
-  }, png);
+    return { luma: luma / n, maxLuma, cyan, near: nearCount, mean };
+  }, [png, near ?? null, tol] as const);
 }
+
+/** Passa o mouse de verdade sobre a estrutura e espera ela virar o hover. */
+export async function hoverOn(page: Page, id: string, fy = 0.5): Promise<[number, number]> {
+  const [x, y] = await atlas<[number, number]>(page, `a.screenOf('${id}', ${fy})`);
+  await page.mouse.move(x - 3, y);
+  await page.mouse.move(x, y);
+  await page.waitForFunction((want) => (window as any).__atlas.hovered === want, id, { timeout: 5000 });
+  return [x, y];
+}
+
+/** Erros e avisos do console (ignora 404 e o aviso do powerPreference do Windows). */
+export function watchConsole(page: Page): string[] {
+  const out: string[] = [];
+  page.on('console', (m) => {
+    if ((m.type() === 'error' || m.type() === 'warning') && !/404|powerPreference/.test(m.text())) out.push(m.text().slice(0, 300));
+  });
+  page.on('pageerror', (e) => out.push('PAGEERROR ' + e.message.slice(0, 300)));
+  return out;
+}
+
+export const hexRgb = (hex: number): [number, number, number] => [(hex >> 16) & 255, (hex >> 8) & 255, hex & 255];
+
+/** Soma das diferenças absolutas da cor média (0–765) entre duas medições. */
+export const colorDelta = (a: { mean: [number, number, number] }, b: { mean: [number, number, number] }): number =>
+  Math.abs(a.mean[0] - b.mean[0]) + Math.abs(a.mean[1] - b.mean[1]) + Math.abs(a.mean[2] - b.mean[2]);

@@ -1,15 +1,14 @@
 import * as THREE from 'three/webgpu';
 import { batchIndirectIndex, color, float, int, ivec2, mix, mrt, textureLoad, userData, vec4 } from 'three/tsl';
 import type { Layer, Tissue } from '../../tools/pipeline/types.ts';
-import { SKIN_OPACITY, tissueColor } from './tissue-colors.ts';
+import type { ThemeUniforms } from './theme-uniforms.ts';
+import { tissueColor } from './tissue-colors.ts';
 
 /** Largura da textura de estado (1 texel por gid). */
 export const STATE_WIDTH = 128;
 /** Abaixo disto o material é "vidro": não grava id (o mouse o atravessa). */
 export const PICKABLE_OPACITY = 0.5;
 
-const HOVER_GLOW = 0xffb070;
-const NEIGHBOR_DIM = 0.75;
 
 type UniformFloat = { value: number };
 
@@ -18,6 +17,7 @@ export interface MaterialNodes {
   stateTexture: THREE.DataTexture;
   /** 0–1: quanto escurecer quem não está em destaque. */
   dim: UniformFloat & object;
+  theme: ThemeUniforms;
 }
 
 /**
@@ -26,7 +26,8 @@ export interface MaterialNodes {
  */
 export class MaterialFactory {
   private readonly cache = new Map<string, THREE.MeshPhysicalNodeMaterial>();
-  private readonly opacity = new Map<Layer, number>([['skin', SKIN_OPACITY]]);
+  /** Opacidades fixadas por camada (sem entrada: 1; a pele sem entrada usa o vidro do tema). */
+  private readonly opacity = new Map<Layer, number>();
 
   constructor(private readonly nodes: MaterialNodes) {}
 
@@ -57,11 +58,19 @@ export class MaterialFactory {
     return tissue === 'hair' ? 1 : (this.opacity.get(layer) ?? 1);
   }
 
+  /** Pele sem opacidade fixada = vidro do tema. */
+  private isThemeGlass(layer: Layer, tissue: Tissue): boolean {
+    return layer === 'skin' && tissue === 'skin' && !this.opacity.has(layer);
+  }
+
   private configure(mat: THREE.MeshPhysicalNodeMaterial, layer: Layer, tissue: Tissue): void {
-    const opacity = this.opacityOf(layer, tissue);
+    const U = this.nodes.theme;
+    const glass = this.isThemeGlass(layer, tissue);
+    const opacity = glass ? 0 : this.opacityOf(layer, tissue);
     const translucent = opacity < 1;
     mat.transparent = translucent;
-    mat.opacity = opacity;
+    mat.opacity = glass ? 1 : opacity;
+    mat.opacityNode = glass ? U.skinFacing : null;
     mat.depthWrite = !translucent;
     mat.side = translucent ? THREE.FrontSide : THREE.DoubleSide;
 
@@ -70,8 +79,9 @@ export class MaterialFactory {
     const amount = textureLoad(this.nodes.stateTexture, ivec2(int(gid.mod(STATE_WIDTH)), int(gid.div(STATE_WIDTH).floor()))).r;
     const dim = this.nodes.dim as never;
 
-    mat.colorNode = color(tissueColor(tissue)).mul(mix(float(1), float(NEIGHBOR_DIM), float(dim).mul(amount.oneMinus())));
-    const glow = color(HOVER_GLOW).mul(amount).mul(0.55);
+    const base = glass ? U.skinColor : color(tissueColor(tissue));
+    mat.colorNode = base.mul(mix(float(1), U.neighborDim, float(dim).mul(amount.oneMinus())));
+    const glow = U.glow.mul(amount).mul(U.glowStrength);
     mat.emissiveNode = glow;
     mat.mrtNode = mrt({
       // alfa 0 em material translúcido: não apaga o brilho de quem está atrás

@@ -15,6 +15,9 @@ import { ChunkLoader, type LayerProgress } from './loader.ts';
 import { MaterialFactory, STATE_WIDTH } from './materials.ts';
 import { StructureRegistry } from './registry.ts';
 import { createRenderer, type Backend } from './renderer.ts';
+import { createEnvironment } from './environment.ts';
+import { applyThemeUniforms, createThemeUniforms } from './theme-uniforms.ts';
+import { DEFAULT_THEME, THEMES, type ThemeId } from './themes.ts';
 
 export interface EngineStats {
   backend: Backend;
@@ -45,6 +48,9 @@ export interface Engine {
   onHover(cb: (s: Structure | null) => void): () => void;
   /** Destaca um conjunto de estruturas (grupos incluem todas as malhas descendentes). Vazio = limpar. */
   highlight(ids: string[]): void;
+  readonly theme: ThemeId;
+  setTheme(id: ThemeId): void;
+  onTheme(cb: (id: ThemeId) => void): () => void;
   stats(): EngineStats;
   dispose(): void;
 }
@@ -76,6 +82,9 @@ export interface AtlasTestHook {
   bench(frames: number): Promise<{ avgMs: number; p95Ms: number; fps: number; frames: number }>;
   /** Posiciona a câmera em órbita horizontal (graus; 0 = frente). */
   orbitTo(degrees: number): void;
+  theme: ThemeId;
+  setTheme(id: ThemeId): void;
+  setShadows(on: boolean): void;
 }
 
 declare global {
@@ -84,10 +93,12 @@ declare global {
   }
 }
 
-const TARGET = new THREE.Vector3(0, 0.88, 0);
-const DISTANCE = 2.9;
+const TARGET = new THREE.Vector3(0, 0.87, 0);
+const DISTANCE = 3.2;
+/** A câmera fica um pouco acima do centro, para a plataforma aparecer. */
+const CAMERA_Y = 1.0;
 
-export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL?: boolean } = {}): Promise<Engine> {
+export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL?: boolean; theme?: ThemeId } = {}): Promise<Engine> {
   const [manifest, structures] = await Promise.all([
     fetch('/data/manifest.json').then((r) => r.json() as Promise<Manifest>),
     fetch('/data/structures.json').then((r) => r.json() as Promise<Structure[]>),
@@ -96,23 +107,23 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
   const layers = new LayerState(manifest);
   const ctx = await createRenderer(canvas, opts);
   const { scene, camera, renderer } = ctx;
+  const U = createThemeUniforms();
+  let themeId: ThemeId = opts.theme ?? DEFAULT_THEME;
+  applyThemeUniforms(U, THEMES[themeId]);
+  const env = createEnvironment(ctx, U);
+  env.apply(THEMES[themeId]);
+
   ctx.pipeline.outputColorTransform = false; // tom e espaço de cor são aplicados dentro do pós (antes do FXAA)
-  ctx.pipeline.outputNode = buildPostFx(ctx.scenePass, {
-    outlineColor: new THREE.Color(0x3de8ff),
-    outlinePx: 2 * window.devicePixelRatio,
-    bloom: { strength: 0.7, radius: 0.5, threshold: 0 },
-  });
+  const post = buildPostFx(ctx.scenePass, U);
+  ctx.pipeline.outputNode = post.node;
+  const applyPostTheme = () => {
+    post.bloomPass.strength.value = THEMES[themeId].bloom.strength;
+    post.bloomPass.radius.value = THEMES[themeId].bloom.radius;
+    post.outlinePx.value = 2 * renderer.getPixelRatio();
+  };
+  applyPostTheme();
 
-  // Luz provisória (o visual definitivo é do Plano 3)
-  scene.add(new THREE.HemisphereLight(0xdfefff, 0x1a1410, 1.1));
-  const key = new THREE.DirectionalLight(0xffffff, 2.2);
-  key.position.set(1.5, 2.5, 2);
-  scene.add(key);
-  const rim = new THREE.DirectionalLight(0x3de8ff, 1.2);
-  rim.position.set(-2, 1.5, -2);
-  scene.add(rim);
-
-  camera.position.set(TARGET.x, TARGET.y, DISTANCE);
+  camera.position.set(TARGET.x, CAMERA_Y, DISTANCE);
   const controls = new OrbitControls(camera, canvas);
   controls.target.copy(TARGET);
   controls.enableDamping = true;
@@ -123,8 +134,8 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
   const stateTexture = new THREE.DataTexture(state, STATE_WIDTH, rows, THREE.RedFormat, THREE.UnsignedByteType);
   stateTexture.needsUpdate = true;
   const dim = uniform(0);
-  const materials = new MaterialFactory({ stateTexture, dim });
-  const store = new BatchStore(scene, materials, registry);
+  const materials = new MaterialFactory({ stateTexture, dim, theme: U });
+  const store = new BatchStore(scene, materials, registry, (batch) => env.setShadowFlags(batch));
 
   const gltfLoader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const fetchChunk = async (file: string): Promise<THREE.Mesh[]> => {
@@ -263,7 +274,10 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
   window.__atlas = hook;
   loader.start();
 
-  const onResize = () => ctx.resize();
+  const onResize = () => {
+    ctx.resize();
+    applyPostTheme();
+  };
   window.addEventListener('resize', onResize);
   const renderFrame = (dt: number) => {
     controls.update();
@@ -298,8 +312,21 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
   hook.stats = stats;
   hook.orbitTo = (degrees) => {
     const a = (degrees * Math.PI) / 180;
-    camera.position.set(TARGET.x + Math.sin(a) * DISTANCE, TARGET.y, TARGET.z + Math.cos(a) * DISTANCE);
+    camera.position.set(TARGET.x + Math.sin(a) * DISTANCE, CAMERA_Y, TARGET.z + Math.cos(a) * DISTANCE);
   };
+
+  const themeListeners = new Set<(id: ThemeId) => void>();
+  const setTheme = (id: ThemeId) => {
+    if (id === themeId) return;
+    themeId = id;
+    applyThemeUniforms(U, THEMES[id]);
+    env.apply(THEMES[id]);
+    applyPostTheme();
+    for (const cb of [...themeListeners]) cb(id);
+  };
+  Object.defineProperty(hook, 'theme', { get: () => themeId });
+  hook.setTheme = setTheme;
+  hook.setShadows = (on) => env.setShadows(on);
   hook.bench = async (frames) => {
     const device = (renderer.backend as { device?: { queue: { onSubmittedWorkDone(): Promise<void> } } }).device;
     const gpuDone = () => (device ? device.queue.onSubmittedWorkDone() : nextFrame());
@@ -309,14 +336,14 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     try {
       for (let i = 0; i < frames + 10; i++) {
         const angle = (i / frames) * Math.PI * 2;
-        camera.position.set(TARGET.x + Math.sin(angle) * DISTANCE, TARGET.y, TARGET.z + Math.cos(angle) * DISTANCE);
+        camera.position.set(TARGET.x + Math.sin(angle) * DISTANCE, CAMERA_Y, TARGET.z + Math.cos(angle) * DISTANCE);
         const t0 = performance.now();
         renderFrame(16);
         await gpuDone();
         if (i >= 10) times.push(performance.now() - t0); // 10 quadros de aquecimento
       }
     } finally {
-      camera.position.set(TARGET.x, TARGET.y, DISTANCE);
+      camera.position.set(TARGET.x, CAMERA_Y, DISTANCE);
       last = performance.now();
       renderer.setAnimationLoop(loop);
     }
@@ -336,6 +363,14 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     setLayerOpacity: (layer, opacity) => materials.setLayerOpacity(layer, opacity),
     highlight: (ids) => highlight.setTarget(ids.flatMap((id) => registry.meshGidsOf(id))),
     stats,
+    get theme() {
+      return themeId;
+    },
+    setTheme,
+    onTheme: (cb) => {
+      themeListeners.add(cb);
+      return () => themeListeners.delete(cb);
+    },
     onHover: (cb) => {
       hoverListeners.add(cb);
       return () => hoverListeners.delete(cb);

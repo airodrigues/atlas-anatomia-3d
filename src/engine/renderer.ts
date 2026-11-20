@@ -27,7 +27,6 @@ export async function createRenderer(canvas: HTMLCanvasElement, opts: { forceWeb
   const backend: Backend = (renderer.backend as { isWebGPUBackend?: boolean }).isWebGPUBackend ? 'webgpu' : 'webgl2';
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x05090f);
   const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 50);
 
   const scenePass = pass(scene, camera, { samples: 0 });

@@ -39,8 +39,9 @@
     pointer-events: none;
     padding: 8px 12px;
     max-width: 260px;
-    background: rgba(8, 18, 28, 0.86);
-    border: 1px solid rgba(61, 232, 255, 0.45);
+    background: var(--painel);
+    color: var(--texto);
+    border: 1px solid var(--borda);
     border-radius: 8px;
     display: flex;
     flex-direction: column;
@@ -49,6 +50,6 @@
   }
   span {
     font-size: 12px;
-    opacity: 0.7;
+    color: var(--texto-suave);
   }
 </style>

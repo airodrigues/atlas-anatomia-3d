@@ -7,7 +7,8 @@ export interface Theme {
   label: string;
   /** Fundo em gradiente vertical; `vignette` 0–1 escurece os cantos. */
   background: { top: number; bottom: number; vignette: number };
-  floor: { color: number; ring: number; roughness: number };
+  /** `glow`: quanto os anéis da plataforma emitem luz. */
+  floor: { color: number; ring: number; roughness: number; glow: number };
   /** Contorno da peça em destaque. */
   outline: number;
   /** Brilho da peça em destaque e sua intensidade. */
@@ -36,12 +37,12 @@ export const THEMES: Record<ThemeId, Theme> = {
     id: 'claro',
     label: 'Claro',
     background: { top: 0xc6d2dc, bottom: 0x94a6b6, vignette: 0.18 },
-    floor: { color: 0xd3dbe2, ring: 0x7fa9c2, roughness: 0.5 },
+    floor: { color: 0xaebbc6, ring: 0x5f8fae, roughness: 0.75, glow: 0.05 },
     outline: 0x004b78,
     glow: 0xff9a3d,
-    glowStrength: 0.45,
+    glowStrength: 0.9,
     neighborDim: 0.82,
-    bloom: { strength: 0.3, radius: 0.5 },
+    bloom: { strength: 0.45, radius: 0.5 },
     exposure: 0.8,
     envIntensity: 0.65,
     envBackground: 0x8d99a5,
@@ -63,7 +64,7 @@ export const THEMES: Record<ThemeId, Theme> = {
     id: 'escuro',
     label: 'Escuro',
     background: { top: 0x0c1a28, bottom: 0x04070c, vignette: 0.45 },
-    floor: { color: 0x0b1622, ring: 0x3de8ff, roughness: 0.35 },
+    floor: { color: 0x0b1622, ring: 0x3de8ff, roughness: 0.35, glow: 0.9 },
     outline: 0x3de8ff,
     glow: 0xffb070,
     glowStrength: 0.55,

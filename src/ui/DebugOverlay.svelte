@@ -58,18 +58,19 @@
     display: grid;
     grid-template-columns: auto auto;
     gap: 2px 14px;
-    background: rgba(8, 18, 28, 0.86);
-    border: 1px solid rgba(255, 181, 71, 0.45);
+    background: var(--painel);
+    color: var(--texto);
+    border: 1px solid var(--borda);
     border-radius: 8px;
     font: 12px ui-monospace, Consolas, monospace;
     pointer-events: none;
   }
   dt {
-    opacity: 0.65;
+    color: var(--texto-suave);
   }
   dd {
     margin: 0;
     text-align: right;
-    color: #ffb547;
+    color: var(--destaque);
   }
 </style>
