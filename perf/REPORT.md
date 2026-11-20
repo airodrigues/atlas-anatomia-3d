@@ -4,7 +4,7 @@ Gerado por `npm run bench` — Edge, WebGPU, todas as camadas ligadas, com conto
 
 ## 2560×1440, escala 1
 
-Medido em 2026-11-20T17:02:32.863Z.
+Medido em 2026-11-20T17:03:47.160Z.
 
 | Métrica | Valor | Referência |
 |---|---|---|
@@ -12,15 +12,15 @@ Medido em 2026-11-20T17:02:32.863Z.
 | Estruturas na tela | 3921 | — |
 | Triângulos por quadro | 9.273.033 | — |
 | Comandos de desenho | 3937 | (orçamento trocado por tempo de quadro) |
-| Quadro médio (giro de 360°, GPU sincronizada) | 6.61 ms | ≤ 16,7 ms |
-| Quadro p95 | 8.1 ms | base 8.2 ms |
-| FPS equivalente | 151 | ≥ 60 (meta 120) |
-| Leitura de detecção (média) | 8.76 ms | < 16 ms |
+| Quadro médio (giro de 360°, GPU sincronizada) | 6.86 ms | ≤ 16,7 ms |
+| Quadro p95 | 8.4 ms | base 8.2 ms |
+| FPS equivalente | 146 | ≥ 60 (meta 120) |
+| Leitura de detecção (média) | 9.23 ms | < 16 ms |
 | Passagens do mouse que acertaram uma estrutura | 50/50 | — |
 
 ## 3840×2160 (1920×1080 em escala 2)
 
-Medido em 2026-11-20T17:02:43.340Z.
+Medido em 2026-11-20T17:03:57.748Z.
 
 | Métrica | Valor | Referência |
 |---|---|---|
@@ -28,8 +28,8 @@ Medido em 2026-11-20T17:02:43.340Z.
 | Estruturas na tela | 3921 | — |
 | Triângulos por quadro | 9.273.033 | — |
 | Comandos de desenho | 3937 | (orçamento trocado por tempo de quadro) |
-| Quadro médio (giro de 360°, GPU sincronizada) | 7.11 ms | ≤ 16,7 ms |
-| Quadro p95 | 10 ms | base 8.1 ms |
-| FPS equivalente | 141 | ≥ 60 (meta 120) |
-| Leitura de detecção (média) | 12.05 ms | < 16 ms |
+| Quadro médio (giro de 360°, GPU sincronizada) | 6.85 ms | ≤ 16,7 ms |
+| Quadro p95 | 8.3 ms | base 8.1 ms |
+| FPS equivalente | 146 | ≥ 60 (meta 120) |
+| Leitura de detecção (média) | 11.4 ms | < 16 ms |
 | Passagens do mouse que acertaram uma estrutura | 50/50 | — |
