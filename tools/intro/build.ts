@@ -3,6 +3,7 @@
 //   humano.bin    — 250 mil pontos da pele do atlas (corpo masculino), quantizados (Uint16 × 3 por ponto)
 //   humano-f.bin  — o mesmo para o corpo feminino (a figura final é a do corpo que o atlas vai mostrar)
 //   manifest.json — caixa de cada figura humana e tamanhos das imagens
+//   (a música, musica.mp3, é recortada em seguida por tools/intro/cortar-musica.cjs; ver o comando "intro" em package.json)
 // Uso: npx tsx tools/intro/build.ts [--atlas <pasta do atlas>]
 //   A pele é lida de <pasta do atlas>/public/models/ (skin.lod0.glb e skin-female.lod0.glb) e o corpo de cada peça
 //   de <pasta do atlas>/public/data/structures.json; sem --atlas, a pasta atual.

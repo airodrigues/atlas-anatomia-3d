@@ -14,7 +14,7 @@
     "assets": "tsx tools/pipeline/run.ts",
     "content": "tsx tools/content/build.ts",
     "alvos": "tsx tools/content/alvos.ts",
-    "intro": "tsx tools/intro/build.ts",
+    "intro": "tsx tools/intro/build.ts && node tools/intro/cortar-musica.cjs arte/abertura/mountains-form-in-fire.mp3 public/intro/musica.mp3 100.25 72.3",
     "check": "svelte-check --tsconfig ./tsconfig.json && tsc --noEmit -p tsconfig.node.json"
   },
   "devDependencies": {

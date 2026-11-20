@@ -33,6 +33,7 @@
         simplificada. Por exemplo: foram muitas gerações de estrelas, não uma só, e os animais mostrados são representações, não espécies exatas.
       </li>
       <li>As figuras da célula e dos animais foram geradas por inteligência artificial para este atlas. A figura humana é feita a partir da pele do modelo do atlas.</li>
+      <li>Música: "Mountains Form in Fire", gerada por inteligência artificial para este atlas.</li>
     </ul>
     <p class="warn">{AVISO}</p>
     <button type="button" onclick={() => (open = false)}>Fechar</button>

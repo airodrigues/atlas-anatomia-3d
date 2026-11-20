@@ -410,3 +410,16 @@ Abertura do site: uma sequência de cerca de 70 s em partículas de luz, da nuve
 - Vídeo com som não pôde ser gravado (a ferramenta captura só imagem); a música foi avaliada só pela curva de volume, não ouvida por mim.
 
 - Testes: 23 de lógica da abertura (230 no total), 15 de navegador da abertura isolada e 13 da abertura dentro do atlas. Capturas em `docs/abertura/capturas/`.
+
+### Tema padrão: escuro (2026-11-20, pedido do dono)
+
+- Depois de ver a abertura entregar o atlas no tema escuro, o dono pediu: "deixa por padrão tema escuro […] eu achei até melhor, mesmo com a transição do clarão". Isso inverte a decisão do Plano 3 (claro como padrão).
+- `DEFAULT_THEME` passa a ser `escuro`. Quem já escolheu um tema continua com o seu (registro `atlas.tema`); `?tema=claro` e o botão do painel continuam valendo.
+- Os testes de navegador começam com `atlas.tema = claro` guardado (`playwright.config.ts`), porque quase todos foram escritos sobre o tema claro; o teste do tema padrão apaga esse registro.
+
+### Música da abertura (2026-11-20, decisão do dono)
+
+- A trilha passa a ser "Mountains Form in Fire", gerada pelo dono no Gemini depois de pedir os ajustes que eu tinha apontado na primeira faixa ("The Clockwork Horizon", que sai). Veredito dele, ouvindo na abertura: "eu gostei, pode deixar essa nova". Sobre a licença, ele informou que o Gemini disse que a música pode ser usada em site.
+- A faixa original fica em `arte/abertura/mountains-form-in-fire.mp3`; `npm run intro` recorta o trecho de 100,25 s a 172,5 s para `public/intro/musica.mp3`. O ápice e o acorde final da faixa estão a 48 s um do outro, o mesmo intervalo entre a explosão (20 s) e o clarão (68 s).
+- O volume acompanha a cena (`trackGain` em `src/intro/soundtrack.ts`): entra do silêncio em 3 s, fica pela metade até os 16 s e sobe até a explosão. A música termina sozinha durante a entrega; não há mais corte no clarão.
+- Medido no site: a música fica de 0,05 a 0,3 s atrás da animação, dentro da tolerância de 0,35 s. Eu não ouço: o encaixe foi julgado por mim pela curva de volume e pelo dono de ouvido.

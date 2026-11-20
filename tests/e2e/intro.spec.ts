@@ -205,7 +205,7 @@ test('som: sem arquivo de trilha não há botão; com trilha, o botão liga a m�
   await page.waitForTimeout(1500);
   const s = await page.evaluate(() => ({ som: (window as any).__intro.sound(), t: (window as any).__intro.info().t }));
   expect(s.som.paused).toBe(false);
-  expect(s.som.volume).toBeGreaterThan(0.5);
+  expect(s.som.volume).toBeGreaterThan(0.3); // nos primeiros atos a música toca contida (metade do volume cheio, que é 0,8)
   expect(Math.abs(s.som.time - s.t)).toBeLessThan(0.5); // a música entra no ponto em que a animação está
   await page.getByRole('button', { name: 'Pular' }).click();
   await expect(page.getByRole('button', { name: /som/ })).toHaveCount(0);
