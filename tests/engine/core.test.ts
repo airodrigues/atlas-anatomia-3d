@@ -66,3 +66,14 @@ test('hoverMatrix compõe com a matriz base (desquantização)', () => {
   const m = hoverMatrix(new Float32Array(16), base, [10, 0, 0], 2, [0, 0, 0]);
   expect(apply(m, [2, 0, 0])).toEqual([12, 0, 0]); // base leva a x=11; dobra a distância ao centro 10
 });
+
+test('gids do mesmo chunk + tecido são contíguos (um lote = uma faixa)', () => {
+  const a = { ...mesh('a'), chunk: 'organs', tissue: 'liver' as const };
+  const b = { ...mesh('b'), chunk: 'skin', tissue: 'skin' as const };
+  const c = { ...mesh('c'), chunk: 'organs', tissue: 'liver' as const };
+  const d = { ...mesh('d'), chunk: 'organs', tissue: 'gut' as const };
+  const r = new StructureRegistry([a, b, c, d]);
+  expect(Math.abs(r.gidOf('a') - r.gidOf('c'))).toBe(1);
+  expect(r.gidOf('a')).toBeLessThan(r.gidOf('c')); // ordem original preservada dentro da faixa
+  expect(new Set(['a', 'b', 'c', 'd'].map((id) => r.gidOf(id))).size).toBe(4);
+});

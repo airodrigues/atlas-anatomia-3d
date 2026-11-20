@@ -8,11 +8,22 @@ export class StructureRegistry {
   private readonly all = new Map<string, Structure>();
 
   constructor(structures: Structure[]) {
+    // Agrupa por (chunk, tecido) — cada lote do motor vira uma faixa contígua de gids —
+    // mantendo a ordem original dentro do grupo e a ordem de primeira aparição entre grupos.
+    const groups = new Map<string, Structure[]>();
     for (const s of structures) {
       this.all.set(s.id, s);
       if (s.isGroup) continue;
-      this.gidById.set(s.id, this.byGid.length);
-      this.byGid.push(s);
+      const key = `${s.chunk}|${s.tissue}`;
+      const list = groups.get(key);
+      if (list) list.push(s);
+      else groups.set(key, [s]);
+    }
+    for (const list of groups.values()) {
+      for (const s of list) {
+        this.gidById.set(s.id, this.byGid.length);
+        this.byGid.push(s);
+      }
     }
     if (this.count > MAX_GID) throw new Error(`Estruturas demais para o alvo de id: ${this.count} > ${MAX_GID}`);
   }
