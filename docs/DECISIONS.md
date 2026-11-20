@@ -226,3 +226,28 @@ Toda chave decidida · chave desconhecida, repetida ou que já tem ficha · term
 
 ### Segue adiado
 - Revisão dos nomes e das fichas por profissional de saúde; fichas para mais partes (meta do design: 250–300); sinônimos populares por peça.
+
+## Plano 6 — Mais fichas (2026-11-20)
+
+### O que ficou pronto
+- **279 fichas** (eram 78), dentro da meta de 250–300 do design, mais as 15 reservas por camada. Cinco lotes: órgãos e sentidos (41), coração, vasos e linfonodos (36 + 3 do piloto), sistema nervoso (39), ossos e articulações (38), músculos, bolsas, fáscias, unhas e cabelos (44).
+- **Cobertura das 3.921 peças:** as que caíam na ficha genérica da camada baixaram de **1.982 para 493**. Hoje 3.381 chegam a uma ficha específica (282 própria, 114 por regra de órgão, 2.985 por ancestral); 47 seguem isentas (planos de referência).
+- Sob o nome popular da ficha aparece o nome técnico em português do dicionário quando é diferente ("Apêndice" → "Apêndice vermiforme").
+
+### Decisões
+- **Dar conteúdo ≠ ser alvo do mouse.** Até aqui toda ficha virava também parte reconhecível: fichas de átrio, lobo ou ligamento "roubariam" o destaque de Coração, Cérebro e Joelho, e uma ficha de "Músculos da mão" faria um toque acender dezenas de peças. O campo opcional `alvoDoMouse: false` marca a ficha de **parte interna** ou de **conjunto amplo**: ela dá conteúdo, mas fora do foco o mouse continua destacando a parte maior (ou cada peça, se não houver uma). Dentro do foco a peça responde com a própria ficha — é a navegação em níveis que já existia.
+- **Os alvos do mouse só mudam de propósito.** `tests/content/alvos.json` guarda o retrato "parte reconhecível → nº de estruturas"; um teste compara a cada build. Dos 201 itens novos, só 4 são alvos novos, todos conjuntos pequenos e independentes: faringe, hipófise, paratireoides e pênis. Nenhum alvo anterior mudou.
+- **Ficha e dicionário convivem.** A regra "chave do dicionário que já tem ficha é erro" (Plano 5) foi retirada: ela obrigaria a apagar nomes já conferidos. O nome da ficha vence; o do dicionário vira o nome técnico.
+- **Escolha por reconhecimento, não por ganho de cobertura.** Entraram partes que um leigo procura (câmaras e valvas do coração, lobos do cérebro, ligamentos do joelho, tímpano, apêndice) e conjuntos que dão conteúdo pertinente às peças pequenas (flexores do antebraço, articulações da mão, discos). **Onde não havia um problema conhecido para citar com honestidade, não escrevi ficha** (por exemplo: corpo caloso, osso hioide, artéria radial, glândula seminal, veia cefálica); essas peças seguem herdando.
+- **Regra de redação verificada no build** (`lintWording`): nos problemas e sintomas não entram números, nem "mais comum / principal", nem orientação de tratamento. A regra pegou um item antigo ("Mais comum com o avanço da idade", no fêmur), reescrito.
+- **Sem estrutura própria no modelo:** quadríceps, tríceps sural, masseter e bíceps femoral só existem como peças separadas ou áreas de fixação; as fichas foram para os grupos que os contêm ("Músculos da frente da coxa (quadríceps)", "Músculos da panturrilha", "Músculos da mastigação", "Músculos de trás da coxa"). A valva mitral só tem um folheto modelado; a ficha diz "Valva mitral (folheto posterior)".
+- **Não adicionei fichas às artérias poplítea e tibiais**: não tinha problema próprio a citar, e isso mantém a herança "artéria dorsal do pé → artéria femoral" coberta por teste.
+
+### Limites
+- **Nenhuma ficha foi revisada por profissional de saúde** (`revisado: false` em todas). São 201 textos novos com afirmações médicas: o risco de erro cresceu junto com a cobertura.
+- Fiz uma releitura completa e ajustei três frases que afirmavam frequência ("o mais usado", "onde mais se formam"). Uma simplificação conhecida: "canelite" está na ficha dos músculos da frente da perna, embora a dor na canela de quem corre envolva também músculos de trás.
+- Alguns itens na lista de sintomas continuam sendo avisos ("Costuma não dar sintomas", "Melhora sozinha em alguns dias"); a decisão de separá-los num campo próprio segue com o dono.
+- A pele continua quase toda na ficha genérica (regiões do corpo não têm doença própria que valha uma ficha).
+
+### Números (Edge, WebGPU)
+- Testes: 163 de lógica/pipeline, 53 de navegador, build (página 59,5 kB + motor 1,0 MB). Desempenho sem mudança (só dados).
