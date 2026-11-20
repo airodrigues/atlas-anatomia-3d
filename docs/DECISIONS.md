@@ -163,7 +163,7 @@ Formato: data · decisão · motivo.
 - **Interface:** cartão de hover (nome, função, "um problema comum" com sintomas), painel de detalhes, trilha, créditos (com a Wikipédia), "Pele opaca".
 
 ### Decisões
-- **Só nome escrito à mão é mostrado como português.** As demais peças aparecem com o nome técnico em inglês e a marca "nome técnico em inglês". A tradução dos ~2.250 nomes é trabalho próprio, por sistema.
+- **Só nome escrito à mão é mostrado como português** (regra do Plano 4; o Plano 5 acrescentou o dicionário de nomes). As demais peças aparecem com o nome técnico em inglês e a marca "nome técnico em inglês". A tradução dos ~2.250 nomes é trabalho próprio, por sistema.
 - **Descrição automática só no painel**, marcada (Wikipédia, tradução automática, pode descrever a estrutura maior). Nunca no cartão.
 - **"Um problema comum"**, não "o principal risco": não há como afirmar aqui qual é o mais frequente. Sem números de prevalência e sem orientação de tratamento.
 - **Chave de conteúdo = nome-base**; esquerdo e direito compartilham a ficha. Chave que não existe nos dados reprova o build.
@@ -180,9 +180,43 @@ Formato: data · decisão · motivo.
 - Alguns itens listados como "sintomas" são avisos, não sintomas (ex.: "A ruptura é uma emergência", "Mais comum com o avanço da idade", "Costuma não dar sintomas"). Mantidos por serem úteis a um leigo; reescrever ou separar num campo próprio é decisão de conteúdo.
 
 ### Segue adiado
-- Tradução para pt-BR dos nomes das ~2.170 peças sem ficha; fichas para mais partes (meta do design: 250–300); revisão do conteúdo por profissional de saúde.
+- (Feito no Plano 5) Tradução para pt-BR dos nomes das peças sem ficha. Fichas para mais partes (meta do design: 250–300); revisão do conteúdo por profissional de saúde.
 - DOF real, opacidade das demais camadas, emendas da pele, peças longas que se deslocam ao acender, SSR, névoa volumétrica, LOD.
 
 ### Números finais do Plano 4 (Edge, WebGPU, tudo ligado)
 - 2560×1440: 6,5 ms/quadro (155 FPS), detecção 4,2 ms · 4K: 6,9 ms (146 FPS), detecção 8,2 ms.
 - Testes: 144 de lógica/pipeline, 51 de navegador, benchmark nas duas resoluções, build (página 59 kB + motor 1,0 MB).
+
+## Plano 5 — Nomes das peças em português (2026-11-20)
+
+### O que ficou pronto
+- **Todas as peças têm nome decidido:** 78 chaves com nome da ficha, **2.181 traduzidas** no dicionário (`content/pt-BR/nomes/*.json`, inclui 68 das três regras mecânicas) e **3 exceções** que ficam em inglês com motivo registrado (`_manter-em-ingles.json`): `?x` e `????????` (a fonte não traz nome) e `Frenula capsulae` (termo latino que não tive como conferir).
+- **Origem do nome em três estados:** `ficha` · `traduzido` (dicionário, sem revisão) · `ingles` (exceção, com a etiqueta "nome técnico em inglês"). Sob um nome traduzido, o cartão e o painel mostram "Em inglês: …" para conferência; o painel acrescenta "tradução não revisada".
+- **Áreas de fixação** (705 peças que compartilham o nome do músculo) aparecem como "Área de fixação: <músculo>". Antes mostravam o nome puro do músculo, em inglês.
+- **Trilha** encurta nomes longos com reticências (o nome inteiro fica na dica e no painel). **Créditos** citam a tradução.
+
+### Decisões
+- **Dicionário escrito à mão, um nome por linha.** Sem tradução palavra a palavra e sem os títulos em português do Z-Anatomy (medidos no Plano 4: ~43% errados). Regras automáticas só para `Intervertebral disc X-Y`, `Nucleus pulposus X-Y` e `Vertebra Xn`, em que a parte variável é um código.
+- **`structures.json` não muda:** `display` e `base` seguem em inglês (as regras de órgão, as descrições automáticas e os testes dependem deles). Os nomes vão em `content.json → names`, por nome-base.
+- **Nomenclatura:** Terminologia Anatômica usada no Brasil (fibular, hálux, tíreo-hióideo, mentual, piramidal para o *triquetrum*, bolsa para *bursa*, valva/válvula/cúspide). Quatro escolhas pensando no leigo: **"Cólon"** em vez de "colo"; **"medula espinhal"** (como na ficha); **"cintura escapular/pélvica"** em vez de "cíngulo"; **"Orelha interna (ouvido interno)"**. Parênteses de apoio em poucos casos: "(polegar)", "(hálux)", "(cristalino)", "(mitral)", "(tricúspide)", "(vesícula seminal)".
+- **Ligamentos do carpo:** formas usadas na cirurgia da mão no Brasil (escafolunar, lunopiramidal, radioescafocapitato, ulnopiramidal). É o subconjunto em que tenho menos segurança.
+- **Sulcos do córtex com rótulo abreviado na fonte** (`Lat_Fis-ant-Horizont`, `Sulcus interm_prim-Jensen`): são rótulos do atlas de Destrieux; traduzidos por extenso ("Sulco lateral (ramo horizontal do segmento anterior)").
+- **Lado:** o sufixo "(lado esquerdo/direito)" some quando o nome já diz o lado ("Artéria testicular direita").
+
+### Verificações automáticas (`npm run content` reprova o build)
+Toda chave decidida · chave desconhecida, repetida ou que já tem ficha · termo principal (`… artery` → "Artéria …", com número) · concordância inglês → português de lado, posição, profundidade, ordinais e códigos (`C3-C4`, `BVIII`, `M1`, `(VI)`) · lado ou posição que só existe no português · resíduo de inglês · gênero dos adjetivos junto ao termo principal · dois nomes em inglês com o mesmo nome em português. Uma dispensa registrada: "Concha nasal inferior" (sem "osso").
+
+**Limite:** essas verificações pegam deslize de digitação; não dizem se o termo está certo.
+
+### Medição externa (amostra sorteada com semente 20261120, estratificada por arquivo)
+- Comparação com os rótulos em português do Wikidata, só em itens de anatomia (com identificador FMA ou TA98) cujo nome em inglês é idêntico ao da fonte.
+- **1ª rodada:** amostra de 112 nomes; 40 buscas falharam por limite de taxa do Wikidata; 45 nomes acharam item de anatomia; **21 tinham rótulo em português**. Desses, **15 idênticos e 6 variantes válidas do mesmo termo** (ex.: "Artéria circunflexa da escápula" × "Artéria escapular circunflexa"; "Músculo braquial" × "músculo braquial anterior"; "Orelha interna" × "ouvido interno"; "Cartilagem aritenóidea" × "aritenoide"). **Nenhum erro.**
+- A amostra comparável é pequena (21) e o Wikidata cobre melhor os termos comuns do que os raros; não mede o subconjunto mais arriscado (ligamentos do carpo e do tarso, sulcos do córtex, bainhas e bolsas).
+- **Releitura própria:** 80 pares sorteados com outra semente, lidos um a um, sem erro encontrado. Da auto-revisão do conjunto saíram 5 correções ("espinotetal", "Sulco intermédio primeiro", dois nomes de orelha, "vesícula seminal") e 1 exceção.
+- **Não houve revisão por especialista.** A afirmação que se sustenta é: nenhum erro achado nas duas amostras; não "sem erros".
+
+### Números (Edge, WebGPU)
+- Testes: 156 de lógica/pipeline, 52 de navegador, benchmark nas duas resoluções, build (página 59,5 kB + motor 1,0 MB). Desempenho sem mudança (só texto).
+
+### Segue adiado
+- Revisão dos nomes e das fichas por profissional de saúde; fichas para mais partes (meta do design: 250–300); sinônimos populares por peça.
