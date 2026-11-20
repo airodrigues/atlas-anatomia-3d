@@ -18,7 +18,8 @@
     <button type="button" onclick={() => engine.home()}>Corpo</button>
     {#each path as id, i (id)}
       <span aria-hidden="true">›</span>
-      <button type="button" disabled={i === path.length - 1} onclick={() => engine.goTo(i)}>{displayName(engine, id).text}</button>
+      {@const name = displayName(engine, id).text}
+      <button type="button" class="level" title={name} disabled={i === path.length - 1} onclick={() => engine.goTo(i)}>{name}</button>
     {/each}
   </nav>
 {/if}
@@ -49,6 +50,14 @@
     color: var(--destaque);
     font: inherit;
     cursor: pointer;
+    flex: none;
+  }
+  /* nomes longos encolhem com reticências (o nome completo fica no painel e na dica) */
+  .level {
+    flex: 0 1 auto;
+    min-width: 3ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   button:disabled {
     color: var(--texto);
@@ -56,6 +65,7 @@
     cursor: default;
   }
   span {
+    flex: none;
     color: var(--texto-suave);
   }
 </style>

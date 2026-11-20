@@ -19,6 +19,7 @@
     <h3>Textos</h3>
     <ul>
       <li>Fichas (função, problemas comuns e sintomas): escritas para este atlas, ainda não revisadas por profissional de saúde.</li>
+      <li>Nomes das peças em português: traduzidos para este atlas a partir dos nomes técnicos em inglês do Z-Anatomy, ainda não revisados por especialista. O nome em inglês aparece junto para conferência.</li>
       <li>Descrições automáticas: Wikipédia, CC BY-SA, via Z-Anatomy, com tradução automática.</li>
     </ul>
     <p class="warn">{AVISO}</p>

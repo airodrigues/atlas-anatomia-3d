@@ -45,7 +45,7 @@
   "Transverse frontopolar gyrus and sulcus*": "Giro e sulco frontopolares transversos",
   "Superior parietal lobule": "Lóbulo parietal superior",
   "Intraparietal sulcus": "Sulco intraparietal",
-  "Sulcus interm_prim-Jensen": "Sulco intermédio primário (de Jensen)",
+  "Sulcus interm_prim-Jensen": "Sulco intermédio primeiro (de Jensen)",
   "Supramarginal gyrus": "Giro supramarginal",
   "Angular gyrus": "Giro angular",
   "Subparietal sulcus": "Sulco subparietal",
@@ -194,6 +194,6 @@
   "Medial vestibulospinal tract": "Trato vestibulospinal medial",
   "Posterolateral tract": "Trato posterolateral",
   "Rubrospinal tract": "Trato rubrospinal",
-  "Spinotectal tract": "Trato espinotectal",
+  "Spinotectal tract": "Trato espinotetal",
   "Tectospinal tract": "Trato tetospinal"
 }
