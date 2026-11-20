@@ -193,7 +193,6 @@ export function buildNames(structures: Structure[], entries: Map<string, Entry>,
 
   for (const [key, row] of src.dict) {
     if (!bases.has(key)) problems.push(`${row.en} (${row.file}): não corresponde a nenhuma estrutura`);
-    else if (entries.has(key)) problems.push(`${row.en} (${row.file}): já tem ficha; o nome vem da ficha`);
     if (src.keep.has(key)) problems.push(`${row.en}: está no dicionário e nas exceções`);
     problems.push(...lintName(row.en, row.pt));
   }
@@ -206,9 +205,10 @@ export function buildNames(structures: Structure[], entries: Map<string, Entry>,
   const pending: string[] = [];
   const kept: string[] = [];
   for (const [key, base] of bases) {
-    if (entries.has(key)) continue;
+    // ficha e dicionário convivem: a ficha dá o nome exibido; o do dicionário fica como nome técnico em português
     const pt = src.dict.get(key)?.pt ?? patternName(base);
     if (pt) names[key] = pt;
+    else if (entries.has(key)) continue;
     else if (src.keep.has(key)) kept.push(key);
     else pending.push(base);
   }

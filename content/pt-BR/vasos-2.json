@@ -1,0 +1,11 @@
+[
+  {
+    "key": "axillary-artery", "nome": "Artéria axilar", "alvoDoMouse": false,
+    "funcao": "Leva o sangue do tórax para o braço, passando pela axila.",
+    "oQueFaz": "É a continuação da artéria subclávia. Na axila ela solta ramos para o ombro e a parede do tórax e, ao entrar no braço, passa a se chamar artéria braquial.",
+    "problemas": [
+      { "nome": "Lesão em fraturas ou luxações do ombro", "sintomas": ["Braço frio e pálido", "Pulso fraco no punho", "Dor forte e inchaço no ombro"] }
+    ],
+    "revisado": false
+  }
+]

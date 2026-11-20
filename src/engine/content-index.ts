@@ -7,6 +7,8 @@ export interface Entry {
   oQueFaz: string;
   problemas: { nome: string; sintomas: string[] }[];
   curiosidade?: string;
+  /** `false` = parte interna ou conjunto amplo: dá conteúdo, mas não é alvo do mouse fora do foco. */
+  alvoDoMouse?: boolean;
   revisado: boolean;
 }
 
@@ -29,6 +31,8 @@ export const ATTACHMENT_PREFIX = 'Área de fixação: ';
 export interface Info {
   /** Ficha própria da estrutura (escrita à mão). */
   own: Entry | null;
+  /** Nome técnico a mostrar sob o nome da ficha: o da própria ficha, senão o do dicionário quando difere do nome. */
+  tecnico: string | null;
   /** Ficha que responde por ela quando não tem a própria (órgão, ancestral ou reserva da camada). */
   inherited: Entry | null;
   via: Via;
@@ -46,12 +50,15 @@ export class ContentIndex {
 
   info(id: string): Info {
     const row = this.json.ids[id];
-    if (!row) return { own: null, inherited: null, via: 'isenta', landmark: null, description: null };
+    if (!row) return { own: null, tecnico: null, inherited: null, via: 'isenta', landmark: null, description: null };
     const [ownKey, inheritKey, via, landmark] = row;
     const own = ownKey ? (this.json.entries[ownKey] ?? null) : null;
     const key = this.baseKeyOf(id);
+    const dict = key ? this.json.names?.[key] : undefined;
+    const tecnico = own ? (own.nomeTecnico ?? (dict && dict.toLowerCase() !== own.nome.toLowerCase() ? dict : null)) : null;
     return {
       own,
+      tecnico,
       inherited: own ? null : (this.json.entries[inheritKey] ?? null),
       via,
       landmark,

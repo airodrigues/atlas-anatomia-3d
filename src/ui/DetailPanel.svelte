@@ -28,7 +28,7 @@
     {#if name.tecnico}<p class="tech" data-testid="nome-ingles">{ROTULO_INGLES}: {name.tecnico} · tradução não revisada</p>{/if}
 
     {#if info.own}
-      {#if info.own.nomeTecnico}<p class="tech">{info.own.nomeTecnico}</p>{/if}
+      {#if info.tecnico}<p class="tech" data-testid="nome-tecnico">{info.tecnico}</p>{/if}
       <p class="lead">{info.own.funcao}</p>
       <p>{info.own.oQueFaz}</p>
     {:else if info.via === 'isenta'}

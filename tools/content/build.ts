@@ -8,7 +8,7 @@ import { PUBLIC_DATA_DIR, ROOT, VENDOR_DIR } from '../pipeline/config.ts';
 import type { Structure } from '../pipeline/types.ts';
 import { buildNames, loadNames, type NameSources } from './names.ts';
 import { resolveContent, type Via } from './resolve.ts';
-import { baseKey, validateEntry, type Entry } from './schema.ts';
+import { baseKey, lintWording, validateEntry, type Entry } from './schema.ts';
 
 export const CONTENT_DIR = join(ROOT, 'content', 'pt-BR');
 const DEFINITIONS_DIR = join(VENDOR_DIR, 'Z-Anatomy PC', 'Assets', 'Definitions');
@@ -51,7 +51,7 @@ export function autoDescription(text: string): string | null {
 }
 
 export function buildContent(structures: Structure[], entries: Map<string, Entry>, nameSources?: NameSources): ContentJson {
-  const problems = [...entries.values()].flatMap(validateEntry);
+  const problems = [...entries.values()].flatMap((e) => [...validateEntry(e), ...lintWording(e)]);
   const known = new Set(structures.filter((s) => !s.attachment).map(baseKey));
   for (const k of entries.keys()) if (!k.startsWith('@') && !known.has(k)) problems.push(`${k}: nenhuma estrutura tem este nome-base`);
   if (problems.length) throw new Error('Fichas inválidas:\n' + problems.join('\n'));

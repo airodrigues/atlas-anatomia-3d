@@ -12,8 +12,35 @@ export interface Entry {
   /** O primeiro aparece no cartão de hover como "um problema comum". */
   problemas: { nome: string; sintomas: string[] }[];
   curiosidade?: string;
+  /**
+   * `false` = ficha de parte interna (átrio, lobo, ligamento) ou de conjunto amplo (músculos da mão):
+   * dá conteúdo, mas fora do foco o mouse continua destacando a parte maior — ou cada peça, se não houver uma.
+   */
+  alvoDoMouse?: boolean;
   /** Sempre false até revisão por profissional de saúde. */
   revisado: boolean;
+}
+
+const hasDigit = /\d|%/;
+const RANKING = /\bmais comu(m|ns)\b|\bmais frequentes?\b|\bprincipa(l|is)\b/i;
+const TREATMENT = /\b(tratamento|trata-se com|rem[eé]dios?|medicamentos?|tome|tomar|dose|cirurgia resolve|antibi[oó]tico|anti-inflamat[oó]rio)\b/i;
+
+/**
+ * Regras de redação das fichas: nos problemas e na função não há números (prevalência não é verificável aqui),
+ * nem "mais comum / principal", nem orientação de tratamento. Devolve os defeitos (vazio = passa).
+ */
+export function lintWording(e: Entry): string[] {
+  const out: string[] = [];
+  const bad = (msg: string, text: string) => out.push(`${e.key}: ${msg} — "${text}"`);
+  const strict = [...e.problemas.flatMap((p) => [p.nome, ...p.sintomas])];
+  for (const t of strict) {
+    if (hasDigit.test(t)) bad('número em problema ou sintoma', t);
+    if (RANKING.test(t)) bad('"mais comum/principal" em problema ou sintoma', t);
+    if (TREATMENT.test(t)) bad('orientação de tratamento', t);
+  }
+  if (RANKING.test(e.funcao) && /risco|problema|doença|causa/i.test(e.funcao)) bad('"principal/mais comum" ligado a risco ou doença na função', e.funcao);
+  for (const t of [e.funcao, e.oQueFaz]) if (TREATMENT.test(t)) bad('orientação de tratamento', t);
+  return out;
 }
 
 export const LIMITS = { funcao: 160, oQueFaz: 420, problemas: [1, 6], sintomas: [2, 4] } as const;
@@ -44,6 +71,7 @@ export function validateEntry(e: unknown): string[] {
       } else if (!p.sintomas.every(isText)) bad(`sintoma vazio em "${p.nome}"`);
     }
   }
+  if (x.alvoDoMouse !== undefined && typeof x.alvoDoMouse !== 'boolean') bad('alvoDoMouse deve ser true ou false');
   if (x.revisado !== false) bad('revisado deve ser false (não houve revisão por profissional de saúde)');
   return errors;
 }

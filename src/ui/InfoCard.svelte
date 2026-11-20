@@ -42,7 +42,7 @@
     {#if name.ingles}<span class="tag" data-testid="tag-ingles">{TAG_INGLES}</span>{/if}
     {#if name.tecnico}<p class="tech" data-testid="nome-ingles">{ROTULO_INGLES}: {name.tecnico}</p>{/if}
     {#if info.own}
-      {#if info.own.nomeTecnico}<p class="tech">{info.own.nomeTecnico}</p>{/if}
+      {#if info.tecnico}<p class="tech" data-testid="nome-tecnico">{info.tecnico}</p>{/if}
       <p>{info.own.funcao}</p>
     {:else}
       <p class="dim">{LAYER_LABELS[hovered.layer]}</p>

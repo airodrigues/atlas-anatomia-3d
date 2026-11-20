@@ -49,6 +49,15 @@ export function resolveContent(structures: Structure[], entries: Map<string, Ent
     return chain;
   };
 
+  /**
+   * Alvo do mouse: estrutura com ficha própria que não foi marcada como parte interna ou conjunto amplo.
+   * Uma ficha com `alvoDoMouse: false` dá conteúdo, mas não muda o que acende fora do foco.
+   */
+  const isTarget = (s: Structure): boolean => {
+    const k = ownKey(s);
+    return !!k && entries.get(k)!.alvoDoMouse !== false;
+  };
+
   const out = new Map<string, Resolved>();
   for (const s of structures) {
     if (s.layer === EXEMPT_LAYER) {
@@ -58,11 +67,11 @@ export function resolveContent(structures: Structure[], entries: Map<string, Ent
     const own = ownKey(s);
     const chain = ancestors(s);
     const nearest = chain.find((a) => ownKey(a));
-    // parte reconhecível: em camadas de ramos, a subida para no primeiro ancestral que é malha sem ficha
+    // parte reconhecível: em camadas de ramos, a subida para no primeiro ancestral que é malha (sem ser alvo)
     let part: Structure | undefined;
     if (BRANCH_LAYERS.has(s.layer)) {
       for (const a of chain) {
-        if (ownKey(a)) {
+        if (isTarget(a)) {
           // o caminho até aqui só passou por grupos; o dono também precisa ser um grupo
           // (se for uma malha, a peça é um ramo dela, não uma parte)
           part = a.isGroup ? a : undefined;
@@ -70,8 +79,8 @@ export function resolveContent(structures: Structure[], entries: Map<string, Ent
         }
         if (!a.isGroup) break;
       }
-    } else part = nearest;
-    const landmark = own ? s.id : (part?.id ?? null);
+    } else part = chain.find(isTarget);
+    const landmark = own && isTarget(s) ? s.id : (part?.id ?? null);
 
     if (own) {
       out.set(s.id, { own, inherit: own, via: 'propria', landmark });

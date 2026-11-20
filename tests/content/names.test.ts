@@ -92,7 +92,7 @@ test('resolução: ficha tem prioridade; dicionário, regra e exceção decidem 
   expect(r.kept).toEqual(['x']);
 });
 
-test('resolução: chave desconhecida, chave que já tem ficha, exceção duplicada e nomes iguais são erros', () => {
+test('resolução: chave desconhecida, exceção duplicada e nomes iguais são erros', () => {
   const structures = [st('Liver', 'organs'), st('Facial artery', 'arteries'), st('Facial vein', 'veins')];
   const entries = new Map([['liver', entry('liver', 'Fígado')]]);
   const r = buildNames(
@@ -101,7 +101,6 @@ test('resolução: chave desconhecida, chave que já tem ficha, exceção duplic
     sources({ Liver: 'Fígado', 'Facial artery': 'Artéria facial', 'Facial vein': 'Artéria facial', 'Nasal artery': 'Artéria nasal' }, { 'Facial artery': 'teste' }),
   );
   const all = r.problems.join('\n');
-  expect(all).toMatch(/Liver.*já tem ficha/);
   expect(all).toMatch(/Nasal artery.*nenhuma estrutura/);
   expect(all).toMatch(/Facial artery.*dicionário e nas exceções/);
   expect(all).toMatch(/mesmo nome em português/);

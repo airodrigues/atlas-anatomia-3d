@@ -1,0 +1,12 @@
+[
+  {
+    "key": "muscles-of-hand", "nome": "Músculos da mão", "alvoDoMouse": false,
+    "funcao": "Fazem os movimentos finos dos dedos, como escrever, abotoar e segurar objetos pequenos.",
+    "oQueFaz": "São músculos pequenos que ficam na própria mão: os da base do polegar, os da base do dedo mínimo e os que ficam entre os ossos. Trabalham junto com os músculos do antebraço, que dão a força.",
+    "problemas": [
+      { "nome": "Perda de força por compressão de nervo no punho ou no cotovelo", "sintomas": ["Dificuldade para segurar objetos pequenos", "Formigamento nos dedos", "Mão mais fina na base do polegar"] },
+      { "nome": "Cãibra de quem escreve ou digita muito", "sintomas": ["Dor ao repetir o movimento", "Dedos que travam", "Cansaço na mão"] }
+    ],
+    "revisado": false
+  }
+]
