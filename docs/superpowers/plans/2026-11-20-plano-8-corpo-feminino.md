@@ -17,7 +17,7 @@ Fonte: HRA 3D Reference Object Library (HuBMAP), Visible Human Female, CC BY 4.0
 
 ### 1. Pipeline: sistema `female` (sem Blender)
 - `tools/pipeline/female/table.ts`: tabela escrita à mão — peça da HRA → nome no padrão do Z-Anatomy, pai, camada, tecido, grupo de encaixe, teto de triângulos; o que entra e o que fica de fora (paredes do útero sobrepostas, óstios).
-- `tools/pipeline/female/geometry.ts`: funções puras e testadas — mapa de alturas, assentar (mamas), relaxar com borda fixa (fechamento da pele), recorte por plano (uretra curta a partir da nossa), solda e normais.
+- `tools/pipeline/female/geometry.ts`: funções puras e testadas — mapa de alturas, assentar (mamas), preencher um buraco por difusão e malha de grade (fechamento da pele), tubo reto (uretra), solda e normais. O plano original previa relaxar a malha masculina e recortar a uretra masculina; as duas ideias foram descartadas na execução (ver `docs/DECISIONS.md`, que vale sobre este plano).
 - `tools/pipeline/female/build.ts`: lê os GLB, aplica encaixe, simplifica, gera `build/raw/female.glb` + `female.nodes.json` no formato `RawNode`. `buildStructures` e `optimizeAll` seguem sem mudança de lógica.
 - `Structure.sex?: 'f' | 'm'`: sistema `female` → `f`; genital masculino, uretra, vasos do pênis e testiculares, região urogenital da pele → `m`.
 - Chunks próprios (`organs-female`, `skin-female`) com `sex` no manifesto; contagem esperada e validação atualizadas; licença CC BY 4.0 e crédito por peça.
@@ -38,6 +38,10 @@ Fonte: HRA 3D Reference Object Library (HuBMAP), Visible Human Female, CC BY 4.0
 ### 4. Verificação e registro
 - Testes de lógica novos em cada etapa; testes de navegador: troca de corpo, hover e foco no útero e na mama, peças masculinas fora do alcance no feminino, foco → voltar sem reexibir, modo masculino sem baixar o chunk feminino.
 - Capturas em `docs/visual/plano8-*.png`; decisões em `docs/DECISIONS.md`.
+
+## Acrescentado na execução
+- Janela de corte no foco (o útero ficava escondido atrás do intestino): ver `docs/DECISIONS.md`.
+- Vasos pudendos externos e ramo genital do nervo genitofemoral marcados como só do corpo masculino.
 
 ## Limites a declarar no site
 - O corpo-base é masculino (bacia, silhueta, músculos); os órgãos femininos vêm de outro corpo e a posição é aproximada.

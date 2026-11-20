@@ -154,3 +154,42 @@ test('botão direito não entra em foco; o controle não cobre os painéis', asy
   expect(control.y).toBeGreaterThanOrEqual(0);
   expect(control.y + control.height).toBeLessThanOrEqual(768 - 28); // acima do rodapé
 });
+
+/** Tempo (ms) entre um comando e a câmera começar a se mexer, medido dentro da página. */
+const lagOf = (page: Page, command: string) =>
+  page.evaluate(`(async () => {
+    const a = window.__atlas;
+    const before = JSON.stringify(a.camera().position);
+    const t0 = performance.now();
+    ${command};
+    return await new Promise((done) => {
+      const tick = () => {
+        if (JSON.stringify(a.camera().position) !== before) done(Math.round(performance.now() - t0));
+        else if (performance.now() - t0 > 4000) done(4000);
+        else requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  })()`) as Promise<number>;
+
+test('entrar numa parte não trava a imagem, nem depois de trocar de modo ou de deixar a pele opaca', async ({ page }) => {
+  await open(page);
+  expect(await lagOf(page, `a.focus('heart')`)).toBeLessThan(400);
+  await atlas(page, 'a.home()');
+  await settle(page);
+
+  await atlas(page, `a.setMode('atlas')`);
+  await ready(page);
+  expect(await lagOf(page, `a.focus('liver')`)).toBeLessThan(400);
+  await atlas(page, 'a.home()');
+  await settle(page);
+  await atlas(page, `a.setMode('realista')`);
+  await ready(page);
+  expect(await lagOf(page, `a.focus('heart')`)).toBeLessThan(400);
+  await atlas(page, 'a.home()');
+  await settle(page);
+
+  await page.getByText('Pele opaca').click();
+  await ready(page);
+  expect(await lagOf(page, `a.focus('stomach')`)).toBeLessThan(400);
+});

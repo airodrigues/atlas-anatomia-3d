@@ -218,11 +218,13 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
   const materials = new MaterialFactory({ stateTexture, dim, theme: U, focusTexture, focusK, cut });
   const store = new BatchStore(scene, materials, registry, (batch) => env.setShadowFlags(batch));
   /** Opacidade de camada (null = padrão): muda o material e quem projeta/recebe sombra. */
+  let rewarm = () => {};
   const setLayerOpacity = (layer: Layer, opacity: number | null) => {
     if (opacity === null) materials.clearLayerOpacity(layer);
     else materials.setLayerOpacity(layer, opacity);
     for (const batch of store.all) env.setShadowFlags(batch);
     env.invalidateShadows();
+    rewarm();
   };
 
 
@@ -555,7 +557,8 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     void loader
       .whenIdle()
       .then(async () => {
-        if (nav.current || store.all.length === warmedBatches) return;
+        // dentro de uma parte com a janela aberta não dá para preparar a outra versão sem piscar a imagem
+        if (cut.radius.value > 0 || store.all.length === warmedBatches) return;
         const count = store.all.length;
         store.setCut(true);
         env.invalidateShadows(); // a passada de sombra também tem a sua versão de cada material
@@ -577,6 +580,11 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     if (on) warmCut();
   });
   layers.onBody(warmCut);
+  /** Trocar de modo ou de opacidade refaz os materiais: as versões fora da tela precisam ser preparadas de novo. */
+  rewarm = () => {
+    warmedBatches = 0;
+    warmCut();
+  };
   Object.defineProperty(hook, 'warm', { get: () => warmPending === 0 });
 
   const onResize = () => {
@@ -667,6 +675,7 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     materials.setMode(mode);
     for (const batch of store.all) env.setShadowFlags(batch);
     env.invalidateShadows();
+    rewarm();
     for (const cb of [...modeListeners]) cb(mode);
   };
   Object.defineProperty(hook, 'mode', { get: () => viewMode });
