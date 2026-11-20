@@ -98,6 +98,13 @@ export class BatchStore {
     return this.slots.get(gid)!.base;
   }
 
+  /** Matriz atual da instância (para testes/inspeção). */
+  currentMatrix(gid: number): number[] {
+    const slot = this.slots.get(gid)!;
+    slot.batch.getMatrixAt(slot.instance, _m);
+    return _m.toArray();
+  }
+
   setMatrix(gid: number, elements: ArrayLike<number>): void {
     const slot = this.slots.get(gid);
     if (slot) slot.batch.setMatrixAt(slot.instance, _m.fromArray(elements as number[]));

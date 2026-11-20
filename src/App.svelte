@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import { createEngine, type Engine } from './engine/engine';
   import LayerPanel from './ui/LayerPanel.svelte';
+  import HoverLabel from './ui/HoverLabel.svelte';
 
   let canvas: HTMLCanvasElement;
   let engine: Engine | null = $state(null);
@@ -35,6 +36,10 @@
     <LayerPanel {engine} />
   {/if}
 </aside>
+
+{#if engine}
+  <HoverLabel {engine} />
+{/if}
 
 <footer>
   <span>Conteúdo educativo. Não substitui avaliação médica.</span>

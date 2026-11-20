@@ -46,3 +46,22 @@ test('o mouse atravessa a pele de vidro e acerta as estruturas', async ({ page }
   const skin = await pickId('body-of-sternum');
   expect(await atlas(page, `a.layerOf('${skin}')`)).toBe('skin');
 });
+
+test('passar o mouse aumenta e acende a peça, e mostra o nome', async ({ page }) => {
+  await page.goto('/');
+  await ready(page);
+  const [x, y] = await atlas<[number, number]>(page, `a.screenOf('liver', 0.3)`);
+  const id = await atlas<string>(page, `a.pickAt(${x}, ${y})`);
+  expect(id).toBeTruthy();
+  const clip = { x: x - 10, y: y - 10, width: 20, height: 20 };
+  const before = (await pixelStats(page, clip)).luma;
+  await page.mouse.move(x - 3, y);
+  await page.mouse.move(x, y);
+  await page.waitForFunction((want) => (window as any).__atlas.hovered === want, id, { timeout: 5000 });
+  await page.waitForTimeout(400);
+  expect((await pixelStats(page, clip)).luma).toBeGreaterThan(before + 8); // acendeu
+  const display = await atlas<string>(page, `a.displayOf('${id}')`);
+  await expect(page.getByTestId('hover-label')).toContainText(display);
+  // a peça cresceu: a matriz da instância não é mais a base
+  expect(await atlas<number>(page, `a.scaleOf('${id}')`)).toBeGreaterThan(1.04);
+});

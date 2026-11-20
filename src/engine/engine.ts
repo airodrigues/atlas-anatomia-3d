@@ -6,6 +6,7 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import { ALL_LAYERS, type Layer, type Manifest, type Structure } from '../../tools/pipeline/types.ts';
 import { BatchStore } from './batches.ts';
 import { decodeGid } from './ids.ts';
+import { HighlightController } from './highlight.ts';
 import { Picker } from './picking.ts';
 import { LayerState } from './layers.ts';
 import { ChunkLoader, type LayerProgress } from './loader.ts';
@@ -26,6 +27,8 @@ export interface Engine {
   setLayerOpacity(layer: Layer, opacity: number): void;
   /** Avisa quando a estrutura sob o cursor muda (null = nenhuma). */
   onHover(cb: (s: Structure | null) => void): () => void;
+  /** Destaca um conjunto de estruturas (grupos incluem todas as malhas descendentes). Vazio = limpar. */
+  highlight(ids: string[]): void;
   dispose(): void;
 }
 
@@ -43,6 +46,9 @@ export interface AtlasTestHook {
   /** Projeção em CSS de um ponto da bbox da estrutura (fy: 0 = base, 1 = topo). */
   screenOf(id: string, fy?: number): [number, number];
   layerOf(id: string): Layer | null;
+  displayOf(id: string): string;
+  /** Fator de escala atual da instância em relação à matriz base. */
+  scaleOf(id: string): number;
   setLayerOpacity(layer: Layer, opacity: number): void;
 }
 
@@ -123,6 +129,20 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     return [Math.floor(((cssX - r.left) / r.width) * rt.width), Math.floor(((cssY - r.top) / r.height) * rt.height)];
   };
 
+  const highlight = new HighlightController({
+    bboxOf: (gids) => registry.bboxOf(gids),
+    state,
+    markStateDirty: () => {
+      stateTexture.needsUpdate = true;
+    },
+    setMatrix: (gid, m) => store.setMatrix(gid, m),
+    baseMatrix: (gid) => store.baseMatrix(gid),
+    isLoaded: (gid) => store.isLoaded(gid),
+    setDim: (v) => {
+      dim.value = v;
+    },
+  });
+
   const picker = new Picker(readGid);
   const hoverListeners = new Set<(s: Structure | null) => void>();
   let hoveredGid = 0;
@@ -131,6 +151,7 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     const next = s && layers.isOn(s.layer) ? gid : 0;
     if (next === hoveredGid) return;
     hoveredGid = next;
+    highlight.setTarget(next ? [next] : []); // por peça; partes reconhecíveis (conjuntos) vêm no Plano 4
     for (const cb of [...hoverListeners]) cb(registry.get(next) ?? null);
   };
   picker.onResult(setHovered);
@@ -178,6 +199,8 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
       return [r.left + (_v.x * 0.5 + 0.5) * r.width, r.top + (1 - (_v.y * 0.5 + 0.5)) * r.height];
     },
     layerOf: (id) => registry.byId(id)?.layer ?? null,
+    displayOf: (id) => registry.byId(id)?.display ?? '',
+    scaleOf: (id) => store.currentMatrix(registry.gidOf(id))[0]! / store.baseMatrix(registry.gidOf(id))[0]!,
     setLayerOpacity: (layer, opacity) => materials.setLayerOpacity(layer, opacity),
   };
   window.__atlas = hook;
@@ -185,8 +208,13 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
 
   const onResize = () => ctx.resize();
   window.addEventListener('resize', onResize);
+  let last = performance.now();
   renderer.setAnimationLoop(() => {
+    const now = performance.now();
+    const dt = Math.min(100, now - last);
+    last = now;
     controls.update();
+    highlight.update(dt, [camera.position.x, camera.position.y, camera.position.z]);
     ctx.render();
     picker.update();
   });
@@ -199,6 +227,7 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     layerProgress: (layer) => loader.progress(layer),
     onProgress: (cb) => loader.onProgress(cb),
     setLayerOpacity: (layer, opacity) => materials.setLayerOpacity(layer, opacity),
+    highlight: (ids) => highlight.setTarget(ids.flatMap((id) => registry.meshGidsOf(id))),
     onHover: (cb) => {
       hoverListeners.add(cb);
       return () => hoverListeners.delete(cb);
