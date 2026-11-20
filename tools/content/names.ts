@@ -84,7 +84,7 @@ const HEADS: Record<string, string[]> = {
   sheath: ['bainha'], sheaths: ['bainhas'], disc: ['disco'], capsule: ['cápsula'], capsules: ['cápsulas'], symphysis: ['sínfise'],
   syndesmosis: ['sindesmose'], syndesmoses: ['sindesmoses'], anastomosis: ['rede', 'anastomose'], bifurcation: ['bifurcação'], circle: ['círculo'],
   gland: ['glândula'], glands: ['glândulas'], duct: ['ducto'], ducts: ['ductos'], bronchus: ['brônquio'], bronchi: ['brônquios'], lung: ['pulmão'],
-  colon: ['colo'], fossa: ['fossa'], triangle: ['trígono'], line: ['linha'], plane: ['plano'], planes: ['planos'], segment: ['segmento'],
+  colon: ['cólon', 'colo'], fossa: ['fossa'], triangle: ['trígono'], line: ['linha'], plane: ['plano'], planes: ['planos'], segment: ['segmento'],
   organs: ['órgãos'], structures: ['estruturas'], fibres: ['fibras'], matter: ['substância'], pole: ['polo'], canal: ['canal'], aorta: ['aorta', 'parte'],
   tube: ['tuba'], ring: ['anel'], tubercle: ['tubérculo'], fold: ['prega'], groove: ['sulco'], border: ['borda', 'margem'], surfaces: ['faces', 'superfícies'],
   malleolus: ['maléolo'], labium: ['lábio'], spine: ['espinha'], cortex: ['córtex'], zone: ['zona'], substance: ['substância'], hairs: ['pelos', 'cabelos'],
@@ -119,7 +119,7 @@ const FEM = new Set(
   'artéria artérias veia veias região regiões bolsa bolsas fáscia fáscias articulação articulações cartilagem cartilagens vértebra vértebras costela costelas falange falanges cápsula cápsulas membrana parte partes cabeça bainha bainhas glândula glândulas valva válvula cúspide fossa linha tênia tênias raiz raízes divisão divisões substância lâmina camada orelha sínfise sindesmose sindesmoses aponeurose borda margem faces eminência incisura comissura fibras estruturas cavidade anastomose rede bifurcação'.split(' '),
 );
 const MASC = new Set(
-  'músculo músculos nervo nervos ligamento ligamentos osso ossos ramo ramos linfonodo linfonodos tronco arco plexo seio seios giro giros sulco sulcos núcleo núcleos trato lobo lóbulo ventrículo átrio pedúnculo funículo fascículo corno ducto ductos brônquio brônquios pulmão colo segmento septo retináculo menisco lábio disco gânglio gânglios tendão compartimento sistema trígono plano planos corpo dente dentes canal'.split(' '),
+  'músculo músculos nervo nervos ligamento ligamentos osso ossos ramo ramos linfonodo linfonodos tronco arco plexo seio seios giro giros sulco sulcos núcleo núcleos trato lobo lóbulo ventrículo átrio pedúnculo funículo fascículo corno ducto ductos brônquio brônquios pulmão colo segmento septo retináculo menisco lábio disco gânglio gânglios tendão compartimento sistema trígono plano planos corpo dente dentes canal cólon'.split(' '),
 );
 const STOP = new Set('de do da dos das e para com em no na ao à entre'.split(' '));
 /** Palavras que não variam em gênero apesar da terminação. */
