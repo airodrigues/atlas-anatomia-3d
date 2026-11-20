@@ -16,6 +16,11 @@ test.each([
   ['Frontal region.l.001', { rawName: 'Frontal region.l', base: 'Frontal region', side: 'l' }],
   ['Lymph node', { base: 'Lymph node', side: null, kind: 'structure' }],
   ['Segment I (caudate lobe) of liver', { base: 'Segment I (caudate lobe) of liver', isVariant: false }],
+  ['Plantar interossei muscles.ol', { base: 'Plantar interossei muscles', side: 'l', kind: 'structure', attachment: 'origin' }],
+  ['(Opponens digiti minimi muscle of foot).or', { display: 'Opponens digiti minimi muscle of foot', side: 'r', attachment: 'origin', isVariant: true }],
+  ['Long plantar ligament.o3r', { base: 'Long plantar ligament', side: 'r', attachment: 'origin' }],
+  ['Biceps brachii muscle.el', { base: 'Biceps brachii muscle', side: 'l', attachment: 'insertion' }],
+  ['Femur.l', { attachment: null }],
 ])('parseName(%s)', (raw, expected) => {
   expect(parseName(raw)).toMatchObject(expected);
 });
@@ -25,6 +30,13 @@ test('slugify', () => {
   expect(slugify('(Accessory pancreas)', null)).toBe('accessory-pancreas');
   expect(slugify('Ramo / ântero-lateral: C1', null)).toBe('ramo-antero-lateral-c1');
   expect(slugify("Muscle of Treitz's", 'r')).toBe('muscle-of-treitz-s-r');
+});
+
+test('slug de inserção não colide com a estrutura', () => {
+  const a = parseName('Biceps brachii muscle.el');
+  expect(slugify(a.base, a.side, a.attachment)).toBe('biceps-brachii-muscle-insercao-l');
+  const o = parseName('Long plantar ligament.o3r');
+  expect(slugify(o.base, o.side, o.attachment)).toBe('long-plantar-ligament-origem-r');
 });
 
 test('slug sempre seguro para nome de arquivo', () => {

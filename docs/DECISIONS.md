@@ -45,3 +45,8 @@ Formato: data · decisão · motivo.
 - muscular: `Fasciae.g` → fáscia; `Bursae of * limb.g` e `Tendon sheaths of * limb.g` → bainha/bursa (tecido joint-capsule / tendon).
 - lymphoid: `Spleen` → baço (camada linfático).
 - Armadilhas confirmadas: "Sinus of frontal bone" (osso, não veia); "Intrarenal arteries of left kidney" (artéria, não rim); "Circumflex artery of heart" (artéria).
+
+### Classificação (Task 6) — resultado nos dados reais
+- 3.921 estruturas + 407 grupos; ids únicos; 4 estruturas NC (orelha interna).
+- **Inserções musculares:** ~705 objetos com sufixo `.o[n]l/r` (origem) e `.e[n]l/r` (inserção) dentro do esqueleto — áreas onde os músculos se prendem no osso. Viram a camada `attachments` (desligada por padrão), ids com `-origem`/`-insercao`.
+- Ossos: 218 · cartilagens: 31 (esqueleto) + 67 (articulações) · dentes: 28 · ligamentos: 308 · cápsulas/bursas: 38 + 78 · músculos: 475 · fáscias: 82 · tendões/bainhas: 48 · artérias: 427 · veias: 232 · coração: 17 · encéfalo/medula/meninges: 287 · nervos: 255 · olho: 32 · orelha: 8 · órgãos viscerais: 118 · linfático: 164 · pele: 250 + 6 pelos · referências: 47.
