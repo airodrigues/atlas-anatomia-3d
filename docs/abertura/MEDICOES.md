@@ -68,3 +68,22 @@ Dentro da meta (nenhum quadro acima de 50 ms). Os atos da explosão e do Sol e T
 Ajuste feito por causa da medição: com o gás em 6× o tamanho do grão, a média da nuvem passava de 14 ms e a qualidade adaptável descia para 300 mil partículas logo no primeiro ato. Com o gás em 5× (e cada nuvem proporcionalmente mais forte), a sequência inteira fica em 600 mil.
 
 A troca de formas no meio da sequência (10 trocas) não aparece nos piores quadros.
+
+## Tarefa 10 — sequência completa com o componente (20/11/2026)
+
+Página de desenvolvimento com o componente (`?modo=completa`), atlas de mentira, Edge, WebGPU, 2560 × 1440.
+
+| Ato | Média por quadro | Pior quadro | Partículas |
+|---|---|---|---|
+| Nuvem | 8,9 a 11,2 | 27 | 600 mil |
+| Estrela | 4,2 a 4,9 | 17 | 600 mil |
+| Explosão | 4,2 a 6,5 | 14 | 600 mil |
+| Sol e Terra | 4,2 a 6,5 | 15 | 600 mil |
+| Vida | 4,1 a 6,5 | 16 | 600 mil |
+| Amanhecer | até 7,6 | 55 (um quadro, durante o clarão) | 600 mil |
+
+O quadro de 55 ms acontece durante o clarão, quando as partículas da figura crescem e a tela já está quase toda branca. Passa do limite de 50 ms da meta; fica registrado para a fase 2, quando o clarão for medido com o atlas de verdade.
+
+A medição "com o atlas numa moldura por baixo" prevista no plano não foi repetida aqui: a Tarefa 1 já mostrou que o atlas desenhando por baixo custa caro, e a decisão tomada (atlas aquecido na pré-tela e parado durante a animação) faz o caso real ser o da tabela acima. A medição com o atlas de verdade é da Tarefa 13.
+
+Arquivos para a aprovação visual: `docs/abertura/capturas/` (tiras por ato e o fluxo da versão curta) e `docs/abertura/abertura.webm` (vídeo completo; não versionado, por ter 19 MB).
