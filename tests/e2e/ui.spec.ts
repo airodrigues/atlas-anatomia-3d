@@ -46,7 +46,8 @@ test('o cartão mostra nome, função e um problema comum com sintomas', async (
 
 test('peça sem ficha própria: nome técnico marcado e conteúdo herdado, dizendo de onde vem', async ({ page }) => {
   await open(page);
-  const [x, y, id] = await pointWhere(page, 'femur-l', `!a.info(id).own && ['veins', 'arteries', 'nerves'].includes(a.layerOf(id))`, 0.5);
+  // uma peça que não pertence a nenhuma parte reconhecível: o alvo do hover é ela mesma
+  const [x, y, id] = await pointWhere(page, 'femur-l', `!a.info(id).landmark && ['veins', 'arteries', 'nerves'].includes(a.layerOf(id))`, 0.5);
   await moveTo(page, x, y, id);
   const card = page.getByTestId('info-card');
   await expect(card.getByTestId('tag-ingles')).toBeVisible();

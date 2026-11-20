@@ -147,3 +147,30 @@ Formato: data · decisão · motivo.
 - Peças longas e finas se deslocam alguns pixels ao crescer em torno do centro da caixa.
 - Manchas vermelho-escuras em alguns músculos: superfícies sobrepostas na geometria de origem.
 - Nomes ainda em inglês; rótulo do hover provisório (Plano 4).
+
+## 2026-11-20 — Plano 4 (conteúdo, navegação em níveis e interface)
+
+### Medições que decidiram o plano
+- **Nomes em português do Z-Anatomy não são confiáveis:** em 56 títulos amostrados, ~24 (≈ 43%) errados (título do órgão maior, tradução automática ruim, lixo). 604 de 2.249 nomes não têm arquivo.
+- Primeiros parágrafos: 1.475 utilizáveis de 1.644, mas vários descrevem a estrutura maior.
+
+### O que foi entregue
+- **78 fichas escritas à mão** em `content/pt-BR/` (órgãos, coração e vasos, sistema nervoso, ossos, músculos, articulações, linfático) + **15 reservas por camada**. Todas `revisado: false`.
+- **Cobertura (3.921 peças):** ficha própria 73 · regra de órgão 118 · ancestral com ficha 1.701 · reserva da camada 1.982 · isentas (planos de referência) 47. Ou seja, 1.892 peças chegam a uma ficha específica; 100% das não isentas chegam a um problema com sintomas (teste).
+- **Navegação em níveis:** fora do foco o mouse destaca a parte reconhecível inteira; o clique entra, abre o painel e libera as peças; Esc e a trilha voltam. Entrar no fígado esconde a peça-mãe e mostra os 8 segmentos.
+- **Interface:** cartão de hover (nome, função, "um problema comum" com sintomas), painel de detalhes, trilha, créditos (com a Wikipédia), "Pele opaca".
+
+### Decisões
+- **Só nome escrito à mão é mostrado como português.** As demais peças aparecem com o nome técnico em inglês e a marca "nome técnico em inglês". A tradução dos ~2.250 nomes é trabalho próprio, por sistema.
+- **Descrição automática só no painel**, marcada (Wikipédia, tradução automática, pode descrever a estrutura maior). Nunca no cartão.
+- **"Um problema comum"**, não "o principal risco": não há como afirmar aqui qual é o mais frequente. Sem números de prevalência e sem orientação de tratamento.
+- **Chave de conteúdo = nome-base**; esquerdo e direito compartilham a ficha. Chave que não existe nos dados reprova o build.
+- **Regra de órgão com limite de palavra:** "epigastric" (parede do abdome) casava com "gastric" e herdava do estômago; corrigido com teste. "Suprarenal" não herda do rim.
+- **Destaque de conjunto:** cada peça cresce em torno do próprio centro (centro comum deslocaria as pontas de grupos grandes e taparia vizinhos). A varredura de alcance continua passando com conjuntos acesos.
+- **Clique ≠ arrasto:** clique = soltar a menos de 5 px e 400 ms; arrastar não entra em foco.
+- **DOF substituído** por escurecer para 45% o que está fora do foco. **Opacidade por camada:** só "Pele opaca" por enquanto.
+- Áreas de fixação herdam a ficha do músculo correspondente e pertencem ao osso em que estão; não são rotuladas como origem/inserção.
+
+### Segue adiado
+- Tradução para pt-BR dos nomes das ~2.170 peças sem ficha; fichas para mais partes (meta do design: 250–300); revisão do conteúdo por profissional de saúde.
+- DOF real, opacidade das demais camadas, emendas da pele, peças longas que se deslocam ao acender, SSR, névoa volumétrica, LOD.

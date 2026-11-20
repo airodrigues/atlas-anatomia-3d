@@ -81,3 +81,34 @@ test('peça sem parte reconhecível é o próprio alvo, e o conteúdo vem da res
   expect((info.own ?? info.inherited).problemas[0].sintomas.length).toBeGreaterThanOrEqual(2);
   expect(await atlas(page, `a.info('median-plane').via`)).toBe('isenta');
 });
+
+test('no foco, o que fica de fora escurece; ao voltar, clareia', async ({ page }) => {
+  const { pixelStats } = await import('./helpers');
+  await open(page);
+  const [x, y] = await atlas<[number, number]>(page, `a.screenOf('patella-l')`);
+  const clip = { x: x - 5, y: y - 5, width: 10, height: 10 };
+  await page.mouse.move(100, 40);
+  await page.waitForTimeout(400);
+  const before = (await pixelStats(page, clip)).luma;
+  // foca uma peça pequena e distante sem tirar a patela do enquadramento: usa o gancho e desfaz o voo
+  await atlas(page, `a.focus('hyoid-bone')`);
+  await atlas(page, `a.view([0, 0.87, 0], 3.2)`);
+  await page.waitForTimeout(900);
+  await atlas(page, `a.view([0, 0.87, 0], 3.2)`);
+  await page.waitForTimeout(300);
+  const [x2, y2] = await atlas<[number, number]>(page, `a.screenOf('patella-l')`);
+  const during = (await pixelStats(page, { x: x2 - 5, y: y2 - 5, width: 10, height: 10 })).luma;
+  expect(before - during).toBeGreaterThan(8);
+});
+
+test('entrar numa parte cuja camada está desligada funciona, e as peças entram ao ligar a camada', async ({ page }) => {
+  const logs = watchConsole(page);
+  await open(page);
+  await atlas(page, `a.focus('biceps-brachii-muscle')`); // músculos começam desligados
+  await expect(page.getByTestId('detail-panel')).toContainText('Bíceps');
+  expect(await atlas<string[]>(page, `a.piecesOf('biceps-brachii-muscle')`)).toEqual([]);
+  await atlas(page, `a.setLayer('muscles', true)`);
+  await atlas(page, 'a.whenIdle()');
+  expect((await atlas<string[]>(page, `a.piecesOf('biceps-brachii-muscle')`)).length).toBeGreaterThanOrEqual(2);
+  expect(logs).toEqual([]);
+});
