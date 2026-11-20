@@ -74,8 +74,10 @@ test('clicar abre o painel completo; subpartes e trilha navegam', async ({ page 
 
   await panel.getByTestId('subparte').first().click();
   await expect.poll(async () => (await atlas<string[]>(page, 'a.focusPath')).length).toBe(2);
-  await expect(panel.getByTestId('tag-ingles')).toHaveCount(0); // subparte com nome traduzido
-  await expect(panel.getByTestId('nome-ingles')).toContainText('tradução não revisada');
+  // a subparte tem nome em português: da própria ficha (câmaras e valvas) ou do dicionário
+  await expect(panel.getByTestId('tag-ingles')).toHaveCount(0);
+  await expect(panel.locator('h2')).not.toHaveText('Coração');
+  expect(await panel.getByTestId('problema').count()).toBeGreaterThanOrEqual(1);
   await panel.getByRole('button', { name: 'Voltar' }).click();
   await expect.poll(() => atlas(page, 'a.focusPath')).toEqual(['heart']);
   await trail.getByRole('button', { name: 'Corpo' }).click();
@@ -168,4 +170,37 @@ test('nomes traduzidos: exceção fica em inglês marcada; fixação leva prefix
   // grupo sem ficha também tem nome em português
   await atlas(page, `(a.home(), a.focus('body-of-sternum'))`);
   await expect(title).toHaveText('Corpo do esterno');
+});
+
+test('parte interna com ficha: fora do foco acende o órgão inteiro; dentro dele, mostra a própria ficha', async ({ page }) => {
+  await open(page);
+  // a câmara tem ficha própria, mas o alvo fora do foco continua sendo o coração
+  const info = await atlas<any>(page, `a.info('left-ventricle')`);
+  expect(info.own.key).toBe('left-ventricle');
+  expect(info.landmark).toBe('heart');
+  const [x, y, piece] = await heartPoint(page);
+  await moveTo(page, x, y, piece);
+  const card = page.getByTestId('info-card');
+  await expect(card.locator('h2')).toHaveText('Coração');
+  expect(await atlas(page, 'a.hovered')).toBe('heart');
+
+  // dentro do coração, a peça sob o mouse responde por si
+  await page.mouse.click(x, y);
+  await expect.poll(() => atlas(page, 'a.focusPath')).toEqual(['heart']);
+  await page.mouse.move(x + 3, y + 3);
+  await page.mouse.move(x, y);
+  await expect.poll(() => atlas(page, 'a.hovered')).toBe(piece);
+  const own = await atlas<any>(page, `a.info('${piece}').own`);
+  if (own) await expect(card.locator('h2')).toContainText(own.nome);
+  else await expect(card).toContainText('Relacionado a');
+
+  // conjunto amplo: cada músculo da mão continua sendo o próprio alvo e herda o conteúdo do conjunto
+  const hand = await atlas<any>(page, `a.info('lumbrical-muscles-of-hand-l')`);
+  expect(hand.landmark).toBeNull();
+  expect(hand.inherited.key).toBe('muscles-of-hand');
+  // nome técnico do dicionário aparece sob o nome popular da ficha
+  await atlas(page, `(a.home(), a.focus('vermiform-appendix'))`);
+  const panel = page.getByTestId('detail-panel');
+  await expect(panel.locator('h2')).toHaveText('Apêndice');
+  await expect(panel.getByTestId('nome-tecnico')).toHaveText('Apêndice vermiforme');
 });

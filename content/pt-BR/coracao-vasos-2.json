@@ -1,0 +1,333 @@
+[
+  {
+    "key": "left-atrium", "nome": "Átrio esquerdo", "alvoDoMouse": false,
+    "funcao": "Recebe dos pulmões o sangue rico em oxigênio e o passa para o ventrículo esquerdo.",
+    "oQueFaz": "É a câmara de cima e de trás do lado esquerdo do coração. Quatro veias pulmonares desembocam nele. Quando se contrai, completa o enchimento do ventrículo através da valva mitral.",
+    "problemas": [
+      { "nome": "Fibrilação atrial", "sintomas": ["Batimentos irregulares e acelerados (palpitações)", "Cansaço e falta de ar", "Às vezes não dá sintomas"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "right-atrium", "nome": "Átrio direito", "alvoDoMouse": false,
+    "funcao": "Recebe o sangue que volta do corpo e o passa para o ventrículo direito.",
+    "oQueFaz": "As veias cavas superior e inferior desembocam nele. Na sua parede fica o nó sinusal, o marca-passo natural que dá o ritmo dos batimentos.",
+    "problemas": [
+      { "nome": "Doença do nó sinusal (marca-passo natural lento ou irregular)", "sintomas": ["Tontura", "Desmaios", "Cansaço e batimentos lentos"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "right-ventricle", "nome": "Ventrículo direito", "alvoDoMouse": false,
+    "funcao": "Bombeia o sangue pobre em oxigênio para os pulmões.",
+    "oQueFaz": "Recebe o sangue do átrio direito pela valva tricúspide e o manda para o tronco pulmonar. Sua parede é mais fina que a do ventrículo esquerdo, porque a pressão nos pulmões é baixa.",
+    "problemas": [
+      { "nome": "Sobrecarga por pressão alta nos pulmões (hipertensão pulmonar)", "sintomas": ["Falta de ar aos esforços", "Inchaço nas pernas e na barriga", "Cansaço"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "aortic-valve", "nome": "Valva aórtica", "alvoDoMouse": false,
+    "funcao": "Deixa o sangue sair do ventrículo esquerdo para a aorta e impede que ele volte.",
+    "oQueFaz": "Tem três folhetos em forma de meia-lua. Abre quando o ventrículo se contrai e fecha quando ele relaxa. Logo acima dela nascem as artérias coronárias.",
+    "problemas": [
+      { "nome": "Estenose aórtica (valva endurecida e estreita)", "sintomas": ["Falta de ar aos esforços", "Dor no peito", "Tontura ou desmaio ao fazer esforço"] },
+      { "nome": "Insuficiência aórtica (valva que não fecha bem)", "sintomas": ["Cansaço", "Falta de ar", "Sensação de batimentos fortes no peito"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "pulmonary-valve", "nome": "Valva pulmonar", "alvoDoMouse": false,
+    "funcao": "Deixa o sangue sair do ventrículo direito para os pulmões e impede que ele volte.",
+    "oQueFaz": "Fica na saída do ventrículo direito, na entrada do tronco pulmonar. Como a valva aórtica, tem três folhetos em meia-lua.",
+    "problemas": [
+      { "nome": "Estenose pulmonar (em geral de nascença)", "sintomas": ["Falta de ar aos esforços", "Cansaço", "Sopro percebido no exame médico"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "right-atrioventricular-valve", "nome": "Valva tricúspide", "alvoDoMouse": false,
+    "funcao": "Deixa o sangue passar do átrio direito para o ventrículo direito e impede que ele volte.",
+    "oQueFaz": "Tem três folhetos presos por cordas finas a pequenos músculos da parede do ventrículo, que não deixam os folhetos virarem para o átrio quando o ventrículo se contrai.",
+    "problemas": [
+      { "nome": "Insuficiência tricúspide (valva que não fecha bem)", "sintomas": ["Inchaço nas pernas e na barriga", "Veias do pescoço saltadas", "Cansaço"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "posterior-leaflet-of-left-atrioventricular-valve", "nome": "Valva mitral (folheto posterior)", "alvoDoMouse": false,
+    "funcao": "Com o folheto anterior, deixa o sangue passar do átrio esquerdo para o ventrículo esquerdo e impede que ele volte.",
+    "oQueFaz": "A valva mitral tem dois folhetos, presos por cordas a músculos do ventrículo. Fecha com força a cada batimento, porque segura a maior pressão do coração.",
+    "problemas": [
+      { "nome": "Prolapso da valva mitral", "sintomas": ["Costuma não dar sintomas", "Palpitações", "Sopro percebido no exame médico"] },
+      { "nome": "Insuficiência mitral (valva que não fecha bem)", "sintomas": ["Falta de ar aos esforços ou deitado", "Cansaço", "Palpitações"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "pulmonary-trunk", "nome": "Tronco pulmonar", "alvoDoMouse": false,
+    "funcao": "Leva o sangue do ventrículo direito para os dois pulmões.",
+    "oQueFaz": "É um vaso curto e largo que sai do coração e logo se divide nas artérias pulmonares direita e esquerda. É a única artéria grande do corpo que leva sangue pobre em oxigênio.",
+    "problemas": [
+      { "nome": "Embolia pulmonar (coágulo que entope a artéria do pulmão)", "sintomas": ["Falta de ar que começa de repente", "Dor no peito que piora ao respirar fundo", "Tosse, às vezes com sangue"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "aortic-arch", "nome": "Arco da aorta", "alvoDoMouse": false,
+    "funcao": "Faz a curva da aorta sobre o coração e dá origem às artérias da cabeça e dos braços.",
+    "oQueFaz": "Dele saem três ramos: o tronco braquiocefálico, a carótida comum esquerda e a subclávia esquerda. Sensores na sua parede avisam o cérebro sobre a pressão arterial.",
+    "problemas": [
+      { "nome": "Aneurisma do arco da aorta (dilatação)", "sintomas": ["Costuma não dar sintomas", "Rouquidão ou tosse persistente", "Dor no peito ou nas costas"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "thoracic-aorta", "nome": "Aorta torácica", "alvoDoMouse": false,
+    "funcao": "Leva o sangue pelo tórax, dando ramos para a parede do peito, o esôfago e os brônquios.",
+    "oQueFaz": "É o trecho da aorta que desce encostado na coluna, atrás do coração, até atravessar o diafragma.",
+    "problemas": [
+      { "nome": "Dissecção de aorta (rasgo na parede)", "sintomas": ["Dor súbita e muito forte no peito ou nas costas, como um rasgo", "Suor frio e desmaio", "Pulso diferente entre os dois braços"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "abdominal-aorta", "nome": "Aorta abdominal", "alvoDoMouse": false,
+    "funcao": "Leva o sangue para os órgãos da barriga e, ao se dividir, para a bacia e as pernas.",
+    "oQueFaz": "Desce à frente da coluna lombar. Dela saem as artérias do estômago, do fígado, do baço, dos intestinos e dos rins. Na altura do umbigo se divide nas duas artérias ilíacas comuns.",
+    "problemas": [
+      { "nome": "Aneurisma de aorta abdominal (dilatação)", "sintomas": ["Costuma não dar sintomas", "Sensação de algo pulsando na barriga", "Dor forte e súbita na barriga ou nas costas quando rompe"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "right-common-carotid-artery", "nome": "Artéria carótida comum direita", "alvoDoMouse": false,
+    "funcao": "Leva sangue para o lado direito da cabeça e do cérebro.",
+    "oQueFaz": "Sobe pelo lado do pescoço, onde se sente o pulso, e na altura do pomo de adão se divide em carótida interna, que vai para o cérebro, e externa, que vai para o rosto e o couro cabeludo.",
+    "problemas": [
+      { "nome": "Estreitamento por placas de gordura (doença da carótida)", "sintomas": ["Costuma não dar sintomas", "Fraqueza ou formigamento passageiro de um lado do corpo", "Perda passageira da visão de um olho"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "left-common-carotid-artery", "nome": "Artéria carótida comum esquerda", "alvoDoMouse": false,
+    "funcao": "Leva sangue para o lado esquerdo da cabeça e do cérebro.",
+    "oQueFaz": "Nasce direto do arco da aorta, sobe pelo lado do pescoço, onde se sente o pulso, e se divide em carótida interna, que vai para o cérebro, e externa, que vai para o rosto e o couro cabeludo.",
+    "problemas": [
+      { "nome": "Estreitamento por placas de gordura (doença da carótida)", "sintomas": ["Costuma não dar sintomas", "Fraqueza ou formigamento passageiro de um lado do corpo", "Perda passageira da visão de um olho"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "internal-carotid-artery", "nome": "Artéria carótida interna", "alvoDoMouse": false,
+    "funcao": "Leva sangue para a maior parte do cérebro e para o olho.",
+    "oQueFaz": "Sobe pelo pescoço sem dar ramos, entra no crânio por um canal no osso temporal e, lá dentro, origina a artéria do olho e as artérias cerebrais anterior e média.",
+    "problemas": [
+      { "nome": "AVC isquêmico (derrame por entupimento)", "sintomas": ["Fraqueza súbita de um lado do corpo", "Boca torta", "Fala enrolada ou dificuldade para entender"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "middle-cerebral-artery-m1-segment", "nome": "Artéria cerebral média", "alvoDoMouse": false,
+    "funcao": "Irriga a maior parte da face lateral do cérebro, incluindo áreas do movimento, da sensibilidade e da fala.",
+    "oQueFaz": "É o maior ramo da carótida interna. Corre para o lado, entra no sulco lateral do cérebro e se espalha sobre os lobos frontal, parietal e temporal.",
+    "problemas": [
+      { "nome": "AVC isquêmico (derrame por entupimento)", "sintomas": ["Fraqueza súbita no rosto e no braço de um lado", "Dificuldade para falar ou entender", "Perda de sensibilidade de um lado do corpo"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "cerebral-arterial-circle", "nome": "Polígono de Willis (círculo arterial do cérebro)", "alvoDoMouse": false,
+    "funcao": "Liga entre si as artérias que chegam ao cérebro, criando caminhos alternativos para o sangue.",
+    "oQueFaz": "Fica na base do cérebro. Une as duas carótidas internas e o sistema das artérias vertebrais por meio de pequenas artérias comunicantes. Se um vaso entope devagar, os outros podem compensar em parte.",
+    "problemas": [
+      { "nome": "Aneurisma cerebral", "sintomas": ["Costuma não dar sintomas enquanto não rompe", "Dor de cabeça súbita e muito forte quando rompe", "Rigidez na nuca, vômitos ou desmaio"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "vertebral-artery", "nome": "Artéria vertebral", "alvoDoMouse": false,
+    "funcao": "Leva sangue para a parte de trás do cérebro, o cerebelo e o tronco encefálico.",
+    "oQueFaz": "Nasce da subclávia e sobe por dentro de furos das vértebras do pescoço. Dentro do crânio, as duas vertebrais se unem e formam a artéria basilar.",
+    "problemas": [
+      { "nome": "AVC da circulação posterior", "sintomas": ["Tontura forte e desequilíbrio", "Visão dupla", "Dificuldade para falar ou engolir"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "basilar-artery", "nome": "Artéria basilar", "alvoDoMouse": false,
+    "funcao": "Irriga o tronco encefálico, o cerebelo e a parte de trás do cérebro.",
+    "oQueFaz": "Forma-se pela união das duas artérias vertebrais e sobe pela frente da ponte. No topo se divide nas duas artérias cerebrais posteriores, que levam sangue à área da visão.",
+    "problemas": [
+      { "nome": "AVC do tronco encefálico", "sintomas": ["Tontura forte e visão dupla", "Fraqueza nos dois lados do corpo", "Dificuldade para falar e engolir"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "superficial-temporal-artery", "nome": "Artéria temporal superficial", "alvoDoMouse": false,
+    "funcao": "Leva sangue para o couro cabeludo e a lateral da cabeça.",
+    "oQueFaz": "É o ramo final da carótida externa. Sobe na frente da orelha, onde se sente seu pulso, e se espalha pela têmpora.",
+    "problemas": [
+      { "nome": "Arterite temporal (inflamação da artéria, em pessoas mais velhas)", "sintomas": ["Dor de cabeça nas têmporas", "Dor ao mastigar", "Alteração repentina da visão"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "right-subclavian-artery", "nome": "Artéria subclávia direita", "alvoDoMouse": false,
+    "funcao": "Leva sangue para o braço direito e dá ramos para o pescoço, o cérebro e a parede do tórax.",
+    "oQueFaz": "Passa por baixo da clavícula e sobre a primeira costela. Antes de virar artéria axilar, origina a artéria vertebral e a torácica interna.",
+    "problemas": [
+      { "nome": "Estreitamento da artéria por placas de gordura", "sintomas": ["Braço que cansa ou dói ao ser usado", "Pressão diferente entre os dois braços", "Tontura ao exercitar o braço"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "left-subclavian-artery", "nome": "Artéria subclávia esquerda", "alvoDoMouse": false,
+    "funcao": "Leva sangue para o braço esquerdo e dá ramos para o pescoço, o cérebro e a parede do tórax.",
+    "oQueFaz": "Nasce direto do arco da aorta, passa por baixo da clavícula e sobre a primeira costela. Antes de virar artéria axilar, origina a artéria vertebral e a torácica interna.",
+    "problemas": [
+      { "nome": "Estreitamento da artéria por placas de gordura", "sintomas": ["Braço que cansa ou dói ao ser usado", "Pressão diferente entre os dois braços", "Tontura ao exercitar o braço"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "brachial-artery", "nome": "Artéria braquial", "alvoDoMouse": false,
+    "funcao": "É a artéria do braço; leva o sangue da axila até o cotovelo.",
+    "oQueFaz": "Desce pela parte de dentro do braço, junto ao bíceps. Na dobra do cotovelo se divide nas artérias radial e ulnar, que seguem para o antebraço e a mão.",
+    "problemas": [
+      { "nome": "Lesão em fraturas perto do cotovelo", "sintomas": ["Mão fria e pálida", "Pulso fraco no punho", "Dor forte no antebraço"] }
+    ],
+    "curiosidade": "É nela que se mede a pressão arterial com o aparelho de braço.",
+    "revisado": false
+  },
+  {
+    "key": "superior-mesenteric-artery", "nome": "Artéria mesentérica superior", "alvoDoMouse": false,
+    "funcao": "Leva sangue para o intestino delgado e a metade direita do intestino grosso.",
+    "oQueFaz": "Sai da frente da aorta, logo abaixo do tronco celíaco, e se abre em leque dentro do mesentério, a dobra que prende o intestino à parede da barriga.",
+    "problemas": [
+      { "nome": "Isquemia mesentérica (falta de sangue no intestino)", "sintomas": ["Dor na barriga depois de comer", "Perda de peso por medo de comer", "Dor muito forte e súbita quando a artéria entope de vez"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "common-iliac-artery", "nome": "Artéria ilíaca comum", "alvoDoMouse": false,
+    "funcao": "Leva o sangue da aorta para a bacia e a perna de cada lado.",
+    "oQueFaz": "A aorta se divide em duas ilíacas comuns. Cada uma se divide de novo: a interna irriga os órgãos da bacia e as nádegas; a externa segue para a perna e passa a se chamar femoral.",
+    "problemas": [
+      { "nome": "Doença arterial periférica (artéria estreitada)", "sintomas": ["Dor nas nádegas e nas coxas ao andar, que melhora parando", "Pés frios", "Dificuldade de ereção nos homens"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "inferior-vena-cava-abdominal-part", "nome": "Veia cava inferior (parte abdominal)", "alvoDoMouse": false,
+    "funcao": "Recolhe o sangue das pernas, da bacia e dos órgãos da barriga e o leva de volta ao coração.",
+    "oQueFaz": "É a maior veia do corpo. Forma-se pela união das duas veias ilíacas comuns e sobe à direita da aorta, recebendo as veias dos rins e do fígado.",
+    "problemas": [
+      { "nome": "Compressão pelo útero no fim da gravidez", "sintomas": ["Tontura ao deitar de barriga para cima", "Queda de pressão e mal-estar", "Melhora ao deitar de lado"] },
+      { "nome": "Trombose que sobe das veias das pernas", "sintomas": ["Inchaço nas duas pernas", "Dor nas pernas", "Veias da barriga mais aparentes"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "inferior-vena-cava-thoracic-part", "nome": "Veia cava inferior (parte torácica)", "alvoDoMouse": false,
+    "funcao": "Entrega ao átrio direito o sangue que volta da metade de baixo do corpo.",
+    "oQueFaz": "É o trecho curto da veia cava inferior acima do diafragma. Atravessa o diafragma por uma abertura própria e logo entra no coração.",
+    "problemas": [
+      { "nome": "Congestão quando o lado direito do coração falha", "sintomas": ["Inchaço nas pernas", "Barriga inchada e fígado dolorido", "Cansaço"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "hepatic-portal-vein", "nome": "Veia porta", "alvoDoMouse": false,
+    "funcao": "Leva ao fígado o sangue que vem do intestino, do estômago, do baço e do pâncreas.",
+    "oQueFaz": "Tudo o que é absorvido no intestino passa primeiro pelo fígado, por essa veia, antes de chegar ao resto do corpo. Assim o fígado processa os nutrientes e neutraliza substâncias tóxicas.",
+    "problemas": [
+      { "nome": "Hipertensão portal (pressão alta na veia porta, comum na cirrose)", "sintomas": ["Barriga inchada por líquido", "Vômito com sangue por varizes no esôfago", "Baço aumentado"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "femoral-vein", "nome": "Veia femoral", "alvoDoMouse": false,
+    "funcao": "Leva de volta ao coração o sangue da perna.",
+    "oQueFaz": "É a veia profunda da coxa; acompanha a artéria femoral. Válvulas na sua parede impedem o sangue de descer, e os músculos da perna, ao se contrair, ajudam a empurrá-lo para cima.",
+    "problemas": [
+      { "nome": "Trombose venosa profunda (coágulo na veia)", "sintomas": ["Inchaço de uma perna só", "Dor na coxa ou na panturrilha", "Pele quente e avermelhada"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "popliteal-vein", "nome": "Veia poplítea", "alvoDoMouse": false,
+    "funcao": "Recolhe o sangue da perna e do pé e o leva para a veia femoral.",
+    "oQueFaz": "Fica atrás do joelho, junto à artéria poplítea. Forma-se pela união das veias que sobem da panturrilha e recebe a veia safena parva.",
+    "problemas": [
+      { "nome": "Trombose venosa profunda (coágulo na veia)", "sintomas": ["Inchaço da perna abaixo do joelho", "Dor na panturrilha, que piora ao andar", "Pele quente e avermelhada"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "small-saphenous-vein", "nome": "Veia safena parva", "alvoDoMouse": false,
+    "funcao": "Drena o sangue da pele da parte de trás da perna.",
+    "oQueFaz": "É uma veia superficial que sobe por trás do tornozelo e da panturrilha e mergulha atrás do joelho, onde deságua na veia poplítea.",
+    "problemas": [
+      { "nome": "Varizes", "sintomas": ["Veias dilatadas e tortuosas na panturrilha", "Peso e cansaço nas pernas", "Inchaço no tornozelo no fim do dia"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "external-jugular-vein", "nome": "Veia jugular externa", "alvoDoMouse": false,
+    "funcao": "Drena o sangue do couro cabeludo e do rosto.",
+    "oQueFaz": "É uma veia superficial que desce pelo lado do pescoço, por cima do músculo esternocleidomastóideo, e deságua perto da clavícula. É a veia que salta quando a pessoa faz força ou canta.",
+    "problemas": [
+      { "nome": "Veia do pescoço saltada mesmo em repouso (sinal de coração sobrecarregado)", "sintomas": ["Veia cheia no pescoço com a pessoa recostada", "Inchaço nas pernas", "Falta de ar"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "median-cubital-vein", "nome": "Veia mediana do cotovelo", "alvoDoMouse": false,
+    "funcao": "Liga as duas veias superficiais do braço na dobra do cotovelo.",
+    "oQueFaz": "É uma veia curta, visível e pouco móvel, o que a torna fácil de puncionar.",
+    "problemas": [
+      { "nome": "Hematoma ou flebite depois de uma punção", "sintomas": ["Mancha roxa na dobra do cotovelo", "Cordão dolorido e avermelhado no trajeto da veia", "Inchaço no local"] }
+    ],
+    "curiosidade": "É a veia mais usada para colher sangue.",
+    "revisado": false
+  },
+  {
+    "key": "dural-venous-sinuses", "nome": "Seios venosos do crânio", "alvoDoMouse": false,
+    "funcao": "Recolhem o sangue do cérebro e o levam até as veias jugulares.",
+    "oQueFaz": "São canais dentro da dura-máter, a membrana resistente que forra o crânio. Também recebem o líquido que banha o cérebro, devolvendo-o ao sangue.",
+    "problemas": [
+      { "nome": "Trombose venosa cerebral (coágulo em um seio)", "sintomas": ["Dor de cabeça que piora ao longo dos dias", "Visão embaçada", "Convulsão ou fraqueza de um lado do corpo"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "lymph-nodes-of-neck", "nome": "Linfonodos do pescoço", "alvoDoMouse": false,
+    "funcao": "Filtram a linfa que vem da cabeça, da boca e da garganta.",
+    "oQueFaz": "Ficam em cadeias ao longo do pescoço, sob a mandíbula e atrás das orelhas. Quando há infecção na região, crescem e ficam doloridos: são as ínguas.",
+    "problemas": [
+      { "nome": "Íngua por infecção de garganta, dente ou couro cabeludo", "sintomas": ["Caroço dolorido no pescoço", "Dor de garganta ou febre", "Diminui em algumas semanas"] },
+      { "nome": "Linfonodo aumentado que não some", "sintomas": ["Caroço firme e sem dor", "Crescimento ao longo das semanas", "Febre, suor noturno ou perda de peso"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "axillary-nodes", "nome": "Linfonodos da axila", "alvoDoMouse": false,
+    "funcao": "Filtram a linfa que vem do braço, da mama e da parede do tórax.",
+    "oQueFaz": "São grupos de linfonodos na gordura da axila. Por receberem a maior parte da linfa da mama, são examinados na avaliação do câncer de mama.",
+    "problemas": [
+      { "nome": "Íngua por infecção no braço ou na mão", "sintomas": ["Caroço dolorido na axila", "Ferida ou inflamação no braço do mesmo lado", "Diminui em algumas semanas"] },
+      { "nome": "Linfonodo aumentado que não some", "sintomas": ["Caroço firme e sem dor na axila", "Crescimento ao longo das semanas", "Caroço na mama do mesmo lado"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "inguinal-nodes", "nome": "Linfonodos da virilha", "alvoDoMouse": false,
+    "funcao": "Filtram a linfa que vem da perna, da região genital e da parte de baixo da barriga.",
+    "oQueFaz": "Ficam logo abaixo da dobra da virilha, alguns bem perto da pele. Feridas no pé ou na perna e infecções genitais fazem com que cresçam.",
+    "problemas": [
+      { "nome": "Íngua na virilha", "sintomas": ["Caroço dolorido na virilha", "Ferida ou infecção na perna, no pé ou na região genital", "Diminui em algumas semanas"] }
+    ],
+    "revisado": false
+  }
+]
