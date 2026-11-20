@@ -16,3 +16,18 @@ test('renderiza em WebGPU real as camadas iniciais', async ({ page }) => {
   expect((await pixelStats(page, { x: 760, y: 200, width: 80, height: 80 })).luma).toBeGreaterThan(40);
   await expect(page.getByText('Conteúdo educativo. Não substitui avaliação médica.')).toBeVisible();
 });
+
+test('ligar "Músculos" carrega a camada sob demanda', async ({ page }) => {
+  await page.goto('/');
+  await ready(page);
+  const all = await (await page.request.get('/data/structures.json')).json();
+  const muscles = all.filter((s: any) => !s.isGroup && s.layer === 'muscles').length;
+  const before = await atlas<number>(page, 'a.structureCount');
+  await page.getByLabel('Músculos').check();
+  await atlas(page, 'a.whenIdle()');
+  expect((await atlas<number>(page, 'a.structureCount')) - before).toBe(muscles);
+  expect(await atlas(page, 'a.loadedChunks === a.totalChunks')).toBe(true);
+  // desligar esconde, sem descarregar
+  await page.getByLabel('Músculos').uncheck();
+  expect(await atlas<number>(page, 'a.structureCount')).toBe(before + muscles);
+});

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { createEngine, type Engine } from './engine/engine';
+  import LayerPanel from './ui/LayerPanel.svelte';
 
   let canvas: HTMLCanvasElement;
   let engine: Engine | null = $state(null);
@@ -30,6 +31,8 @@
     <p class="error">Erro ao iniciar: {error}</p>
   {:else if !engine}
     <p>Iniciando…</p>
+  {:else}
+    <LayerPanel {engine} />
   {/if}
 </aside>
 

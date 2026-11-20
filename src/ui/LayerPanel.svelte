@@ -1,0 +1,65 @@
+<script lang="ts">
+  import { onMount } from 'svelte';
+  import type { Engine } from '../engine/engine';
+  import { ALL_LAYERS, type Layer } from '../../tools/pipeline/types';
+  import { LAYER_LABELS } from '../engine/tissue-colors';
+
+  let { engine }: { engine: Engine } = $props();
+
+  const snapshot = () =>
+    Object.fromEntries(ALL_LAYERS.map((l) => [l, { on: engine.layers.isOn(l), ...engine.layerProgress(l) }])) as Record<
+      Layer,
+      { on: boolean; loaded: number; total: number; error?: string }
+    >;
+  let rows = $state(snapshot());
+  const refresh = () => (rows = snapshot());
+
+  onMount(() => {
+    const offProgress = engine.onProgress(refresh);
+    const offLayers = engine.layers.onChange(refresh);
+    refresh();
+    return () => {
+      offProgress();
+      offLayers();
+    };
+  });
+</script>
+
+<ul>
+  {#each ALL_LAYERS as layer (layer)}
+    {@const row = rows[layer]}
+    <li>
+      <label>
+        <input type="checkbox" checked={row.on} onchange={(e) => engine.setLayer(layer, e.currentTarget.checked)} />
+        {LAYER_LABELS[layer]}
+      </label>
+      {#if row.error}
+        <span class="error" title={row.error}>erro ao carregar</span>
+      {:else if row.on && row.loaded < row.total}
+        <span class="loading">carregando {row.loaded}/{row.total}</span>
+      {/if}
+    </li>
+  {/each}
+</ul>
+
+<style>
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0;
+  }
+  li {
+    margin: 3px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .loading {
+    font-size: 12px;
+    opacity: 0.65;
+  }
+  .error {
+    font-size: 12px;
+    color: #ff8080;
+  }
+</style>

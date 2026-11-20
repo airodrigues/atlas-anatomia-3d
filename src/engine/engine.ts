@@ -3,9 +3,10 @@ import { uniform } from 'three/tsl';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
-import type { Layer, Manifest, Structure } from '../../tools/pipeline/types.ts';
+import { ALL_LAYERS, type Layer, type Manifest, type Structure } from '../../tools/pipeline/types.ts';
 import { BatchStore } from './batches.ts';
 import { LayerState } from './layers.ts';
+import { ChunkLoader, type LayerProgress } from './loader.ts';
 import { MaterialFactory, STATE_WIDTH } from './materials.ts';
 import { StructureRegistry } from './registry.ts';
 import { createRenderer, type Backend } from './renderer.ts';
@@ -14,6 +15,11 @@ export interface Engine {
   readonly backend: Backend;
   readonly registry: StructureRegistry;
   readonly layers: LayerState;
+  /** Liga/desliga uma camada (carrega sob demanda na primeira vez). */
+  setLayer(layer: Layer, on: boolean): void;
+  layerProgress(layer: Layer): LayerProgress;
+  /** Avisa quando o progresso de carga muda. Devolve a função para cancelar. */
+  onProgress(cb: () => void): () => void;
   dispose(): void;
 }
 
@@ -23,6 +29,7 @@ export interface AtlasTestHook {
   loadedChunks: number;
   totalChunks: number;
   errors: string[];
+  whenIdle(): Promise<void>;
 }
 
 declare global {
@@ -67,11 +74,7 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
   const materials = new MaterialFactory({ stateTexture, dim });
   const store = new BatchStore(scene, materials, registry);
 
-  const hook: AtlasTestHook = { backend: ctx.backend, structureCount: 0, loadedChunks: 0, totalChunks: 0, errors: [] };
-  window.__atlas = hook;
-
   const gltfLoader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-  const fileOf = new Map(manifest.chunks.map((c) => [c.name, { file: c.lods.find((l) => l.lod === 0)!.file, layer: c.layer }]));
   const fetchChunk = async (file: string): Promise<THREE.Mesh[]> => {
     const gltf = await gltfLoader.loadAsync(`/models/${file}`);
     gltf.scene.updateMatrixWorld(true);
@@ -82,20 +85,34 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     return meshes;
   };
 
-  const pending = layers.pendingChunks(new Set());
-  hook.totalChunks = pending.length;
-  await Promise.all(
-    pending.map(async (chunk) => {
-      const { file, layer } = fileOf.get(chunk)!;
-      try {
-        store.addChunk(chunk, layer as Layer, await fetchChunk(file));
-      } catch (e) {
-        hook.errors.push(`${chunk}: ${(e as Error).message}`);
-      }
-      hook.loadedChunks++;
-      hook.structureCount = store.loadedCount;
-    }),
-  );
+  const loader = new ChunkLoader<THREE.Mesh>({
+    layers,
+    manifest,
+    fetchChunk,
+    addChunk: (chunk, layer, meshes) => store.addChunk(chunk, layer, meshes),
+  });
+  for (const layer of ALL_LAYERS) store.setLayerVisible(layer, layers.isOn(layer));
+  layers.onChange((layer, on) => store.setLayerVisible(layer, on));
+
+  const activeLayers = () => ALL_LAYERS.filter((l) => layers.isOn(l));
+  const hook: AtlasTestHook = {
+    backend: ctx.backend,
+    get structureCount() {
+      return store.loadedCount;
+    },
+    get loadedChunks() {
+      return activeLayers().reduce((n, l) => n + loader.progress(l).loaded, 0);
+    },
+    get totalChunks() {
+      return activeLayers().reduce((n, l) => n + loader.progress(l).total, 0);
+    },
+    get errors() {
+      return ALL_LAYERS.map((l) => loader.progress(l).error).filter((e): e is string => !!e);
+    },
+    whenIdle: () => loader.whenIdle(),
+  };
+  window.__atlas = hook;
+  loader.start();
 
   const onResize = () => ctx.resize();
   window.addEventListener('resize', onResize);
@@ -108,6 +125,9 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     backend: ctx.backend,
     registry,
     layers,
+    setLayer: (layer, on) => layers.set(layer, on),
+    layerProgress: (layer) => loader.progress(layer),
+    onProgress: (cb) => loader.onProgress(cb),
     dispose: () => {
       renderer.setAnimationLoop(null);
       window.removeEventListener('resize', onResize);
