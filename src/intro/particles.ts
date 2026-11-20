@@ -1,4 +1,5 @@
 import * as THREE from 'three/webgpu';
+import { HOME_VIEW } from '../engine/home-view.ts';
 import { cos, float, hash, instancedBufferAttribute, instanceIndex, length, mix, mx_noise_vec3, pass, sin, smoothstep, uniform, uv, vec3, vec4 } from 'three/tsl';
 import { bloom } from 'three/examples/jsm/tsl/display/BloomNode.js';
 import type { Look, SideLook } from './looks.ts';
@@ -96,7 +97,7 @@ export async function createParticleStage(canvas: HTMLCanvasElement, store: Shap
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(PALETTE.fundo);
-  const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 100);
+  const camera = new THREE.PerspectiveCamera(HOME_VIEW.fov, 1, 0.01, 100);
 
   // ── partículas ────────────────────────────────────────────────────────────
   const attrP = new THREE.InstancedBufferAttribute(new Float32Array(TOTAL * 4), 4);

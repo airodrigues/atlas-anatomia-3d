@@ -26,6 +26,7 @@ import { applyThemeUniforms, createThemeUniforms } from './theme-uniforms.ts';
 import { DEFAULT_THEME, THEMES, type ThemeId } from './themes.ts';
 
 import { DEFAULT_BODY, type Body } from './body.ts';
+import { HOME_VIEW } from './home-view.ts';
 
 export interface EngineStats {
   backend: Backend;
@@ -75,6 +76,15 @@ export interface Engine {
   setCameraHeight(y: number): void;
   /** Volta à vista inicial (ou reenquadra a estrutura em foco). */
   resetView(): void;
+  /** Sai do foco e põe a câmera na vista inicial, sem animação (a abertura entrega o atlas nessa vista). */
+  snapHome(): void;
+  /** Resolve quando os blocos das camadas ligadas chegaram. */
+  whenLoaded(): Promise<void>;
+  /** Resolve quando o que foi carregado já foi desenhado e a placa de vídeo terminou de preparar os materiais. */
+  warmUp(): Promise<void>;
+  /** Liga ou desliga o desenho. Desligado, o atlas fica parado e não gasta a placa de vídeo (a abertura toca por cima). */
+  setRendering(on: boolean): void;
+  readonly rendering: boolean;
   /** Avisa quando a câmera muda (para o controle de altura acompanhar). */
   onCamera(cb: (height: number) => void): () => void;
   focus(id: string): void;
@@ -155,6 +165,12 @@ export interface AtlasTestHook {
   heightRange: [number, number];
   setCameraHeight(y: number): void;
   resetView(): void;
+  snapHome(): void;
+  warmUp(): Promise<void>;
+  rendering: boolean;
+  setRendering(on: boolean): void;
+  /** Quadros desenhados pelo laço desde o início (parado enquanto o desenho está desligado). */
+  frames: number;
 }
 
 declare global {
@@ -163,10 +179,10 @@ declare global {
   }
 }
 
-const TARGET = new THREE.Vector3(0, 0.87, 0);
-const DISTANCE = 3.2;
-/** A câmera fica um pouco acima do centro, para a plataforma aparecer. */
-const CAMERA_Y = 1.0;
+// a vista inicial mora em home-view.ts: a abertura usa os mesmos números para a figura humana pousar sobre o corpo
+const TARGET = new THREE.Vector3(...HOME_VIEW.target);
+const DISTANCE = HOME_VIEW.distance;
+const CAMERA_Y = HOME_VIEW.cameraY;
 /** Limites do zoom: nem atravessar a peça, nem perder o corpo de vista. */
 const MIN_DISTANCE = 0.08;
 const MAX_DISTANCE = 6;
@@ -494,6 +510,18 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     rootView = null;
     flyTo(nav.current);
   };
+  const snapHome = () => {
+    rootView = null; // sem vista guardada, sair do foco voa para a vista inicial…
+    if (nav.current) nav.home();
+    fly.active = false; // …e o voo é cancelado: a câmera já chega lá
+    camera.position.set(TARGET.x, CAMERA_Y, DISTANCE);
+    controls.target.copy(TARGET);
+    // sem amortecimento por um instante, para o embalo de um giro anterior não tirar a câmera do lugar
+    controls.enableDamping = false;
+    controls.update();
+    controls.enableDamping = true;
+    env.invalidateShadows();
+  };
 
   const activeLayers = () => ALL_LAYERS.filter((l) => layers.isOn(l));
   const hook = {
@@ -614,15 +642,46 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     lastInfo = { drawCalls: renderer.info.render.drawCalls, triangles: renderer.info.render.triangles };
   };
   let last = performance.now();
+  /** Desligado, o laço continua agendado mas não desenha (o benchmark religa o laço por conta própria; a marca fica aqui). */
+  let rendering = true;
+  let frames = 0;
   const loop = () => {
+    if (!rendering) return;
     const now = performance.now();
     const elapsed = now - last;
     last = now;
     frameStats.push(elapsed);
     renderFrame(Math.min(100, elapsed));
     picker.update();
+    frames++;
   };
   renderer.setAnimationLoop(loop);
+  const setRendering = (on: boolean) => {
+    if (on === rendering) return;
+    rendering = on;
+    if (!on) return;
+    last = performance.now(); // o tempo parado não conta como um quadro longo
+    env.invalidateShadows(); // a sombra só é refeita quando algo muda: ao voltar, refaz
+  };
+  const gpuIdle = async () => {
+    const device = (renderer.backend as { device?: { queue: { onSubmittedWorkDone(): Promise<void> } } }).device;
+    if (device) await device.queue.onSubmittedWorkDone();
+  };
+  const warmUp = async () => {
+    await loader.whenIdle();
+    // os materiais (inclusive a versão com corte) são preparados pelo laço; sem desenho não há o que esperar
+    while (rendering && warmPending > 0) await nextFrame();
+    if (rendering) {
+      await nextFrame();
+      await nextFrame();
+    }
+    await gpuIdle();
+  };
+  Object.defineProperty(hook, 'rendering', { get: () => rendering });
+  Object.defineProperty(hook, 'frames', { get: () => frames });
+  hook.setRendering = setRendering;
+  hook.warmUp = warmUp;
+  hook.snapHome = snapHome;
 
   const stats = (): EngineStats => ({
     backend: ctx.backend,
@@ -772,6 +831,13 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     heightRange,
     setCameraHeight,
     resetView,
+    snapHome,
+    whenLoaded: () => loader.whenIdle(),
+    warmUp,
+    setRendering,
+    get rendering() {
+      return rendering;
+    },
     onCamera: (cb) => {
       cameraListeners.add(cb);
       return () => cameraListeners.delete(cb);

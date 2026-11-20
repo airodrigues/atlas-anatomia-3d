@@ -1,4 +1,5 @@
 import * as THREE from 'three/webgpu';
+import { HOME_VIEW } from './home-view.ts';
 import { emissive, mrt, output, pass, vec4 } from 'three/tsl';
 import { renderScale } from './color-math.ts';
 
@@ -28,7 +29,7 @@ export async function createRenderer(canvas: HTMLCanvasElement, opts: { forceWeb
   const backend: Backend = (renderer.backend as { isWebGPUBackend?: boolean }).isWebGPUBackend ? 'webgpu' : 'webgl2';
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 50);
+  const camera = new THREE.PerspectiveCamera(HOME_VIEW.fov, 1, 0.01, 50);
 
   const scenePass = pass(scene, camera, { samples: 0 });
   const sceneMRT = mrt({ output, id: vec4(0, 0, 0, 0), emissive });

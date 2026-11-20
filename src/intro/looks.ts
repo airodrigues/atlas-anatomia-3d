@@ -1,4 +1,5 @@
 import { dimColor, mixColor, PALETTE } from './palette.ts';
+import { HOME_VIEW } from '../engine/home-view.ts';
 import { LIFE, type Frame, type ShapeId } from './timeline.ts';
 
 /**
@@ -92,9 +93,9 @@ const bell = (t: number, center: number, width: number): number => Math.exp(-(((
 const lerp = (a: number, b: number, k: number): number => (k <= 0 ? a : k >= 1 ? b : a + (b - a) * k);
 const lerp3 = (a: Vec3, b: Vec3, k: number): Vec3 => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
 
-/** Vista inicial do atlas: a figura humana termina exatamente nela. Na fase 2 estes números passam a vir do motor. */
-const HOME_POSITION: Vec3 = [0, 1.0, 3.2];
-const HOME_TARGET: Vec3 = [0, 0.87, 0];
+/** Vista inicial do atlas: a figura humana termina exatamente nela. Os números são os do motor. */
+const HOME_POSITION: Vec3 = [HOME_VIEW.target[0], HOME_VIEW.cameraY, HOME_VIEW.target[2] + HOME_VIEW.distance];
+const HOME_TARGET: Vec3 = [...HOME_VIEW.target];
 const ORIGIN: Vec3 = [0, 0, 0];
 
 const P = PALETTE;
