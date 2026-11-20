@@ -53,3 +53,34 @@ test('a tela acompanha a mudança de tamanho da janela', async ({ page }) => {
   expect([cw, ch]).toEqual([1000, 700]);
   expect(w / h).toBeCloseTo(1000 / 700, 1);
 });
+
+/** Cor média (r, g, b) dos pixels claros do recorte central. */
+const corMedia = async (page: Page) => {
+  const png = (await page.screenshot({ clip: { x: 400, y: 150, width: 800, height: 600 } })).toString('base64');
+  return page.evaluate(async (b64) => {
+    const img = new Image();
+    img.src = 'data:image/png;base64,' + b64;
+    await img.decode();
+    const c = new OffscreenCanvas(img.width, img.height).getContext('2d')!;
+    c.drawImage(img, 0, 0);
+    const d = c.getImageData(0, 0, img.width, img.height).data;
+    const s = [0, 0, 0];
+    let n = 0;
+    for (let i = 0; i < d.length; i += 4) if (d[i]! + d[i + 1]! + d[i + 2]! > 120) { s[0] += d[i]!; s[1] += d[i + 1]!; s[2] += d[i + 2]!; n++; }
+    return n ? s.map((v) => v / n) : [0, 0, 0];
+  }, png);
+};
+
+test('a explosão espalha a luz; a Terra nasce quente e termina azul', async ({ page }) => {
+  await abrir(page, '?pausa');
+  await page.evaluate(() => (window as any).__intro.seek(15)); // a estrela na meia-idade, antes de inchar
+  const estrela = await claros(page);
+  await page.evaluate(() => (window as any).__intro.seek(27));
+  expect(await claros(page)).toBeGreaterThan(estrela * 1.5); // a luz ocupa mais tela depois da explosão
+  await page.evaluate(() => (window as any).__intro.seek(39));
+  const quente = await corMedia(page);
+  expect(quente[0]!).toBeGreaterThan(quente[2]!);            // incandescente: mais vermelho que azul
+  await page.evaluate(() => (window as any).__intro.seek(43.5));
+  const fria = await corMedia(page);
+  expect(fria[2]!).toBeGreaterThan(fria[0]!);                // azul
+});

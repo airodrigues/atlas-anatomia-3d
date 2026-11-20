@@ -126,11 +126,11 @@ function rest(shape: ShapeId, t: number, frame: Frame): Rest {
     }
     case 'remanescente':
       return {
-        size: 0.012, alpha: 0.06, contrast: 0.9, sharpness: 0.7, gas: 0.6, granule: 0, hot: 0.6, tone: 0.5, split: 0,
+        size: 0.012, alpha: 0.05, contrast: 0.8, sharpness: 0.7, gas: 0.7, granule: 0, hot: 0.75, tone: 0.55, split: 0,
         color: P.remanescente[0], colorDim: dimColor(P.remanescente[0], 0.3), colorHot: P.remanescenteQuente, color2: P.remanescente[1],
-        gain: 1.0, sparkle: 1, noiseAmp: 0.07, noiseFreq: 1.0, noiseSpeed: 0.12, breath: 0,
-        glow: 0, glowColor: P.remanescenteQuente, glowScale: 6, twinkle: 1,
-        camPos: [0, 0.6, 9.5], camTarget: ORIGIN, spin: [0, t * 0.06, 0], scale: 1 + 0.12 * ramp(t, 24, 30),
+        gain: 1.25 - 0.25 * ramp(t, 24, 31), sparkle: 1, noiseAmp: 0.06, noiseFreq: 1.3, noiseSpeed: 0.15, breath: 0,
+        glow: 0.22 * (1 - ramp(t, 22, 29)), glowColor: P.remanescenteQuente, glowScale: 6, twinkle: 1,
+        camPos: [0, 0.4, 10.6], camTarget: ORIGIN, spin: [0, t * 0.06, 0], scale: 1 + 0.12 * ramp(t, 22, 31),
       };
     case 'disco':
       return {
@@ -143,11 +143,11 @@ function rest(shape: ShapeId, t: number, frame: Frame): Rest {
     case 'terra': {
       const cool = smooth(ramp(t, 40.5, 43.2)); // de incandescente a azul
       return {
-        size: 0.01, alpha: 0.07, contrast: 0, sharpness: 0.75, gas: 0, granule: 1 - cool, hot: 0.6 * (1 - cool), tone: 0, split: cool,
+        size: 0.013, alpha: 0.2, contrast: 0.35 * (1 - cool), sharpness: 0.6, gas: 0, granule: 1 - 0.75 * cool, hot: 0.8 * (1 - cool) + 0.25 * cool, tone: 0, split: cool,
         color: mixColor(P.terra.magma, P.terra.continente, cool), colorDim: mixColor(P.terra.magmaEscuro, P.terra.oceano, cool),
         colorHot: mixColor(P.terra.magmaQuente, P.terra.nuvens, cool), color2: P.terra.continente,
-        gain: 1.15 - 0.1 * cool, sparkle: 0.3, noiseAmp: 0.012 * (1 - cool) + 0.003, noiseFreq: 3, noiseSpeed: 0.3, breath: 0,
-        glow: 0.12 * (1 - cool), glowColor: P.terra.magma, glowScale: 3, twinkle: 0,
+        gain: 1.5 - 0.2 * cool, sparkle: 0.3, noiseAmp: 0.012 * (1 - cool) + 0.003, noiseFreq: 3, noiseSpeed: 0.3, breath: 0,
+        glow: 0.28 * (1 - cool) + 0.1 * cool, glowColor: mixColor(P.terra.magma, P.terra.oceano, cool), glowScale: 3.2, twinkle: 0,
         camPos: [0, 0.25, 4.2], camTarget: ORIGIN, spin: [0, (t - 37) * 0.35, 0.2], scale: 1,
       };
     }
