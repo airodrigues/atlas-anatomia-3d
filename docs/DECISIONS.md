@@ -423,3 +423,8 @@ Abertura do site: uma sequência de cerca de 70 s em partículas de luz, da nuve
 - A faixa original fica em `arte/abertura/mountains-form-in-fire.mp3`; `npm run intro` recorta o trecho de 100,25 s a 172,5 s para `public/intro/musica.mp3`. O ápice e o acorde final da faixa estão a 48 s um do outro, o mesmo intervalo entre a explosão (20 s) e o clarão (68 s).
 - O volume acompanha a cena (`trackGain` em `src/intro/soundtrack.ts`): entra do silêncio em 3 s, fica pela metade até os 16 s e sobe até a explosão. A música termina sozinha durante a entrega; não há mais corte no clarão.
 - Medido no site: a música fica de 0,05 a 0,3 s atrás da animação, dentro da tolerância de 0,35 s. Eu não ouço: o encaixe foi julgado por mim pela curva de volume e pelo dono de ouvido.
+
+### Confirmado pelo dono (2026-11-20)
+
+- **Ordem na primeira visita:** a abertura toca antes do aviso "Antes de explorar"; o aviso aparece quando o atlas é entregue ("sim, abertura toca antes de explorar").
+- **"Pular"** vai para o trecho final, igual a quem entra pela segunda vez ("pular pula pro trecho final como se estivesse entrando pela segunda vez").
