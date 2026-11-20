@@ -177,7 +177,7 @@ Formato: data · decisão · motivo.
 - Áreas de fixação herdam a ficha do músculo correspondente e pertencem ao osso em que estão; não são rotuladas como origem/inserção.
 
 ### Para o dono decidir
-- Alguns itens listados como "sintomas" são avisos, não sintomas (ex.: "A ruptura é uma emergência", "Mais comum com o avanço da idade", "Costuma não dar sintomas"). Mantidos por serem úteis a um leigo; reescrever ou separar num campo próprio é decisão de conteúdo.
+- Alguns itens listados como "sintomas" são avisos, não sintomas (ex.: "A ruptura é uma emergência", "Mais comum com o avanço da idade", "Costuma não dar sintomas"). Mantidos por serem úteis a um leigo; reescrever ou separar num campo próprio é decisão de conteúdo. **Decidido pelo dono em 2026-11-20: separar, numa linha "Bom saber"** (ver o fim do Plano 6).
 
 ### Segue adiado
 - (Feito no Plano 5) Tradução para pt-BR dos nomes das peças sem ficha. Fichas para mais partes (meta do design: 250–300); revisão do conteúdo por profissional de saúde.
@@ -246,7 +246,7 @@ Toda chave decidida · chave desconhecida, repetida ou que já tem ficha · term
 ### Limites
 - **Nenhuma ficha foi revisada por profissional de saúde** (`revisado: false` em todas). São 201 textos novos com afirmações médicas: o risco de erro cresceu junto com a cobertura.
 - Fiz uma releitura completa e ajustei três frases que afirmavam frequência ("o mais usado", "onde mais se formam"). Uma simplificação conhecida: "canelite" está na ficha dos músculos da frente da perna, embora a dor na canela de quem corre envolva também músculos de trás.
-- Alguns itens na lista de sintomas continuam sendo avisos ("Costuma não dar sintomas", "Melhora sozinha em alguns dias"); a decisão de separá-los num campo próprio segue com o dono.
+- (Resolvido abaixo, em "Bom saber") Alguns itens na lista de sintomas eram avisos ("Costuma não dar sintomas", "Melhora sozinha em alguns dias").
 - A pele continua quase toda na ficha genérica (regiões do corpo não têm doença própria que valha uma ficha).
 
 ### Abrir a ficha de onde a peça herda
@@ -257,3 +257,14 @@ Toda chave decidida · chave desconhecida, repetida ou que já tem ficha · term
 ### Números (Edge, WebGPU)
 - Testes: 166 de lógica/pipeline, 54 de navegador, build (página 59,6 kB + motor 1,0 MB). Desempenho sem mudança (só dados e texto).
 - Numa das rodadas completas dois testes de navegador falharam (destaque da parte inteira; varredura na coxa); passaram isolados e na rodada completa seguinte. A máquina estava dividida com outra sessão; trato como instabilidade de tempo, não confirmada como tal.
+
+### "Bom saber": observações fora da lista de sintomas (decisão do dono, 2026-11-20)
+- **Público, nas palavras do dono:** leigos, crianças e adolescentes; algo visual que passe o mínimo de informação. Depois entra um aviso de que o conteúdo é genérico e de que é preciso consultar um médico ou especialista para se aprofundar.
+- **Campo novo por problema:** `bomSaber` (até 2 itens). **Regra de classificação:** sintoma é o que a pessoa sente ou vê, inclusive como ele se comporta ("melhora com o repouso", "piora ao subir escadas"); "Bom saber" é não dar sintomas, como evolui, quando costuma surgir, como se descobre e alerta de emergência. Nunca orientação de cuidado.
+- **Migração:** 67 itens em 63 dos 457 problemas, por tabela explícita (ficha, problema, texto exato). Os "…; é uma emergência" foram divididos em sintoma + "É uma emergência". Dois textos mudaram: o do sangramento nasal perdeu a instrução de apertar o nariz, e o da costocondrite deixou de tranquilizar ("sem falta de ar") e passou a alertar ("dor no peito com falta de ar ou suor frio é outro quadro e é uma emergência").
+- **Mínimo de sintomas:** passou de 2 para 1 por problema, desde que sintomas e "Bom saber" somem 2. **Seis problemas ficaram com um sintoma só** (aneurismas, prolapso da valva mitral, infertilidade masculina, obstrução do ducto, ínguas): o resto do que havia neles era observação.
+- **Onde aparece:** no cartão (uma linha, só do primeiro problema) e no painel (sob cada problema). Sem a linha no cartão, "É uma emergência" sumiria da superfície mais vista.
+- **A regra passou a ser verificada no build:** emergência, "não dá sintomas", "costuma não", "sozinho/a", "em alguns dias/semanas/meses" e "precisa de avaliação" não podem ficar entre os sintomas.
+- **Cobertura da revisão:** duas varreduras por padrão (91 e 52 candidatos, lidos um a um) sobre os 1.369 itens. Os demais não foram relidos nesta tarefa; pode haver observação que os padrões não pegam.
+- A dica do cartão passou a dizer "Clique nesta parte do corpo para saber mais": o cartão acompanha o mouse e não é clicável, e a frase antiga ("Clique para saber mais") parecia um botão.
+- Testes: 168 de lógica/pipeline, 55 de navegador, build.

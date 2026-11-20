@@ -6,7 +6,7 @@
     "oQueFaz": "Os ossos formam a estrutura que dá forma ao corpo. Também guardam cálcio e, por dentro, abrigam a medula óssea, onde o sangue é produzido.",
     "problemas": [
       { "nome": "Fratura (osso quebrado)", "sintomas": ["Dor forte no local", "Inchaço e mancha roxa", "Dificuldade para mexer ou apoiar"] },
-      { "nome": "Osteoporose (osso enfraquecido)", "sintomas": ["Costuma não dar sintomas no início", "Fraturas com pancadas leves", "Perda de altura com o tempo"] }
+      { "nome": "Osteoporose (osso enfraquecido)", "sintomas": ["Fraturas com pancadas leves", "Perda de altura com o tempo"], "bomSaber": ["Costuma não dar sintomas no início"] }
     ],
     "revisado": false
   },
@@ -17,7 +17,7 @@
     "oQueFaz": "Os músculos se prendem aos ossos por tendões. Quando encurtam, puxam o osso e geram movimento; também produzem boa parte do calor do corpo.",
     "problemas": [
       { "nome": "Distensão muscular (estiramento)", "sintomas": ["Dor súbita durante um esforço", "Inchaço ou mancha roxa", "Fraqueza ao usar o músculo"] },
-      { "nome": "Cãibra", "sintomas": ["Contração dolorosa e involuntária", "Músculo endurecido", "Passa em alguns minutos"] }
+      { "nome": "Cãibra", "sintomas": ["Contração dolorosa e involuntária", "Músculo endurecido"], "bomSaber": ["Passa em alguns minutos"] }
     ],
     "revisado": false
   },
@@ -68,8 +68,8 @@
     "funcao": "Levam o sangue rico em oxigênio do coração para todo o corpo.",
     "oQueFaz": "As artérias têm paredes grossas e elásticas, que aguentam a pressão de cada batida do coração. Vão se ramificando até virar vasos muito finos dentro dos tecidos.",
     "problemas": [
-      { "nome": "Aterosclerose (placas de gordura na parede da artéria)", "sintomas": ["Pode passar anos sem dar sintomas", "Dor ao esforço na região que recebe menos sangue", "Em casos graves, falta súbita de sangue no órgão"] },
-      { "nome": "Aneurisma (dilatação da parede)", "sintomas": ["Costuma não dar sintomas", "Às vezes dor ou pulsação no local", "A ruptura é uma emergência"] }
+      { "nome": "Aterosclerose (placas de gordura na parede da artéria)", "sintomas": ["Dor ao esforço na região que recebe menos sangue", "Em casos graves, falta súbita de sangue no órgão"], "bomSaber": ["Pode passar anos sem dar sintomas"] },
+      { "nome": "Aneurisma (dilatação da parede)", "sintomas": ["Às vezes dor ou pulsação no local"], "bomSaber": ["Costuma não dar sintomas", "A ruptura é uma emergência"] }
     ],
     "revisado": false
   },
@@ -121,7 +121,7 @@
     "funcao": "Filtra o líquido dos tecidos e ajuda o corpo a se defender de infecções.",
     "oQueFaz": "Os linfonodos são pequenos filtros espalhados pelo corpo, cheios de células de defesa. A linfa passa por eles antes de voltar para o sangue.",
     "problemas": [
-      { "nome": "Linfonodos inchados (ínguas)", "sintomas": ["Caroço dolorido sob a pele", "Costuma aparecer junto com infecções", "Às vezes febre"] }
+      { "nome": "Linfonodos inchados (ínguas)", "sintomas": ["Caroço dolorido sob a pele", "Às vezes febre"], "bomSaber": ["Costuma aparecer junto com infecções"] }
     ],
     "revisado": false
   },

@@ -31,4 +31,5 @@ export function displayName(engine: Engine, id: string): DisplayName {
 
 export const TAG_INGLES = 'nome técnico em inglês';
 export const ROTULO_INGLES = 'Em inglês';
+export const ROTULO_BOM_SABER = 'Bom saber';
 export const AVISO = 'Conteúdo educativo. Não substitui avaliação médica.';

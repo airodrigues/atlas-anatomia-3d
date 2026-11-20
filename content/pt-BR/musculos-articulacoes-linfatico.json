@@ -34,7 +34,7 @@
     "funcao": "Dobra o tronco para a frente e ajuda a firmar a barriga.",
     "oQueFaz": "São duas faixas verticais na frente da barriga, divididas por tendões que formam os \"gomos\". Também ajudam a tossir e a fazer força.",
     "problemas": [
-      { "nome": "Diástase (afastamento dos dois lados do músculo)", "sintomas": ["Saliência no meio da barriga ao fazer força", "Fraqueza no abdome", "Comum depois da gravidez"] },
+      { "nome": "Diástase (afastamento dos dois lados do músculo)", "sintomas": ["Saliência no meio da barriga ao fazer força", "Fraqueza no abdome"], "bomSaber": ["Comum depois da gravidez"] },
       { "nome": "Distensão abdominal", "sintomas": ["Dor ao contrair a barriga", "Piora ao tossir ou levantar da cama", "Sensibilidade ao toque"] }
     ],
     "revisado": false
@@ -84,7 +84,7 @@
     "funcao": "É o principal músculo da respiração.",
     "oQueFaz": "É uma cúpula de músculo que separa o tórax do abdome. Ao contrair, desce e puxa o ar para os pulmões; ao relaxar, sobe e o ar sai.",
     "problemas": [
-      { "nome": "Soluço", "sintomas": ["Contrações repetidas e involuntárias", "Som característico", "Quase sempre passa sozinho"] },
+      { "nome": "Soluço", "sintomas": ["Contrações repetidas e involuntárias", "Som característico"], "bomSaber": ["Quase sempre passa sozinho"] },
       { "nome": "Hérnia de hiato (parte do estômago sobe pelo diafragma)", "sintomas": ["Azia", "Queimação no peito", "Piora ao deitar depois de comer"] }
     ],
     "revisado": false
@@ -156,7 +156,7 @@
     "funcao": "Filtram a linfa e ativam as células de defesa contra infecções.",
     "oQueFaz": "São pequenos caroços em forma de feijão, agrupados no pescoço, nas axilas, na virilha e dentro do tórax e do abdome. Incham quando estão combatendo uma infecção por perto.",
     "problemas": [
-      { "nome": "Linfonodos inchados por infecção (ínguas)", "sintomas": ["Caroço dolorido e móvel", "Aparece junto com gripe, dor de garganta ou ferida próxima", "Diminui em algumas semanas"] },
+      { "nome": "Linfonodos inchados por infecção (ínguas)", "sintomas": ["Caroço dolorido e móvel"], "bomSaber": ["Aparece junto com gripe, dor de garganta ou ferida próxima", "Diminui em algumas semanas"] },
       { "nome": "Linfoma (câncer dos linfonodos)", "sintomas": ["Caroço que cresce e não dói", "Febre e suor à noite", "Perda de peso sem explicação"] }
     ],
     "revisado": false
@@ -176,7 +176,7 @@
     "funcao": "Amadurece células de defesa chamadas linfócitos T.",
     "oQueFaz": "Fica atrás do esterno, na frente do coração. É grande e ativo na infância e vai encolhendo depois da adolescência, sendo substituído aos poucos por gordura.",
     "problemas": [
-      { "nome": "Timoma (tumor do timo)", "sintomas": ["Muitas vezes sem sintomas", "Tosse ou dor no peito", "Falta de ar"] },
+      { "nome": "Timoma (tumor do timo)", "sintomas": ["Tosse ou dor no peito", "Falta de ar"], "bomSaber": ["Muitas vezes sem sintomas"] },
       { "nome": "Miastenia grave (doença ligada ao timo)", "sintomas": ["Pálpebras caídas", "Visão dupla", "Fraqueza que piora ao longo do dia"] }
     ],
     "revisado": false

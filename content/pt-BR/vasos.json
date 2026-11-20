@@ -4,8 +4,8 @@
     "funcao": "É a maior artéria do corpo: recebe o sangue do coração e o distribui para todos os órgãos.",
     "oQueFaz": "A aorta sai do coração, faz uma curva no tórax e desce pelo abdome, soltando ramos para a cabeça, os braços, os órgãos e as pernas.",
     "problemas": [
-      { "nome": "Aneurisma da aorta (dilatação)", "sintomas": ["Costuma não dar sintomas", "Às vezes pulsação ou dor na barriga ou nas costas", "A ruptura é uma emergência"] },
-      { "nome": "Dissecção da aorta (rasgo na parede)", "sintomas": ["Dor súbita e muito forte no peito ou nas costas", "Suor frio", "Desmaio; é uma emergência"] }
+      { "nome": "Aneurisma da aorta (dilatação)", "sintomas": ["Às vezes pulsação ou dor na barriga ou nas costas"], "bomSaber": ["Costuma não dar sintomas", "A ruptura é uma emergência"] },
+      { "nome": "Dissecção da aorta (rasgo na parede)", "sintomas": ["Dor súbita e muito forte no peito ou nas costas", "Suor frio", "Desmaio"], "bomSaber": ["É uma emergência"] }
     ],
     "revisado": false
   },
@@ -15,7 +15,7 @@
     "oQueFaz": "As coronárias nascem no começo da aorta e contornam o coração. Como o coração trabalha sem parar, depende delas o tempo todo.",
     "problemas": [
       { "nome": "Doença coronariana (placas de gordura)", "sintomas": ["Dor ou aperto no peito ao esforço (angina)", "Falta de ar", "Cansaço fácil"] },
-      { "nome": "Infarto (artéria entupida de repente)", "sintomas": ["Dor forte no peito que não passa", "Dor no braço, no queixo ou nas costas", "Suor frio e enjoo; é uma emergência"] }
+      { "nome": "Infarto (artéria entupida de repente)", "sintomas": ["Dor forte no peito que não passa", "Dor no braço, no queixo ou nas costas", "Suor frio e enjoo"], "bomSaber": ["É uma emergência"] }
     ],
     "revisado": false
   },
@@ -24,7 +24,7 @@
     "funcao": "Levam o sangue do coração para os pulmões, onde ele recebe oxigênio.",
     "oQueFaz": "Saem do lado direito do coração e se dividem em ramos para cada pulmão. São as únicas artérias que carregam sangue pobre em oxigênio.",
     "problemas": [
-      { "nome": "Embolia pulmonar (coágulo no pulmão)", "sintomas": ["Falta de ar súbita", "Dor no peito ao respirar", "Coração acelerado; é uma emergência"] },
+      { "nome": "Embolia pulmonar (coágulo no pulmão)", "sintomas": ["Falta de ar súbita", "Dor no peito ao respirar", "Coração acelerado"], "bomSaber": ["É uma emergência"] },
       { "nome": "Hipertensão pulmonar", "sintomas": ["Falta de ar aos esforços", "Cansaço", "Inchaço nas pernas"] }
     ],
     "revisado": false
@@ -45,7 +45,7 @@
     "oQueFaz": "É a continuação da artéria que vem da pelve. Passa pela virilha, onde dá para sentir o pulso, e desce pela coxa até atrás do joelho.",
     "problemas": [
       { "nome": "Doença arterial periférica (artéria estreitada)", "sintomas": ["Dor na panturrilha ao andar, que melhora parando", "Pés frios", "Feridas que demoram a cicatrizar"] },
-      { "nome": "Obstrução súbita da artéria", "sintomas": ["Dor forte na perna", "Perna pálida e fria", "Formigamento; é uma emergência"] }
+      { "nome": "Obstrução súbita da artéria", "sintomas": ["Dor forte na perna", "Perna pálida e fria", "Formigamento"], "bomSaber": ["É uma emergência"] }
     ],
     "revisado": false
   },
@@ -65,7 +65,7 @@
     "funcao": "Traz o sangue do cérebro, do rosto e do pescoço de volta em direção ao coração.",
     "oQueFaz": "Desce pelo pescoço ao lado da artéria carótida e se junta à veia do braço para formar as grandes veias do tórax.",
     "problemas": [
-      { "nome": "Trombose da jugular (coágulo)", "sintomas": ["Dor e inchaço no pescoço", "Febre em alguns casos", "Às vezes ligada a cateter"] },
+      { "nome": "Trombose da jugular (coágulo)", "sintomas": ["Dor e inchaço no pescoço", "Febre em alguns casos"], "bomSaber": ["Às vezes ligada a cateter"] },
       { "nome": "Jugular saltada (sinal de pressão alta no lado direito do coração)", "sintomas": ["Veia do pescoço visível mesmo sentado", "Falta de ar", "Inchaço nas pernas"] }
     ],
     "revisado": false

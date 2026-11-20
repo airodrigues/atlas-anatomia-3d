@@ -235,3 +235,29 @@ test('peça que herda de uma ficha de conjunto: o painel diz de onde vem e abre 
   await expect(panel.getByTestId('relacionado')).toHaveCount(0);
   expect(logs).toEqual([]);
 });
+
+test('bom saber: observações ficam numa linha própria, fora da lista de sintomas, no cartão e no painel', async ({ page }) => {
+  await open(page);
+  // cartão: fígado (primeiro problema tem uma observação)
+  const [x, y, piece] = await pointWhere(page, 'liver', `a.info(id).landmark === 'liver'`, 0.35);
+  await moveTo(page, x, y, piece);
+  const card = page.getByTestId('info-card');
+  await expect(card.locator('h2')).toHaveText('Fígado');
+  await expect(card.getByTestId('bom-saber')).toHaveText('Bom saber: Costuma não dar sintomas no início');
+  for (const chip of await card.getByTestId('sintoma').allTextContents()) expect(chip).not.toMatch(/Costuma não/);
+  // o cartão inteiro cabe na tela
+  const box = (await card.boundingBox())!;
+  expect(box.y + box.height).toBeLessThanOrEqual(page.viewportSize()!.height);
+
+  // painel: aneurisma da aorta mostra o sintoma e, à parte, as duas observações
+  await atlas(page, `a.focus('aorta')`);
+  const panel = page.getByTestId('detail-panel');
+  const aneurisma = panel.getByTestId('problema').filter({ hasText: 'Aneurisma da aorta' });
+  await expect(aneurisma.getByTestId('bom-saber')).toHaveText('Bom saber: Costuma não dar sintomas · A ruptura é uma emergência');
+  expect(await aneurisma.locator('li').allTextContents()).toEqual(['Às vezes pulsação ou dor na barriga ou nas costas']);
+  // problema sem observação não mostra a linha
+  const first = panel.getByTestId('problema').filter({ hasText: 'Dissecção da aorta' });
+  await expect(first.getByTestId('bom-saber')).toHaveText('Bom saber: É uma emergência');
+  await atlas(page, `(a.home(), a.focus('heart'))`);
+  await expect(panel.getByTestId('problema').first().getByTestId('bom-saber')).toHaveCount(0);
+});

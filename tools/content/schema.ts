@@ -1,6 +1,18 @@
 import { slugify } from '../pipeline/names.ts';
 import type { Structure } from '../pipeline/types.ts';
 
+/** Um problema comum da estrutura, como aparece no cartão e no painel. */
+export interface Problema {
+  nome: string;
+  /** O que a pessoa sente ou vê, inclusive como o sintoma se comporta ("piora ao subir escadas"). */
+  sintomas: string[];
+  /**
+   * Observações que não são sintomas: não dar sintomas, como evolui, quando costuma surgir, como se descobre, alerta de emergência.
+   * Nunca orientação de cuidado ou tratamento.
+   */
+  bomSaber?: string[];
+}
+
 /** Ficha de conteúdo, em linguagem para leigos. Chave = nome-base da estrutura (esquerdo e direito compartilham). */
 export interface Entry {
   key: string;
@@ -10,7 +22,7 @@ export interface Entry {
   funcao: string;
   oQueFaz: string;
   /** O primeiro aparece no cartão de hover como "um problema comum". */
-  problemas: { nome: string; sintomas: string[] }[];
+  problemas: Problema[];
   curiosidade?: string;
   /**
    * `false` = ficha de parte interna (átrio, lobo, ligamento) ou de conjunto amplo (músculos da mão):
@@ -24,26 +36,32 @@ export interface Entry {
 const hasDigit = /\d|%/;
 const RANKING = /\bmais comu(m|ns)\b|\bmais frequentes?\b|\bprincipa(l|is)\b/i;
 const TREATMENT = /\b(tratamento|trata-se com|rem[eé]dios?|medicamentos?|tome|tomar|dose|cirurgia resolve|antibi[oó]tico|anti-inflamat[oó]rio)\b/i;
+/** Observação escrita como sintoma: ausência de sintoma, evolução espontânea ou alerta de emergência. */
+const NOT_A_SYMPTOM =
+  /emergência|precisa de avaliação|não d[áa]r? (outros )?sintomas?|nenhum sintoma|\bsem (outros )?sintomas\b|\bcostumam? não\b|\b(some|somem|melhora|melhoram|passa|passam|para) sozinh[oa]s?\b|\bem algu(ns|mas) (dias|semanas|meses)\b/i;
 
 /**
  * Regras de redação das fichas: nos problemas e na função não há números (prevalência não é verificável aqui),
- * nem "mais comum / principal", nem orientação de tratamento. Devolve os defeitos (vazio = passa).
+ * nem "mais comum / principal", nem orientação de tratamento; observação vai em "bom saber", não entre os sintomas.
+ * Devolve os defeitos (vazio = passa).
  */
 export function lintWording(e: Entry): string[] {
   const out: string[] = [];
   const bad = (msg: string, text: string) => out.push(`${e.key}: ${msg} — "${text}"`);
-  const strict = [...e.problemas.flatMap((p) => [p.nome, ...p.sintomas])];
+  const strict = [...e.problemas.flatMap((p) => [p.nome, ...p.sintomas, ...(p.bomSaber ?? [])])];
   for (const t of strict) {
-    if (hasDigit.test(t)) bad('número em problema ou sintoma', t);
-    if (RANKING.test(t)) bad('"mais comum/principal" em problema ou sintoma', t);
+    if (hasDigit.test(t)) bad('número em problema, sintoma ou bom saber', t);
+    if (RANKING.test(t)) bad('"mais comum/principal" em problema, sintoma ou bom saber', t);
     if (TREATMENT.test(t)) bad('orientação de tratamento', t);
   }
+  for (const p of e.problemas) for (const s of p.sintomas) if (NOT_A_SYMPTOM.test(s)) bad('observação entre os sintomas (mova para "bom saber")', s);
   if (RANKING.test(e.funcao) && /risco|problema|doença|causa/i.test(e.funcao)) bad('"principal/mais comum" ligado a risco ou doença na função', e.funcao);
   for (const t of [e.funcao, e.oQueFaz]) if (TREATMENT.test(t)) bad('orientação de tratamento', t);
   return out;
 }
 
-export const LIMITS = { funcao: 160, oQueFaz: 420, problemas: [1, 6], sintomas: [2, 4] } as const;
+/** `sintomas` e `bomSaber` juntos somam pelo menos `itensPorProblema`. */
+export const LIMITS = { funcao: 160, oQueFaz: 420, problemas: [1, 6], sintomas: [1, 4], bomSaber: [0, 2], itensPorProblema: 2 } as const;
 
 export const baseKey = (s: Pick<Structure, 'base'>): string => slugify(s.base, null);
 
@@ -66,9 +84,16 @@ export function validateEntry(e: unknown): string[] {
   } else {
     for (const p of x.problemas) {
       if (!isText(p?.nome)) bad('problema sem nome');
+      const extra = p?.bomSaber;
+      if (extra !== undefined && (!Array.isArray(extra) || extra.length > LIMITS.bomSaber[1] || !extra.every(isText))) {
+        bad(`bomSaber de "${p?.nome}" deve ter até ${LIMITS.bomSaber[1]} itens não vazios`);
+      }
       if (!Array.isArray(p?.sintomas) || p.sintomas.length < LIMITS.sintomas[0] || p.sintomas.length > LIMITS.sintomas[1]) {
         bad(`sintomas de "${p?.nome}" deve ter de ${LIMITS.sintomas[0]} a ${LIMITS.sintomas[1]} itens`);
       } else if (!p.sintomas.every(isText)) bad(`sintoma vazio em "${p.nome}"`);
+      else if (p.sintomas.length + (Array.isArray(extra) ? extra.length : 0) < LIMITS.itensPorProblema) {
+        bad(`sintomas e bomSaber de "${p.nome}" devem somar pelo menos ${LIMITS.itensPorProblema} itens`);
+      }
     }
   }
   if (x.alvoDoMouse !== undefined && typeof x.alvoDoMouse !== 'boolean') bad('alvoDoMouse deve ser true ou false');

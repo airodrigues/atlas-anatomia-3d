@@ -58,7 +58,7 @@
     "funcao": "Levam e amplificam as vibrações do tímpano até a orelha interna.",
     "oQueFaz": "São três, em cadeia: martelo, bigorna e estribo. Ficam na orelha média e são os menores ossos do corpo.",
     "problemas": [
-      { "nome": "Perda de audição de condução (ossinhos presos ou desligados)", "sintomas": ["Audição abafada", "Dificuldade para ouvir sons baixos", "Pode aparecer depois de otites repetidas"] }
+      { "nome": "Perda de audição de condução (ossinhos presos ou desligados)", "sintomas": ["Audição abafada", "Dificuldade para ouvir sons baixos"], "bomSaber": ["Pode aparecer depois de otites repetidas"] }
     ],
     "curiosidade": "O estribo é o menor osso do corpo humano.",
     "revisado": false
@@ -98,7 +98,7 @@
     "funcao": "É a ponta final da coluna; serve de apoio ao sentar e de fixação para músculos do assoalho da bacia.",
     "oQueFaz": "É formado por pequenas vértebras fundidas, abaixo do sacro. É o que restou da cauda dos nossos ancestrais.",
     "problemas": [
-      { "nome": "Dor no cóccix (coccidínia)", "sintomas": ["Dor ao sentar, principalmente em superfícies duras", "Dor ao levantar da cadeira", "Costuma aparecer depois de uma queda sentada"] }
+      { "nome": "Dor no cóccix (coccidínia)", "sintomas": ["Dor ao sentar, principalmente em superfícies duras", "Dor ao levantar da cadeira"], "bomSaber": ["Costuma aparecer depois de uma queda sentada"] }
     ],
     "revisado": false
   },
@@ -126,7 +126,7 @@
     "funcao": "Ligam as costelas ao esterno e dão elasticidade ao tórax para a respiração.",
     "oQueFaz": "São barras de cartilagem na frente do tórax. As sete primeiras costelas têm cada uma a sua; as três seguintes se prendem à cartilagem de cima.",
     "problemas": [
-      { "nome": "Costocondrite (inflamação da cartilagem)", "sintomas": ["Dor no peito que piora ao apertar o local", "Dor ao respirar fundo ou tossir", "Sem falta de ar nem suor frio"] }
+      { "nome": "Costocondrite (inflamação da cartilagem)", "sintomas": ["Dor no peito que piora ao apertar o local", "Dor ao respirar fundo ou tossir"], "bomSaber": ["Dor no peito com falta de ar ou suor frio é outro quadro e é uma emergência"] }
     ],
     "revisado": false
   },
@@ -341,7 +341,7 @@
     "oQueFaz": "A do dedão é a maior e a que recebe mais carga. Embaixo dela ficam dois ossinhos que funcionam como roldanas para os tendões.",
     "problemas": [
       { "nome": "Joanete (hálux valgo)", "sintomas": ["Calombo na base do dedão", "Dedão desviado para os outros dedos", "Dor com sapato apertado"] },
-      { "nome": "Crise de gota", "sintomas": ["Dor súbita e muito forte na base do dedão", "Junta vermelha, quente e inchada", "Costuma começar de madrugada"] }
+      { "nome": "Crise de gota", "sintomas": ["Dor súbita e muito forte na base do dedão", "Junta vermelha, quente e inchada"], "bomSaber": ["Costuma começar de madrugada"] }
     ],
     "revisado": false
   },

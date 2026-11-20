@@ -4,7 +4,7 @@
     "funcao": "Protege o encéfalo e dá forma à cabeça e ao rosto.",
     "oQueFaz": "É formado por vários ossos unidos por articulações fixas, as suturas. Tem aberturas por onde passam nervos e vasos e as cavidades dos olhos, do nariz e dos ouvidos.",
     "problemas": [
-      { "nome": "Traumatismo craniano", "sintomas": ["Dor de cabeça depois de pancada", "Sonolência ou confusão", "Vômitos; precisa de avaliação"] },
+      { "nome": "Traumatismo craniano", "sintomas": ["Dor de cabeça depois de pancada", "Sonolência ou confusão", "Vômitos"], "bomSaber": ["Precisa de avaliação médica"] },
       { "nome": "Sinusite (inflamação das cavidades dos ossos do rosto)", "sintomas": ["Dor ou pressão no rosto", "Nariz entupido", "Secreção espessa"] }
     ],
     "revisado": false
@@ -36,7 +36,7 @@
     "problemas": [
       { "nome": "Dor lombar (lombalgia)", "sintomas": ["Dor na parte de baixo das costas", "Rigidez", "Piora ao ficar muito tempo na mesma posição"] },
       { "nome": "Hérnia de disco", "sintomas": ["Dor que vai para a perna ou o braço", "Formigamento", "Fraqueza"] },
-      { "nome": "Escoliose (coluna torta para o lado)", "sintomas": ["Ombros ou quadris desnivelados", "Costas assimétricas ao se curvar", "Costuma não doer no início"] }
+      { "nome": "Escoliose (coluna torta para o lado)", "sintomas": ["Ombros ou quadris desnivelados", "Costas assimétricas ao se curvar"], "bomSaber": ["Costuma não doer no início"] }
     ],
     "revisado": false
   },
@@ -115,7 +115,7 @@
     "funcao": "Liga a coluna às pernas e sustenta os órgãos da pelve.",
     "oQueFaz": "Cada lado é a união de três ossos: ílio, ísquio e púbis. Juntos com o sacro formam a bacia. A cavidade lateral, o acetábulo, recebe a cabeça do fêmur.",
     "problemas": [
-      { "nome": "Fratura da bacia", "sintomas": ["Dor forte no quadril ou na virilha", "Não consegue apoiar o peso", "Geralmente depois de queda ou acidente"] },
+      { "nome": "Fratura da bacia", "sintomas": ["Dor forte no quadril ou na virilha", "Não consegue apoiar o peso"], "bomSaber": ["Geralmente depois de queda ou acidente"] },
       { "nome": "Artrose do quadril", "sintomas": ["Dor na virilha ao andar", "Rigidez", "Dificuldade para calçar sapatos"] }
     ],
     "revisado": false

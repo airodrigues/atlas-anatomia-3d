@@ -14,7 +14,7 @@
     "funcao": "Recebe e tritura os alimentos, começa a digestão com a saliva e participa da fala.",
     "oQueFaz": "Dentes, língua, bochechas e saliva trabalham juntos para transformar a comida em uma massa fácil de engolir. A boca também molda os sons da voz e é uma das entradas de ar para a respiração.",
     "problemas": [
-      { "nome": "Afta", "sintomas": ["Ferida pequena e dolorida na parte interna da boca", "Ardor ao comer alimentos ácidos ou salgados", "Melhora sozinha em alguns dias"] },
+      { "nome": "Afta", "sintomas": ["Ferida pequena e dolorida na parte interna da boca", "Ardor ao comer alimentos ácidos ou salgados"], "bomSaber": ["Melhora sozinha em alguns dias"] },
       { "nome": "Candidíase oral (sapinho)", "sintomas": ["Placas brancas na língua e nas bochechas", "Ardor na boca", "Gosto alterado"] }
     ],
     "revisado": false
@@ -103,7 +103,7 @@
     "problemas": [
       { "nome": "Síndrome do intestino irritável", "sintomas": ["Cólicas que aliviam ao evacuar", "Diarreia, prisão de ventre ou as duas alternadas", "Barriga estufada e gases"] },
       { "nome": "Diverticulite", "sintomas": ["Dor na parte de baixo da barriga, mais à esquerda", "Febre", "Mudança no ritmo do intestino"] },
-      { "nome": "Pólipos e câncer de cólon", "sintomas": ["Sangue nas fezes", "Mudança persistente no ritmo do intestino", "No início costuma não dar sintomas"] }
+      { "nome": "Pólipos e câncer de cólon", "sintomas": ["Sangue nas fezes", "Mudança persistente no ritmo do intestino"], "bomSaber": ["No início costuma não dar sintomas"] }
     ],
     "revisado": false
   },
@@ -142,7 +142,7 @@
     "oQueFaz": "Os pelos e o muco da cavidade nasal prendem poeira e microrganismos. As conchas nasais aumentam a superfície de contato com o ar. No teto da cavidade ficam as células que percebem os cheiros.",
     "problemas": [
       { "nome": "Rinite alérgica", "sintomas": ["Espirros em sequência", "Coriza clara e nariz entupido", "Coceira no nariz e nos olhos"] },
-      { "nome": "Sangramento nasal", "sintomas": ["Sangue saindo por uma narina", "Costuma parar ao apertar o nariz por alguns minutos", "Sangue que escorre para a garganta"] },
+      { "nome": "Sangramento nasal", "sintomas": ["Sangue saindo por uma narina", "Sangue que escorre para a garganta"], "bomSaber": ["Costuma parar sozinho em poucos minutos"] },
       { "nome": "Desvio de septo", "sintomas": ["Nariz entupido de um lado", "Ronco", "Sinusites de repetição"] }
     ],
     "revisado": false
@@ -203,7 +203,7 @@
     "oQueFaz": "Os espermatozoides nascem nos testículos, amadurecem no epidídimo e sobem pelo ducto deferente. No caminho recebem os líquidos das glândulas seminais e da próstata, formando o sêmen, que sai pela uretra.",
     "problemas": [
       { "nome": "Infecções sexualmente transmissíveis", "sintomas": ["Secreção pela uretra", "Feridas ou verrugas na região genital", "Ardor ao urinar"] },
-      { "nome": "Infertilidade masculina", "sintomas": ["Dificuldade do casal para engravidar", "Costuma não dar outros sintomas"] }
+      { "nome": "Infertilidade masculina", "sintomas": ["Dificuldade do casal para engravidar"], "bomSaber": ["Costuma não dar outros sintomas"] }
     ],
     "revisado": false
   },
@@ -212,7 +212,7 @@
     "funcao": "Órgão da relação sexual e da saída da urina no homem.",
     "oQueFaz": "É formado por três cilindros de tecido esponjoso: dois corpos cavernosos e um corpo esponjoso, que envolve a uretra e termina na glande. Na ereção, esses tecidos se enchem de sangue.",
     "problemas": [
-      { "nome": "Disfunção erétil", "sintomas": ["Dificuldade para ter ou manter a ereção", "Ereção menos firme", "Pode ser sinal de problema de circulação"] },
+      { "nome": "Disfunção erétil", "sintomas": ["Dificuldade para ter ou manter a ereção", "Ereção menos firme"], "bomSaber": ["Pode ser sinal de problema de circulação"] },
       { "nome": "Fimose", "sintomas": ["Pele que não deixa expor a glande", "Dor ou dificuldade na ereção", "Inflamações de repetição"] },
       { "nome": "Balanite (inflamação da glande)", "sintomas": ["Vermelhidão e coceira na glande", "Secreção sob a pele", "Ardor ao urinar"] }
     ],
@@ -232,7 +232,7 @@
     "funcao": "Leva os espermatozoides do epidídimo até perto da próstata.",
     "oQueFaz": "É um canal firme, um de cada lado, que sobe do saco escrotal, passa pela virilha e dá a volta por trás da bexiga. Ali se junta ao canal da glândula seminal.",
     "problemas": [
-      { "nome": "Obstrução do ducto (uma causa de infertilidade)", "sintomas": ["Dificuldade do casal para engravidar", "Costuma não causar dor"] }
+      { "nome": "Obstrução do ducto (uma causa de infertilidade)", "sintomas": ["Dificuldade do casal para engravidar"], "bomSaber": ["Costuma não causar dor"] }
     ],
     "curiosidade": "A vasectomia é o corte desse canal dos dois lados.",
     "revisado": false
@@ -269,7 +269,7 @@
     "funcao": "Controlam a quantidade de cálcio no sangue.",
     "oQueFaz": "São em geral quatro glândulas do tamanho de um grão de arroz, coladas atrás da tireoide. Seu hormônio retira cálcio dos ossos, aumenta a absorção no intestino e reduz a perda pela urina.",
     "problemas": [
-      { "nome": "Hiperparatireoidismo (hormônio em excesso)", "sintomas": ["Ossos fracos e dores nos ossos", "Pedras nos rins", "Cansaço e, muitas vezes, nenhum sintoma"] }
+      { "nome": "Hiperparatireoidismo (hormônio em excesso)", "sintomas": ["Ossos fracos e dores nos ossos", "Pedras nos rins", "Cansaço"], "bomSaber": ["Muitas vezes não dá sintoma nenhum"] }
     ],
     "revisado": false
   },
@@ -318,7 +318,7 @@
     "oQueFaz": "Forra o fundo do olho por dentro. Tem células para a visão em pouca luz e células para as cores e os detalhes, concentradas no centro, na mácula.",
     "problemas": [
       { "nome": "Descolamento de retina", "sintomas": ["Flashes de luz", "Muitos pontos escuros flutuando de repente", "Sombra ou cortina cobrindo parte da visão"] },
-      { "nome": "Retinopatia diabética", "sintomas": ["No início não dá sintomas", "Visão embaçada ou com manchas", "Perda de visão aos poucos"] },
+      { "nome": "Retinopatia diabética", "sintomas": ["Visão embaçada ou com manchas", "Perda de visão aos poucos"], "bomSaber": ["No início não dá sintomas"] },
       { "nome": "Degeneração macular", "sintomas": ["Mancha no centro da visão", "Linhas retas que parecem tortas", "Dificuldade para ler e reconhecer rostos"] }
     ],
     "revisado": false

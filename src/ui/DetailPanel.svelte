@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import type { Engine } from '../engine/engine';
-  import { AVISO, displayName, inlineName, ROTULO_INGLES, TAG_INGLES } from './names';
+  import { AVISO, displayName, inlineName, ROTULO_BOM_SABER, ROTULO_INGLES, TAG_INGLES } from './names';
 
   // Painel do foco: conteúdo completo da estrutura em que o usuário entrou.
   let { engine }: { engine: Engine } = $props();
@@ -59,6 +59,9 @@
           <ul>
             {#each p.sintomas as s (s)}<li>{s}</li>{/each}
           </ul>
+          {#if p.bomSaber?.length}
+            <p class="saber" data-testid="bom-saber"><strong>{ROTULO_BOM_SABER}:</strong> {p.bomSaber.join(' · ')}</p>
+          {/if}
         </div>
       {/each}
       {#if info.own?.curiosidade}
@@ -151,6 +154,14 @@
   }
   .problem {
     margin-top: 8px;
+  }
+  .saber {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: var(--texto-suave);
+  }
+  .saber strong {
+    color: var(--texto);
   }
   ul {
     margin: 2px 0 0;

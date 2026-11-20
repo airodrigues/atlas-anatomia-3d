@@ -14,7 +14,7 @@
     "funcao": "Guarda a bile produzida pelo fígado e a solta no intestino depois das refeições.",
     "oQueFaz": "A vesícula é uma pequena bolsa embaixo do fígado. Quando comemos gordura, ela se contrai e manda a bile para o intestino, onde ajuda a digerir.",
     "problemas": [
-      { "nome": "Pedra na vesícula (cálculo biliar)", "sintomas": ["Dor no lado direito da barriga depois de comer gordura", "Enjoo", "Às vezes não dá sintoma nenhum"] },
+      { "nome": "Pedra na vesícula (cálculo biliar)", "sintomas": ["Dor no lado direito da barriga depois de comer gordura", "Enjoo"], "bomSaber": ["Às vezes não dá sintoma nenhum"] },
       { "nome": "Colecistite (inflamação da vesícula)", "sintomas": ["Dor forte e contínua no lado direito da barriga", "Febre", "Vômitos"] }
     ],
     "revisado": false
@@ -25,7 +25,7 @@
     "oQueFaz": "O baço fica do lado esquerdo, atrás das costelas. Funciona como um filtro do sangue e guarda células de defesa e plaquetas.",
     "problemas": [
       { "nome": "Baço aumentado (esplenomegalia)", "sintomas": ["Sensação de estômago cheio com pouca comida", "Desconforto no lado esquerdo da barriga", "Cansaço"] },
-      { "nome": "Ruptura do baço depois de pancada", "sintomas": ["Dor no lado esquerdo da barriga", "Tontura", "Palidez; é uma emergência"] }
+      { "nome": "Ruptura do baço depois de pancada", "sintomas": ["Dor no lado esquerdo da barriga", "Tontura", "Palidez"], "bomSaber": ["É uma emergência"] }
     ],
     "revisado": false
   },
@@ -45,7 +45,7 @@
     "oQueFaz": "A traqueia é um tubo mantido aberto por anéis de cartilagem. Por dentro, tem muco e pequenos cílios que seguram poeira e germes e os empurram para fora.",
     "problemas": [
       { "nome": "Traqueíte (inflamação da traqueia)", "sintomas": ["Tosse seca", "Rouquidão", "Dor ou ardência ao respirar fundo"] },
-      { "nome": "Engasgo (objeto preso na via aérea)", "sintomas": ["Tosse forte e súbita", "Dificuldade para respirar ou falar", "Lábios arroxeados; é uma emergência"] }
+      { "nome": "Engasgo (objeto preso na via aérea)", "sintomas": ["Tosse forte e súbita", "Dificuldade para respirar ou falar", "Lábios arroxeados"], "bomSaber": ["É uma emergência"] }
     ],
     "revisado": false
   },
@@ -87,7 +87,7 @@
     "problemas": [
       { "nome": "Prisão de ventre (constipação)", "sintomas": ["Evacuar poucas vezes na semana", "Fezes duras", "Esforço para evacuar"] },
       { "nome": "Síndrome do intestino irritável", "sintomas": ["Cólicas que melhoram ao evacuar", "Barriga estufada", "Diarreia e prisão de ventre alternadas"] },
-      { "nome": "Apendicite", "sintomas": ["Dor que começa perto do umbigo e vai para o lado direito de baixo", "Febre", "Enjoo; precisa de avaliação rápida"] }
+      { "nome": "Apendicite", "sintomas": ["Dor que começa perto do umbigo e vai para o lado direito de baixo", "Febre", "Enjoo"], "bomSaber": ["Precisa de avaliação médica rápida"] }
     ],
     "revisado": false
   },
@@ -98,7 +98,7 @@
     "problemas": [
       { "nome": "Hipotireoidismo (tireoide lenta)", "sintomas": ["Cansaço", "Ganho de peso e sensação de frio", "Pele seca e intestino preso"] },
       { "nome": "Hipertireoidismo (tireoide acelerada)", "sintomas": ["Coração acelerado", "Perda de peso", "Nervosismo e tremor nas mãos"] },
-      { "nome": "Nódulo na tireoide", "sintomas": ["Caroço no pescoço", "Quase sempre sem outros sintomas", "Às vezes rouquidão"] }
+      { "nome": "Nódulo na tireoide", "sintomas": ["Caroço no pescoço", "Às vezes rouquidão"], "bomSaber": ["Quase sempre sem outros sintomas"] }
     ],
     "revisado": false
   },
@@ -117,8 +117,8 @@
     "funcao": "Produz os espermatozoides e a testosterona.",
     "oQueFaz": "Os testículos ficam na bolsa escrotal, fora do abdome, porque precisam de uma temperatura um pouco mais baixa que a do corpo para produzir espermatozoides.",
     "problemas": [
-      { "nome": "Torção do testículo", "sintomas": ["Dor súbita e forte", "Inchaço", "Enjoo; é uma emergência"] },
-      { "nome": "Varicocele (varizes no testículo)", "sintomas": ["Peso ou dor leve na bolsa escrotal", "Veias dilatadas visíveis", "Muitas vezes sem sintomas"] }
+      { "nome": "Torção do testículo", "sintomas": ["Dor súbita e forte", "Inchaço", "Enjoo"], "bomSaber": ["É uma emergência"] },
+      { "nome": "Varicocele (varizes no testículo)", "sintomas": ["Peso ou dor leve na bolsa escrotal", "Veias dilatadas visíveis"], "bomSaber": ["Muitas vezes sem sintomas"] }
     ],
     "revisado": false
   },
@@ -127,7 +127,7 @@
     "funcao": "Sente o gosto, ajuda a mastigar, engolir e falar.",
     "oQueFaz": "A língua é um conjunto de músculos coberto por papilas, onde ficam os botões do paladar. Ela mistura o alimento com a saliva e o empurra para a garganta.",
     "problemas": [
-      { "nome": "Afta", "sintomas": ["Pequena ferida esbranquiçada", "Dor ao comer ou falar", "Some sozinha em alguns dias"] },
+      { "nome": "Afta", "sintomas": ["Pequena ferida esbranquiçada", "Dor ao comer ou falar"], "bomSaber": ["Some sozinha em alguns dias"] },
       { "nome": "Candidíase oral (sapinho)", "sintomas": ["Placas brancas que saem ao raspar", "Ardência", "Gosto alterado"] }
     ],
     "revisado": false

@@ -26,7 +26,7 @@
     "oQueFaz": "Liga o cérebro à medula espinhal. Por ele passam quase todos os sinais entre o cérebro e o corpo, e dele saem a maioria dos nervos da cabeça.",
     "problemas": [
       { "nome": "AVC do tronco encefálico", "sintomas": ["Visão dupla", "Dificuldade para engolir ou falar", "Tontura e desequilíbrio"] },
-      { "nome": "Compressão por inchaço ou pancada na cabeça", "sintomas": ["Sonolência", "Vômitos", "Respiração irregular; é uma emergência"] }
+      { "nome": "Compressão por inchaço ou pancada na cabeça", "sintomas": ["Sonolência", "Vômitos", "Respiração irregular"], "bomSaber": ["É uma emergência"] }
     ],
     "revisado": false
   },
@@ -75,7 +75,7 @@
     "funcao": "Comanda os músculos que esticam o cotovelo, o punho e os dedos.",
     "oQueFaz": "Contorna o osso do braço por trás e segue pelo antebraço até as costas da mão, onde também dá sensibilidade.",
     "problemas": [
-      { "nome": "Paralisia do radial por compressão (\"mão caída\")", "sintomas": ["Não consegue levantar o punho", "Dormência nas costas da mão", "Costuma surgir depois de dormir sobre o braço"] },
+      { "nome": "Paralisia do radial por compressão (\"mão caída\")", "sintomas": ["Não consegue levantar o punho", "Dormência nas costas da mão"], "bomSaber": ["Costuma surgir depois de dormir sobre o braço"] },
       { "nome": "Lesão em fratura do braço", "sintomas": ["Fraqueza para esticar os dedos", "Formigamento", "Dor no braço"] }
     ],
     "revisado": false
@@ -105,7 +105,7 @@
     "funcao": "Leva as imagens captadas pelo olho até o cérebro.",
     "oQueFaz": "É um feixe com cerca de um milhão de fibras que sai do fundo do olho. Parte das fibras de cada olho cruza para o outro lado antes de chegar ao cérebro.",
     "problemas": [
-      { "nome": "Glaucoma", "sintomas": ["Perda lenta da visão lateral", "Costuma não doer", "Só se percebe em fase avançada"] },
+      { "nome": "Glaucoma", "sintomas": ["Perda lenta da visão lateral", "Só se percebe em fase avançada"], "bomSaber": ["Costuma não doer"] },
       { "nome": "Neurite óptica (inflamação)", "sintomas": ["Perda de visão em um olho em horas ou dias", "Dor ao mexer o olho", "Cores desbotadas"] }
     ],
     "revisado": false

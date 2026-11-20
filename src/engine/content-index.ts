@@ -5,7 +5,8 @@ export interface Entry {
   nomeTecnico?: string;
   funcao: string;
   oQueFaz: string;
-  problemas: { nome: string; sintomas: string[] }[];
+  /** `bomSaber`: observações que não são sintomas (não dar sintomas, evolução, quando surge, alerta de emergência). */
+  problemas: { nome: string; sintomas: string[]; bomSaber?: string[] }[];
   curiosidade?: string;
   /** `false` = parte interna ou conjunto amplo: dá conteúdo, mas não é alvo do mouse fora do foco. */
   alvoDoMouse?: boolean;

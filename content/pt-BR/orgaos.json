@@ -6,7 +6,7 @@
     "funcao": "Filtra o sangue, produz a bile que ajuda a digerir gorduras e guarda energia.",
     "oQueFaz": "O fígado é a maior glândula do corpo. Transforma os nutrientes que chegam do intestino, neutraliza álcool e outras substâncias, fabrica proteínas do sangue e armazena açúcar na forma de glicogênio para liberar quando o corpo precisa.",
     "problemas": [
-      { "nome": "Gordura no fígado (esteatose hepática)", "sintomas": ["Costuma não dar sintomas no início", "Cansaço", "Desconforto no lado direito da barriga"] },
+      { "nome": "Gordura no fígado (esteatose hepática)", "sintomas": ["Cansaço", "Desconforto no lado direito da barriga"], "bomSaber": ["Costuma não dar sintomas no início"] },
       { "nome": "Hepatite (inflamação do fígado)", "sintomas": ["Pele e olhos amarelados", "Urina escura", "Enjoo e cansaço"] },
       { "nome": "Cirrose (cicatrizes que endurecem o fígado)", "sintomas": ["Barriga inchada", "Pele amarelada", "Manchas roxas com facilidade"] }
     ],
@@ -49,7 +49,7 @@
     "problemas": [
       { "nome": "Pedra nos rins (cálculo renal)", "sintomas": ["Dor forte nas costas ou na lateral da barriga", "Sangue na urina", "Enjoo"] },
       { "nome": "Infecção urinária que chega ao rim", "sintomas": ["Febre e calafrios", "Dor nas costas", "Ardor ao urinar"] },
-      { "nome": "Doença renal crônica", "sintomas": ["Costuma não dar sintomas no início", "Inchaço nas pernas", "Cansaço"] }
+      { "nome": "Doença renal crônica", "sintomas": ["Inchaço nas pernas", "Cansaço"], "bomSaber": ["Costuma não dar sintomas no início"] }
     ],
     "curiosidade": "Os rins filtram todo o sangue do corpo dezenas de vezes por dia.",
     "revisado": false

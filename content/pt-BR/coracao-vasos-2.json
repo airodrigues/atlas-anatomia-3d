@@ -4,7 +4,7 @@
     "funcao": "Recebe dos pulmões o sangue rico em oxigênio e o passa para o ventrículo esquerdo.",
     "oQueFaz": "É a câmara de cima e de trás do lado esquerdo do coração. Quatro veias pulmonares desembocam nele. Quando se contrai, completa o enchimento do ventrículo através da valva mitral.",
     "problemas": [
-      { "nome": "Fibrilação atrial", "sintomas": ["Batimentos irregulares e acelerados (palpitações)", "Cansaço e falta de ar", "Às vezes não dá sintomas"] }
+      { "nome": "Fibrilação atrial", "sintomas": ["Batimentos irregulares e acelerados (palpitações)", "Cansaço e falta de ar"], "bomSaber": ["Às vezes não dá sintomas"] }
     ],
     "revisado": false
   },
@@ -41,7 +41,7 @@
     "funcao": "Deixa o sangue sair do ventrículo direito para os pulmões e impede que ele volte.",
     "oQueFaz": "Fica na saída do ventrículo direito, na entrada do tronco pulmonar. Como a valva aórtica, tem três folhetos em meia-lua.",
     "problemas": [
-      { "nome": "Estenose pulmonar (em geral de nascença)", "sintomas": ["Falta de ar aos esforços", "Cansaço", "Sopro percebido no exame médico"] }
+      { "nome": "Estenose pulmonar (em geral de nascença)", "sintomas": ["Falta de ar aos esforços", "Cansaço"], "bomSaber": ["Sopro percebido no exame médico"] }
     ],
     "revisado": false
   },
@@ -59,7 +59,7 @@
     "funcao": "Com o folheto anterior, deixa o sangue passar do átrio esquerdo para o ventrículo esquerdo e impede que ele volte.",
     "oQueFaz": "A valva mitral tem dois folhetos, presos por cordas a músculos do ventrículo. Fecha com força a cada batimento, porque segura a maior pressão do coração.",
     "problemas": [
-      { "nome": "Prolapso da valva mitral", "sintomas": ["Costuma não dar sintomas", "Palpitações", "Sopro percebido no exame médico"] },
+      { "nome": "Prolapso da valva mitral", "sintomas": ["Palpitações"], "bomSaber": ["Costuma não dar sintomas", "Sopro percebido no exame médico"] },
       { "nome": "Insuficiência mitral (valva que não fecha bem)", "sintomas": ["Falta de ar aos esforços ou deitado", "Cansaço", "Palpitações"] }
     ],
     "revisado": false
@@ -78,7 +78,7 @@
     "funcao": "Faz a curva da aorta sobre o coração e dá origem às artérias da cabeça e dos braços.",
     "oQueFaz": "Dele saem três ramos: o tronco braquiocefálico, a carótida comum esquerda e a subclávia esquerda. Sensores na sua parede avisam o cérebro sobre a pressão arterial.",
     "problemas": [
-      { "nome": "Aneurisma do arco da aorta (dilatação)", "sintomas": ["Costuma não dar sintomas", "Rouquidão ou tosse persistente", "Dor no peito ou nas costas"] }
+      { "nome": "Aneurisma do arco da aorta (dilatação)", "sintomas": ["Rouquidão ou tosse persistente", "Dor no peito ou nas costas"], "bomSaber": ["Costuma não dar sintomas"] }
     ],
     "revisado": false
   },
@@ -96,7 +96,7 @@
     "funcao": "Leva o sangue para os órgãos da barriga e, ao se dividir, para a bacia e as pernas.",
     "oQueFaz": "Desce à frente da coluna lombar. Dela saem as artérias do estômago, do fígado, do baço, dos intestinos e dos rins. Na altura do umbigo se divide nas duas artérias ilíacas comuns.",
     "problemas": [
-      { "nome": "Aneurisma de aorta abdominal (dilatação)", "sintomas": ["Costuma não dar sintomas", "Sensação de algo pulsando na barriga", "Dor forte e súbita na barriga ou nas costas quando rompe"] }
+      { "nome": "Aneurisma de aorta abdominal (dilatação)", "sintomas": ["Sensação de algo pulsando na barriga", "Dor forte e súbita na barriga ou nas costas quando rompe"], "bomSaber": ["Costuma não dar sintomas"] }
     ],
     "revisado": false
   },
@@ -105,7 +105,7 @@
     "funcao": "Leva sangue para o lado direito da cabeça e do cérebro.",
     "oQueFaz": "Sobe pelo lado do pescoço, onde se sente o pulso, e na altura do pomo de adão se divide em carótida interna, que vai para o cérebro, e externa, que vai para o rosto e o couro cabeludo.",
     "problemas": [
-      { "nome": "Estreitamento por placas de gordura (doença da carótida)", "sintomas": ["Costuma não dar sintomas", "Fraqueza ou formigamento passageiro de um lado do corpo", "Perda passageira da visão de um olho"] }
+      { "nome": "Estreitamento por placas de gordura (doença da carótida)", "sintomas": ["Fraqueza ou formigamento passageiro de um lado do corpo", "Perda passageira da visão de um olho"], "bomSaber": ["Costuma não dar sintomas"] }
     ],
     "revisado": false
   },
@@ -114,7 +114,7 @@
     "funcao": "Leva sangue para o lado esquerdo da cabeça e do cérebro.",
     "oQueFaz": "Nasce direto do arco da aorta, sobe pelo lado do pescoço, onde se sente o pulso, e se divide em carótida interna, que vai para o cérebro, e externa, que vai para o rosto e o couro cabeludo.",
     "problemas": [
-      { "nome": "Estreitamento por placas de gordura (doença da carótida)", "sintomas": ["Costuma não dar sintomas", "Fraqueza ou formigamento passageiro de um lado do corpo", "Perda passageira da visão de um olho"] }
+      { "nome": "Estreitamento por placas de gordura (doença da carótida)", "sintomas": ["Fraqueza ou formigamento passageiro de um lado do corpo", "Perda passageira da visão de um olho"], "bomSaber": ["Costuma não dar sintomas"] }
     ],
     "revisado": false
   },
@@ -141,7 +141,7 @@
     "funcao": "Liga entre si as artérias que chegam ao cérebro, criando caminhos alternativos para o sangue.",
     "oQueFaz": "Fica na base do cérebro. Une as duas carótidas internas e o sistema das artérias vertebrais por meio de pequenas artérias comunicantes. Se um vaso entope devagar, os outros podem compensar em parte.",
     "problemas": [
-      { "nome": "Aneurisma cerebral", "sintomas": ["Costuma não dar sintomas enquanto não rompe", "Dor de cabeça súbita e muito forte quando rompe", "Rigidez na nuca, vômitos ou desmaio"] }
+      { "nome": "Aneurisma cerebral", "sintomas": ["Dor de cabeça súbita e muito forte quando rompe", "Rigidez na nuca, vômitos ou desmaio"], "bomSaber": ["Costuma não dar sintomas enquanto não rompe"] }
     ],
     "revisado": false
   },
@@ -306,7 +306,7 @@
     "funcao": "Filtram a linfa que vem da cabeça, da boca e da garganta.",
     "oQueFaz": "Ficam em cadeias ao longo do pescoço, sob a mandíbula e atrás das orelhas. Quando há infecção na região, crescem e ficam doloridos: são as ínguas.",
     "problemas": [
-      { "nome": "Íngua por infecção de garganta, dente ou couro cabeludo", "sintomas": ["Caroço dolorido no pescoço", "Dor de garganta ou febre", "Diminui em algumas semanas"] },
+      { "nome": "Íngua por infecção de garganta, dente ou couro cabeludo", "sintomas": ["Caroço dolorido no pescoço", "Dor de garganta ou febre"], "bomSaber": ["Diminui em algumas semanas"] },
       { "nome": "Linfonodo aumentado que não some", "sintomas": ["Caroço firme e sem dor", "Crescimento ao longo das semanas", "Febre, suor noturno ou perda de peso"] }
     ],
     "revisado": false
@@ -316,7 +316,7 @@
     "funcao": "Filtram a linfa que vem do braço, da mama e da parede do tórax.",
     "oQueFaz": "São grupos de linfonodos na gordura da axila. Por receberem a maior parte da linfa da mama, são examinados na avaliação do câncer de mama.",
     "problemas": [
-      { "nome": "Íngua por infecção no braço ou na mão", "sintomas": ["Caroço dolorido na axila", "Ferida ou inflamação no braço do mesmo lado", "Diminui em algumas semanas"] },
+      { "nome": "Íngua por infecção no braço ou na mão", "sintomas": ["Caroço dolorido na axila", "Ferida ou inflamação no braço do mesmo lado"], "bomSaber": ["Diminui em algumas semanas"] },
       { "nome": "Linfonodo aumentado que não some", "sintomas": ["Caroço firme e sem dor na axila", "Crescimento ao longo das semanas", "Caroço na mama do mesmo lado"] }
     ],
     "revisado": false
@@ -326,7 +326,7 @@
     "funcao": "Filtram a linfa que vem da perna, da região genital e da parte de baixo da barriga.",
     "oQueFaz": "Ficam logo abaixo da dobra da virilha, alguns bem perto da pele. Feridas no pé ou na perna e infecções genitais fazem com que cresçam.",
     "problemas": [
-      { "nome": "Íngua na virilha", "sintomas": ["Caroço dolorido na virilha", "Ferida ou infecção na perna, no pé ou na região genital", "Diminui em algumas semanas"] }
+      { "nome": "Íngua na virilha", "sintomas": ["Caroço dolorido na virilha", "Ferida ou infecção na perna, no pé ou na região genital"], "bomSaber": ["Diminui em algumas semanas"] }
     ],
     "revisado": false
   }

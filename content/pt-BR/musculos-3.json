@@ -205,7 +205,7 @@
     "funcao": "Sustenta a bexiga, o útero e o reto e ajuda a segurar a urina e as fezes.",
     "oQueFaz": "É uma rede de músculos que fecha a bacia por baixo. Relaxa para urinar e evacuar e se contrai nos esforços, como tossir e levantar peso.",
     "problemas": [
-      { "nome": "Incontinência urinária de esforço", "sintomas": ["Perda de urina ao tossir, espirrar ou rir", "Perda ao pular ou levantar peso", "Frequente depois de partos"] },
+      { "nome": "Incontinência urinária de esforço", "sintomas": ["Perda de urina ao tossir, espirrar ou rir", "Perda ao pular ou levantar peso"], "bomSaber": ["Frequente depois de partos"] },
       { "nome": "Prolapso (queda da bexiga ou do útero)", "sintomas": ["Sensação de peso ou de bola na vagina", "Dificuldade para esvaziar a bexiga", "Piora no fim do dia"] }
     ],
     "revisado": false
@@ -216,7 +216,7 @@
     "oQueFaz": "Os glúteos estendem e estabilizam o quadril; os da coxa dobram e esticam o joelho; os da perna movem o pé. São os músculos mais fortes do corpo.",
     "problemas": [
       { "nome": "Distensão muscular (estiramento)", "sintomas": ["Dor súbita durante uma corrida ou chute", "Inchaço ou mancha roxa", "Dor ao alongar ou contrair o músculo"] },
-      { "nome": "Cãibra", "sintomas": ["Contração dolorosa e involuntária", "Músculo endurecido", "Passa em alguns minutos"] }
+      { "nome": "Cãibra", "sintomas": ["Contração dolorosa e involuntária", "Músculo endurecido"], "bomSaber": ["Passa em alguns minutos"] }
     ],
     "revisado": false
   },
@@ -380,7 +380,7 @@
     "funcao": "Protege a ponta do dedo e dá apoio para pegar objetos pequenos e coçar.",
     "oQueFaz": "É uma lâmina dura de queratina que cresce a partir da raiz, escondida sob a pele da base. A parte rosada é o leito, cheio de vasos.",
     "problemas": [
-      { "nome": "Micose de unha", "sintomas": ["Unha grossa e amarelada", "Unha que esfarela ou descola", "Costuma não doer"] },
+      { "nome": "Micose de unha", "sintomas": ["Unha grossa e amarelada", "Unha que esfarela ou descola"], "bomSaber": ["Costuma não doer"] },
       { "nome": "Inflamação da pele em volta da unha", "sintomas": ["Pele vermelha e inchada ao lado da unha", "Dor latejante", "Às vezes forma pus"] }
     ],
     "revisado": false
@@ -391,7 +391,7 @@
     "oQueFaz": "Cresce mais devagar que a unha da mão. A do dedão é a mais grossa e a que mais sofre com sapatos apertados.",
     "problemas": [
       { "nome": "Unha encravada", "sintomas": ["Dor no canto da unha do dedão", "Pele vermelha e inchada", "Pus quando infecciona"] },
-      { "nome": "Micose de unha", "sintomas": ["Unha grossa e amarelada", "Unha que esfarela ou descola", "Costuma não doer"] }
+      { "nome": "Micose de unha", "sintomas": ["Unha grossa e amarelada", "Unha que esfarela ou descola"], "bomSaber": ["Costuma não doer"] }
     ],
     "revisado": false
   },
@@ -401,7 +401,7 @@
     "oQueFaz": "Cada fio nasce de um folículo na pele, cresce por alguns anos, cai e é substituído. A cor vem do pigmento produzido na raiz.",
     "problemas": [
       { "nome": "Calvície (queda de padrão hereditário)", "sintomas": ["Entradas que aumentam aos poucos", "Fios mais finos no alto da cabeça", "Couro cabeludo mais visível"] },
-      { "nome": "Queda de cabelo depois de estresse, doença ou parto", "sintomas": ["Muitos fios no travesseiro e no ralo", "Queda em toda a cabeça", "Costuma se recuperar em alguns meses"] }
+      { "nome": "Queda de cabelo depois de estresse, doença ou parto", "sintomas": ["Muitos fios no travesseiro e no ralo", "Queda em toda a cabeça"], "bomSaber": ["Costuma se recuperar em alguns meses"] }
     ],
     "revisado": false
   }

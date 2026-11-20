@@ -90,7 +90,9 @@ test.skipIf(!existsSync(dataFile))('cobertura nos dados reais: 100% das estrutur
     }
     const e = entries.get(res.inherit);
     expect(e, `${x.id} → ${res.inherit}`).toBeDefined();
-    expect(e!.problemas[0]!.sintomas.length).toBeGreaterThanOrEqual(2);
+    const first = e!.problemas[0]!;
+    expect(first.sintomas.length).toBeGreaterThanOrEqual(1);
+    expect(first.sintomas.length + (first.bomSaber?.length ?? 0)).toBeGreaterThanOrEqual(2);
   }
   console.log('cobertura por via:', JSON.stringify(counts));
   expect(counts.isenta).toBe(structures.filter((x) => !x.isGroup && x.layer === 'references').length);

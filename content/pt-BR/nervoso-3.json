@@ -52,7 +52,7 @@
     "oQueFaz": "É a parte de trás do cérebro. Cada lado recebe a metade oposta do campo de visão dos dois olhos e monta formas, cores e movimento.",
     "problemas": [
       { "nome": "Lesão por AVC", "sintomas": ["Perda de metade do campo de visão", "Esbarrar em objetos de um lado", "Dificuldade para reconhecer o que vê"] },
-      { "nome": "Aura visual da enxaqueca", "sintomas": ["Luzes em zigue-zague", "Pontos brilhantes ou manchas na visão", "Dura minutos e some sozinha"] }
+      { "nome": "Aura visual da enxaqueca", "sintomas": ["Luzes em zigue-zague", "Pontos brilhantes ou manchas na visão"], "bomSaber": ["Dura minutos e some sozinha"] }
     ],
     "revisado": false
   },
@@ -206,7 +206,7 @@
     "funcao": "Leva os cheiros do nariz ao cérebro.",
     "oQueFaz": "É formado por fios muito finos que nascem no teto da cavidade nasal, atravessam uma lâmina de osso cheia de furinhos e chegam ao bulbo olfatório, na base do cérebro.",
     "problemas": [
-      { "nome": "Perda do olfato", "sintomas": ["Não sentir cheiros", "Comida sem gosto", "Pode surgir depois de gripe, covid ou pancada na cabeça"] }
+      { "nome": "Perda do olfato", "sintomas": ["Não sentir cheiros", "Comida sem gosto"], "bomSaber": ["Pode surgir depois de gripe, covid ou pancada na cabeça"] }
     ],
     "revisado": false
   },
@@ -243,7 +243,7 @@
     "funcao": "Dá sensibilidade aos dentes de baixo, ao lábio inferior e ao queixo.",
     "oQueFaz": "É um ramo do nervo trigêmeo que corre por dentro de um canal na mandíbula. Sai no queixo com o nome de nervo mentual.",
     "problemas": [
-      { "nome": "Dormência depois de extração do siso ou de implante", "sintomas": ["Lábio inferior e queixo dormentes de um lado", "Formigamento", "Costuma melhorar em semanas ou meses"] }
+      { "nome": "Dormência depois de extração do siso ou de implante", "sintomas": ["Lábio inferior e queixo dormentes de um lado", "Formigamento"], "bomSaber": ["Costuma melhorar em semanas ou meses"] }
     ],
     "curiosidade": "É o nervo que o dentista anestesia para tratar os dentes de baixo.",
     "revisado": false

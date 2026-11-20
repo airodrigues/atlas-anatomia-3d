@@ -4,7 +4,7 @@
   import type { Info } from '../engine/content-index';
   import type { Structure } from '../../tools/pipeline/types';
   import { LAYER_LABELS } from '../engine/tissue-colors';
-  import { displayName, inlineName, ROTULO_INGLES, TAG_INGLES } from './names';
+  import { displayName, inlineName, ROTULO_BOM_SABER, ROTULO_INGLES, TAG_INGLES } from './names';
 
   // Cartão do hover: nome, para que serve e um problema comum. Nunca mostra texto automático.
   let { engine }: { engine: Engine } = $props();
@@ -31,7 +31,7 @@
 
   const WIDTH = 320;
   const left = $derived(Math.max(8, Math.min(x + 20, window.innerWidth - WIDTH - 16)));
-  const top = $derived(Math.max(8, Math.min(y + 20, window.innerHeight - 260)));
+  const top = $derived(Math.max(8, Math.min(y + 20, window.innerHeight - 320)));
 </script>
 
 {#if hovered && info}
@@ -58,6 +58,9 @@
       <ul>
         {#each entry.problemas[0].sintomas as s (s)}<li data-testid="sintoma">{s}</li>{/each}
       </ul>
+      {#if entry.problemas[0].bomSaber?.length}
+        <p class="saber" data-testid="bom-saber"><strong>{ROTULO_BOM_SABER}:</strong> {entry.problemas[0].bomSaber.join(' · ')}</p>
+      {/if}
     {/if}
     <!-- o cartão acompanha o mouse e não é clicável: a dica manda clicar na própria parte do corpo -->
     <p class="hint" data-testid="dica-clique">Clique nesta parte do corpo para saber mais</p>
@@ -131,5 +134,13 @@
   }
   .hint {
     margin-top: 10px;
+  }
+  .saber {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--texto-suave);
+  }
+  .saber strong {
+    color: var(--texto);
   }
 </style>

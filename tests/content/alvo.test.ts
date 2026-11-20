@@ -112,3 +112,29 @@ test.skipIf(!existsSync(STRUCTURES))('dados reais: os alvos do mouse só mudam d
   const expected = JSON.parse(readFileSync(join(ROOT, 'tests', 'content', 'alvos.json'), 'utf8'));
   expect(now).toEqual(expected);
 });
+
+test('bom saber: campo opcional por problema; sintomas e bom saber somam pelo menos 2', () => {
+  const ok = entry('x', { problemas: [{ nome: 'Aneurisma', sintomas: ['Dor no local'], bomSaber: ['Costuma não dar sintomas', 'A ruptura é uma emergência'] }] });
+  expect(validateEntry(ok)).toEqual([]);
+  expect(lintWording(ok)).toEqual([]);
+  // um sintoma só, sem bom saber: pouco
+  expect(validateEntry(entry('x', { problemas: [{ nome: 'P', sintomas: ['só um'] }] })).join()).toMatch(/sintomas/);
+  // nenhum sintoma: não é um problema que se possa reconhecer
+  expect(validateEntry(entry('x', { problemas: [{ nome: 'P', sintomas: [], bomSaber: ['a', 'b'] }] })).join()).toMatch(/sintomas/);
+  // bom saber é curto: no máximo 2 itens, sem item vazio
+  expect(validateEntry(entry('x', { problemas: [{ nome: 'P', sintomas: ['a', 'b'], bomSaber: ['1', '2', '3'] }] })).join()).toMatch(/bomSaber/);
+  expect(validateEntry(entry('x', { problemas: [{ nome: 'P', sintomas: ['a', 'b'], bomSaber: [' '] }] })).join()).toMatch(/bomSaber/);
+});
+
+test('redação: observação não fica entre os sintomas, e o bom saber segue as mesmas regras', () => {
+  const bad = (sintoma: string) => lintWording(entry('x', { problemas: [{ nome: 'P', sintomas: [sintoma, 'Dor'] }] })).join();
+  expect(bad('Costuma não dar sintomas')).toMatch(/bom saber/i);
+  expect(bad('Desmaio; é uma emergência')).toMatch(/bom saber/i);
+  expect(bad('Melhora sozinha em alguns dias')).toMatch(/bom saber/i);
+  expect(bad('Às vezes não dá sintoma nenhum')).toMatch(/bom saber/i);
+  // como o sintoma se comporta continua sendo sintoma
+  expect(bad('Melhora com o repouso')).toBe('');
+  expect(bad('Dedos que se dobram sozinhos')).toBe('');
+  expect(lintWording(entry('x', { problemas: [{ nome: 'P', sintomas: ['a', 'b'], bomSaber: ['Atinge 30% das pessoas'] }] })).join()).toMatch(/número/);
+  expect(lintWording(entry('x', { problemas: [{ nome: 'P', sintomas: ['a', 'b'], bomSaber: ['Tome um remédio'] }] })).join()).toMatch(/tratamento/);
+});

@@ -1,7 +1,7 @@
 # Abertura cósmica — Documento de Design
 
 > Data: 20/11/2026 · Complementa `2026-11-19-atlas-anatomia-3d-design.md`. Onde este documento não diz nada, vale o design do atlas e `docs/DECISIONS.md`.
-> Estado: **aguardando aprovação do dono.** Nada foi construído. A construção só começa depois que o trabalho em paralelo no atlas terminar.
+> Estado: **design aprovado pelo dono em 20/11/2026; teste de aparência feito e aprovado no mesmo dia** (§12). Plano de implementação: `docs/superpowers/plans/2026-11-20-abertura-cosmica.md`. Nada do produto foi construído ainda; o que existe é o teste descartável em `spike/abertura/`.
 
 ---
 
@@ -294,3 +294,49 @@ Levantadas por busca na web em 20/11/2026. **Li os resumos dos resultados, não 
 | Homo sapiens | ~300 mil anos | Entre 280 e 350 mil. [Museu de História Natural de Londres](https://www.nhm.ac.uk/discover/news/2017/june/oldest-known-homo-sapiens-fossils-discovered-in-morocco.html), [Smithsonian](https://www.smithsonianmag.com/science-nature/an-evolutionary-timeline-of-homo-sapiens-180976807/) |
 
 Primeiros primatas (~66 milhões de anos, [Universidade de Washington](https://washington.edu/news/2021/02/24/earliest-primate-fossils)) não entram no roteiro; ficam registrados por causa da mudança descrita em §5.2.
+
+## 12. O que o teste de aparência mostrou (20/11/2026)
+
+O teste descartável (`spike/abertura/`) cobriu três trechos isolados: nuvem → estrela, as cinco figuras em partículas e o amanhecer sobre uma captura do atlas. Não cobriu a explosão, o Sol, a Terra nem a passagem direta de uma figura para a outra.
+
+### 12.1 Veredito do dono
+
+- Gostou do visual e da animação; achou as transições "ótimas" e o amanhecer "fenomenal".
+- Na primeira versão (300 mil partículas) achou que **faltava resolução**. Com 600 mil e a passada de nitidez: "melhorou demais e ficou boa".
+- Confirmou que quer **uma sequência única e contínua** no produto, e não trechos isolados.
+- **Cor das figuras: azul**, escolha do dono ("a melhor de todas, disparado").
+- **Se o site for publicado**, quer um aviso sobre as simplificações científicas e as datas, ou uma conferência mais cuidadosa antes (§11 diz o que falta conferir).
+
+### 12.2 O que passa a valer no design
+
+- **600 mil partículas** no nível máximo de qualidade.
+- **Partícula com núcleo nítido**, não disco macio. Disco macio só para o gás.
+- **Superamostragem** até 1,5×, com teto de **6 milhões de pixels**. Com teto de 9 milhões a nuvem caiu para cerca de 30 quadros por segundo.
+- **O gás é o limite de desempenho**, não a quantidade de partículas: partículas grandes preenchem muita tela. Mistura que funcionou: 25% de nuvens grandes e macias (6× o tamanho do grão) e 75% de grãos finos.
+- **A força de cada partícula segue o brilho da imagem**, com o brilho esticado por figura (percentis 4 a 98). Sem isso as figuras viram manchas brancas chapadas.
+- **A figura humana não recebe reforço de brilho pela normal da superfície**: ele acendia as emendas dos retalhos da pele. O contorno já brilha sozinho.
+- **O clarão do amanhecer funciona** como proposto em §6.5, e a figura humana coincide com o corpo do atlas (conferido com o atlas por baixo).
+
+### 12.3 Medições (Edge, WebGPU, 2560 × 1440, tocando, só a abertura)
+
+| Trecho | Média por quadro | Pior quadro |
+|---|---|---|
+| Nuvem → estrela | até 14,9 ms | 20 ms |
+| Figuras | até 5,8 ms | 11 ms |
+| Amanhecer | até 10,4 ms | 17 ms |
+
+No primeiro segundo depois de abrir a página houve quadros de 350 a 400 ms. É o tempo de preparação que a pré-tela existe para cobrir (§6.1).
+
+### 12.4 O que o teste não provou
+
+- A reserva WebGL2 (`?webgl`) nunca foi aberta.
+- Os dois desenhistas ao mesmo tempo (abertura + atlas carregando) nunca foram medidos.
+- O teste troca de forma reenviando 600 mil pontos para a placa de vídeo. A sequência completa tem onze formas; o custo dessa troca no meio da animação não foi medido.
+- Cada nuvem de pontos pronta pesa 9,6 MB. Seis figuras somariam 58 MB, mais que os 42,7 MB do atlas. O produto não pode carregar isso: as figuras passam a ser geradas no navegador a partir das próprias imagens (cerca de 1 MB no total), fora do fio principal.
+
+Esses quatro pontos são as primeiras tarefas do plano.
+
+### 12.5 Ajustes meus ao roteiro, ainda não vistos pelo dono
+
+- **No ato 1 o contador corre de 13,8 para 13,5 bilhões de anos**, em vez de ficar parado em 13,5. É a regra de §6.4: o contador não pode parecer parado.
+- **Tempos da escada da vida:** cada forma leva cerca de 1,6 s para se formar e fica cerca de 2 s na tela.
