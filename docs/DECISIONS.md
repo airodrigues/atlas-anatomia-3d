@@ -70,3 +70,22 @@ Formato: data · decisão · motivo.
 - **Contagem por camada (final):** fixações 705 · músculos 601 · articulações 413 · artérias 427 · encéfalo/medula 281 · esqueleto 277 · pele 256 · nervos 255 · veias 232 · linfático 164 · órgãos 153 · fáscias 82 · referências 47 · coração 17 · membranas 11.
 - **Objetos descartados pelo Blender além de rótulos e planos de corte** (malhas sem faces — curvas, eixos e auxiliares): "Take a picture" (esqueleto); "Ciliary body-curve.r", "Equator of eyeball.r", "External axis of eyeball", "Internal axis of eyeball.r", "Medulla-path", "Meridians of eyeball.r", "Zonular fibers-curve.r" (nervoso); "Mucosa of stomach", "Oesophagus-profile" (visceral); "Oesophagus-profile" (referências). Explicam a diferença de 3.921 para 3.933.
 - **Build de produção** (`npm run build`) funciona; aviso de bundle de 706 kB (Three.js inteiro) — dividir no Plano 2.
+
+## 2026-11-19 — Plano 2 (motor e hover)
+
+### Spike WebGPU (descartável) — Edge, RTX 5080 Laptop ("nvidia blackwell"), 2560×1440, pixel ratio 1, sem pós
+- WebGPU real + `BatchedMesh` com cor, visibilidade e matriz por instância: funciona.
+- Tudo ligado (3.921 estruturas, 9,27 M triângulos): **4,3 ms/quadro** de GPU; camadas padrão: 3,7 ms. É um piso: sem sombras, pós ou resolução nativa.
+- Detecção por leitura de 1 pixel do alvo de id: 1,5–4 ms, ids corretos.
+- Mouse atravessa a pele de vidro só com `setBlendMode('id', BlendMode(MaterialBlending))` no MRT e a pele gravando `vec4(0)`.
+- Um material compartilhado com `userData('idBase','float')` por lote funciona.
+- Reserva WebGL2: renderiza e detecta com Y invertido na leitura; 17 ms por leitura (1ª ~800 ms).
+- O Chromium do Playwright não tem WebGPU (falta `dxcompiler.dll`): testes e benchmark usam o Edge instalado (`channel: 'msedge'`).
+- Fígado × segmentos: o fígado vence a detecção em 100% das amostras; segmentos ficam por dentro.
+
+### Decisões
+- **Orçamento "< 100 draw calls" substituído por tempo de quadro.** No WebGPU o `BatchedMesh` emite um `drawIndexed` por instância visível (3.922 com tudo ligado), e o custo medido é 4,3 ms.
+- **Só LOD0 no motor por enquanto.** LOD1/LOD2 seguem sendo gerados; a troca (`setGeometryIdAt`) entra quando o medidor pedir.
+- **Hover por peça** neste plano; a API de destaque já recebe conjuntos. Partes reconhecíveis (níveis de navegação) no Plano 4.
+- **Sem MSAA na cena** (faria média de ids nas bordas); anti-serrilhado por pós.
+- **Alvo `id` RGBA8:** r,g = gid; b = intensidade do destaque; material translúcido grava id inteiro (opacidade ≥ 0,5) ou nada.
