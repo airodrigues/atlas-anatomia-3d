@@ -36,7 +36,7 @@ const real = createShapeStore(600_000);
 const falha = q.get('falha') as ShapeId | null;
 const store: ShapeStore = falha ? { ...real, get: (id) => (id === falha ? Promise.reject(new Error(`falha de propósito em ${id}`)) : real.get(id)) } : real;
 
-// ?som: trilha de teste (um acorde grave gerado aqui mesmo), para experimentar o botão "Ativar som" sem o arquivo de verdade
+// ?som=teste: trilha de teste (um acorde grave gerado aqui mesmo), para experimentar o botão "Ativar som" sem o arquivo de verdade
 function trilhaDeTeste(): string {
   const taxa = 11025, n = taxa * 75;
   const wav = new DataView(new ArrayBuffer(44 + n));
@@ -61,7 +61,8 @@ mount(Intro, {
       falso.dataset.entregue = 'sim';
     },
     store,
-    ...(q.has('som') ? { musicUrl: trilhaDeTeste() } : {}),
+    // ?som=teste: acorde gerado · ?som=nenhum: arquivo que não existe · sem o parâmetro: public/intro/musica.mp3
+    ...(q.get('som') === 'teste' ? { musicUrl: trilhaDeTeste() } : q.get('som') === 'nenhum' ? { musicUrl: '/intro/nao-existe.mp3' } : {}),
     ...(q.has('n') ? { count: Number(q.get('n')) } : {}),
     startAt: Number(q.get('t') ?? 0),
     startPaused: q.has('pausa'),

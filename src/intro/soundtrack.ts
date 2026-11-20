@@ -27,7 +27,7 @@ const DRIFT = 0.35;
 
 export function createSoundtrack(url: string): Soundtrack {
   const audio = new Audio();
-  audio.preload = 'auto';
+  audio.preload = 'metadata'; // quem não liga o som não baixa a música inteira
   let on = false;
   let ended = false; // fadeOut() já foi chamado
   let level = 0; // 0–1: sobe ao ligar, desce ao desligar
@@ -35,7 +35,7 @@ export function createSoundtrack(url: string): Soundtrack {
   let fadeTimer = 0;
 
   const available = new Promise<boolean>((resolve) => {
-    audio.addEventListener('canplay', () => resolve(true), { once: true });
+    audio.addEventListener('loadedmetadata', () => resolve(true), { once: true });
     audio.addEventListener('error', () => resolve(false), { once: true });
   });
   audio.src = url;

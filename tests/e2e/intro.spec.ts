@@ -189,12 +189,12 @@ test('teto de espera: se o atlas demora, a figura se forma e respira até ele fi
 });
 
 test('som: sem arquivo de trilha não há botão; com trilha, o botão liga a música no instante da animação e "Pular" a encerra', async ({ page }) => {
-  await abrir(page, '?atlas=300');
+  await abrir(page, '?atlas=300&som=nenhum');
   await page.waitForFunction(() => (window as any).__intro.state() === 'tocando');
   await page.waitForTimeout(800);
   await expect(page.getByRole('button', { name: 'Ativar som' })).toHaveCount(0);
 
-  await abrir(page, '?atlas=300&som');
+  await abrir(page, '?atlas=300&som=teste');
   await page.waitForFunction(() => (window as any).__intro.state() === 'tocando');
   await page.waitForFunction(() => (window as any).__intro.info().t > 2);
   expect((await page.evaluate(() => (window as any).__intro.sound())).paused).toBe(true); // muda até a pessoa pedir
