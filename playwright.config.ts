@@ -6,7 +6,14 @@ const gpuArgs = ['--enable-unsafe-webgpu', '--enable-gpu', '--ignore-gpu-blockli
 export default defineConfig({
   timeout: 90_000,
   workers: 1,
-  use: { baseURL: 'http://localhost:5173', viewport: { width: 1600, height: 900 }, channel: 'msedge', actionTimeout: 10_000 },
+  use: {
+    baseURL: 'http://localhost:5173',
+    viewport: { width: 1600, height: 900 },
+    channel: 'msedge',
+    actionTimeout: 10_000,
+    // os testes começam com o aviso geral já lido; tests/e2e/aviso.spec.ts simula a primeira visita
+    storageState: { cookies: [], origins: [{ origin: 'http://localhost:5173', localStorage: [{ name: 'atlas.aviso', value: '1' }] }] },
+  },
   webServer: { command: 'npx vite --port 5173 --strictPort', url: 'http://localhost:5173', reuseExistingServer: true, timeout: 60_000 },
   projects: [
     { name: 'e2e', testDir: 'tests/e2e', use: { launchOptions: { args: gpuArgs } } },

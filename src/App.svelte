@@ -8,6 +8,7 @@
   import DetailPanel from './ui/DetailPanel.svelte';
   import Breadcrumb from './ui/Breadcrumb.svelte';
   import Credits from './ui/Credits.svelte';
+  import Disclaimer from './ui/Disclaimer.svelte';
   import { AVISO } from './ui/names';
   import DebugOverlay from './ui/DebugOverlay.svelte';
   import ThemeToggle from './ui/ThemeToggle.svelte';
@@ -94,7 +95,7 @@
 {/if}
 
 <footer>
-  <span>{AVISO}</span>
+  <span>{AVISO} <Disclaimer /></span>
   <span>Modelos: BodyParts3D (CC BY-SA 2.1 JP) · Z-Anatomy (CC BY-SA 4.0) · Textos: Wikipédia (CC BY-SA) · <Credits /></span>
 </footer>
 

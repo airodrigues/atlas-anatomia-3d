@@ -33,3 +33,6 @@ export const TAG_INGLES = 'nome técnico em inglês';
 export const ROTULO_INGLES = 'Em inglês';
 export const ROTULO_BOM_SABER = 'Bom saber';
 export const AVISO = 'Conteúdo educativo. Não substitui avaliação médica.';
+/** Registro de que o aviso geral foi lido; mudar a versão faz o aviso reaparecer para todos. */
+export const AVISO_KEY = 'atlas.aviso';
+export const AVISO_VERSION = '1';

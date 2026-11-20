@@ -294,3 +294,12 @@ Toda chave decidida · chave desconhecida, repetida ou que já tem ficha · term
 - **Passo do controle:** contínuo. Com passo de 1 cm a barra parava 1 cm antes do topo (pego por teste).
 - **Efeito conhecido do zoom no cursor:** o centro do giro acompanha o ponto aproximado e pode sair do eixo do corpo (por exemplo, depois de aproximar uma mão). É o esperado ao olhar de perto; "Recentrar" desfaz.
 - Testes: 173 de lógica/pipeline, 62 de navegador (5 novos da câmera: zoom no crânio e nos pés, controle lateral, arrasto preservado, voltar à vista escolhida, botão direito e posição do controle em 1024×768), build.
+
+## Aviso geral do site (2026-11-20) — texto aguardando aprovação do dono
+
+- **Onde aparece:** na primeira visita, por cima de tudo, e depois pelo link "Ler o aviso" no rodapé. Na primeira visita só o botão "Entendi" fecha (clicar fora não); reaberto pelo rodapé, clicar fora também fecha. O registro de leitura fica no navegador (`atlas.aviso`); mudar `AVISO_VERSION` em `src/ui/names.ts` faz o aviso reaparecer para todos. O texto está em `src/ui/Disclaimer.svelte`.
+- **Texto (rascunho meu, para leigos, crianças e adolescentes):** "Antes de explorar" — o atlas é para aprender; as informações são gerais e resumidas; não serve para descobrir se alguém está doente nem para decidir o que fazer (para isso, médico ou outro profissional de saúde); "É uma emergência" é para procurar ajuda na hora, e a falta da frase não quer dizer que não seja urgente; textos e nomes ainda não revisados por profissional de saúde; em caso de mal-estar, avisar um adulto e ligar para o SAMU, 192.
+- **Decisões minhas a confirmar:** citar o telefone do SAMU (192); dizer com todas as letras que o conteúdo não foi revisado; o título "Antes de explorar" e o botão "Entendi".
+- **Testes:** os testes de navegador começam com o aviso já lido (configuração do Playwright); `tests/e2e/aviso.spec.ts` simula a primeira visita (aparece, diz o essencial, cabe na tela, não volta depois de "Entendi", reabre pelo rodapé).
+- **Correção de teste:** um teste da câmera conferia a posição antes de o voo começar e falhava de vez em quando; a espera foi corrigida (4 rodadas seguidas sem falha).
+- Testes: 173 de lógica/pipeline, 65 de navegador, benchmark nas duas resoluções, build.

@@ -9,6 +9,9 @@ const open = async (page: Page) => {
 };
 /** Espera a câmera parar (amortecimento e voo). */
 const settle = async (page: Page) => {
+  // o voo e o amortecimento só começam no quadro seguinte: sem esta espera, duas leituras iguais
+  // logo depois do comando passariam por "câmera parada"
+  await page.waitForTimeout(300);
   let last = '';
   await expect
     .poll(async () => {
