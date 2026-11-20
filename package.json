@@ -14,6 +14,7 @@
     "assets": "tsx tools/pipeline/run.ts",
     "content": "tsx tools/content/build.ts",
     "alvos": "tsx tools/content/alvos.ts",
+    "intro": "tsx tools/intro/build.ts",
     "check": "svelte-check --tsconfig ./tsconfig.json && tsc --noEmit -p tsconfig.node.json"
   },
   "devDependencies": {

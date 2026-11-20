@@ -14,8 +14,16 @@
   import ThemeToggle from './ui/ThemeToggle.svelte';
   import ModeSelect from './ui/ModeSelect.svelte';
   import BodySelect from './ui/BodySelect.svelte';
-  import { BODY_STORAGE_KEY, resolveBody } from './engine/body';
+  import { BODY_STORAGE_KEY, resolveBody, type Body } from './engine/body';
   import HeightControl from './ui/HeightControl.svelte';
+  import ReplayIntro from './ui/ReplayIntro.svelte';
+  import type { Component, ComponentProps } from 'svelte';
+  import { INTRO_STORAGE_KEY, resolveIntroMode, type IntroMode } from './intro/intro-state';
+  import { PALETTE } from './intro/palette';
+  // só os tipos: o componente da abertura é baixado sob demanda
+  import type Intro from './intro/Intro.svelte';
+  import type { AtlasHandle } from './intro/Intro.svelte';
+  type IntroProps = ComponentProps<typeof Intro>;
 
   let canvas: HTMLCanvasElement;
   let engine: Engine | null = $state(null);
@@ -55,12 +63,69 @@
   const initialBody = resolveBody(location.search, read(BODY_STORAGE_KEY));
   applyUiTheme(initialTheme);
 
+  // ── Abertura ──────────────────────────────────────────────────────────
+  // Primeira visita: sequência completa. Quem volta (ou pediu menos movimento): só o trecho final.
+  // Desligada (testes, ?semabertura): nada dela é carregado e o atlas liga como sempre.
+  const query = new URLSearchParams(location.search);
+  const reducedMotion = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const firstMode: IntroMode = resolveIntroMode(location.search, read(INTRO_STORAGE_KEY), reducedMotion);
+  /** A abertura em cena (null = nenhuma). `key` muda a cada vez, para o componente recomeçar do zero. */
+  let intro: { mode: 'completa' | 'curta'; atlas: Promise<AtlasHandle>; body: Body; key: number } | null = $state(null);
+  let IntroView: Component<IntroProps> | null = $state(null);
+  /** Painel, cartões e rodapé só existem com o atlas à vista: aparecem quando o clarão da abertura começa a recuar. */
+  let uiVisible = $state(firstMode === 'desligada');
+  /** Número da abertura que ainda cobre o atlas (0 = nenhuma). Só ela pode pausar o desenho do atlas. */
+  let covering = 0;
+  let introCount = 0;
+
+  /** O que a abertura enxerga do atlas. */
+  const handleFor = (e: Engine, id: number): AtlasHandle => ({
+    whenLoaded: () => e.whenLoaded(),
+    warmUp: async () => {
+      await e.warmUp();
+      if (query.has('atlaslento')) await new Promise((r) => setTimeout(r, 4000)); // só para testes: dá tempo de mexer na janela
+      // pronto e escondido: o atlas fica parado enquanto a animação toca, para não disputar a placa de vídeo
+      if (covering === id) e.setRendering(false);
+    },
+    setRendering: (on) => e.setRendering(on),
+    resetView: () => e.snapHome(),
+    get theme() {
+      return e.theme;
+    },
+  });
+  function startIntro(mode: 'completa' | 'curta', atlas: Promise<Engine>, body: Body): void {
+    const id = ++introCount;
+    covering = id;
+    uiVisible = false;
+    intro = { mode, atlas: atlas.then((e) => handleFor(e, id)), body, key: id };
+    // o componente (e o desenhista de partículas) só é baixado quando há abertura para tocar
+    if (!IntroView) import('./intro/Intro.svelte').then((m) => (IntroView = m.default), () => endIntro(id));
+  }
+  /** O atlas começa a aparecer por trás do clarão. */
+  function revealAtlas(id: number): void {
+    if (covering !== id) return;
+    covering = 0;
+    uiVisible = true;
+  }
+  function endIntro(id: number): void {
+    if (intro?.key !== id) return;
+    revealAtlas(id);
+    engine?.setRendering(true); // garantia: o atlas nunca fica parado depois que a abertura sai
+    intro = null;
+  }
+  /** Botão "Rever a abertura": o atlas volta à vista inicial e a sequência completa toca por cima. */
+  function replayIntro(): void {
+    if (!engine || intro) return;
+    engine.snapHome();
+    engine.setRendering(false);
+    startIntro('completa', Promise.resolve(engine), engine.body);
+  }
+
   onMount(() => {
     let disposed = false;
     // o motor (Three.js) é carregado à parte, para a página abrir antes dele
-    import('./engine/engine')
-      .then(({ createEngine }) => createEngine(canvas, { forceWebGL: new URLSearchParams(location.search).has('webgl'), theme: initialTheme, body: initialBody }))
-      .then(
+    const starting = import('./engine/engine').then(({ createEngine }) => createEngine(canvas, { forceWebGL: query.has('webgl'), theme: initialTheme, body: initialBody }));
+    starting.then(
       (e) => {
         if (disposed) return e.dispose();
         e.onTheme((id) => {
@@ -72,6 +137,7 @@
       },
       (e) => (error = (e as Error).message),
     );
+    if (firstMode !== 'desligada') startIntro(firstMode, starting, initialBody);
     return () => {
       disposed = true;
       engine?.dispose();
@@ -81,32 +147,47 @@
 
 <canvas bind:this={canvas}></canvas>
 
-<aside class="panel">
-  <h1>Atlas Anatomia 3D</h1>
-  {#if error}
-    <p class="error">Erro ao iniciar: {error}</p>
-  {:else if !engine}
-    <p>Iniciando…</p>
-  {:else}
-    <BodySelect {engine} />
-    <LayerPanel {engine} />
-    <ModeSelect {engine} />
-    <ThemeToggle {engine} />
-  {/if}
-</aside>
+{#if uiVisible}
+  <aside class="panel">
+    <h1>Atlas Anatomia 3D</h1>
+    {#if error}
+      <p class="error">Erro ao iniciar: {error}</p>
+    {:else if !engine}
+      <p>Iniciando…</p>
+    {:else}
+      <BodySelect {engine} />
+      <LayerPanel {engine} />
+      <ModeSelect {engine} />
+      <ThemeToggle {engine} />
+    {/if}
+  </aside>
 
-{#if engine}
-  <Breadcrumb {engine} />
-  <HeightControl {engine} />
-  <DetailPanel {engine} />
-  <InfoCard {engine} />
-  <DebugOverlay {engine} />
+  {#if engine}
+    <Breadcrumb {engine} />
+    <HeightControl {engine} />
+    <DetailPanel {engine} />
+    <InfoCard {engine} />
+    <DebugOverlay {engine} />
+  {/if}
+
+  <footer>
+    <span>{AVISO} <Disclaimer /></span>
+    <span>Modelos: BodyParts3D (CC BY-SA 2.1 JP) · Z-Anatomy (CC BY-SA 4.0) · HRA/HuBMAP (CC BY 4.0) · Textos: Wikipédia (CC BY-SA) · <Credits />{#if engine} · <ReplayIntro onReplay={replayIntro} />{/if}</span>
+  </footer>
 {/if}
 
-<footer>
-  <span>{AVISO} <Disclaimer /></span>
-  <span>Modelos: BodyParts3D (CC BY-SA 2.1 JP) · Z-Anatomy (CC BY-SA 4.0) · HRA/HuBMAP (CC BY 4.0) · Textos: Wikipédia (CC BY-SA) · <Credits /></span>
-</footer>
+{#if intro}
+  {#if !uiVisible}
+    <!-- cobre o atlas desde o primeiro instante, na cor da pré-tela, enquanto o componente da abertura não chega -->
+    <div class="capa" style="background: {PALETTE.preTela.fundo}"></div>
+  {/if}
+  {#if IntroView}
+    {#key intro.key}
+      {@const id = intro.key}
+      <IntroView mode={intro.mode} atlas={intro.atlas} body={intro.body} forceWebGL={query.has('webgl')} onReveal={() => revealAtlas(id)} onDone={() => endIntro(id)} />
+    {/key}
+  {/if}
+{/if}
 
 <style>
   :global(html, body) {
@@ -123,6 +204,11 @@
     width: 100vw;
     height: 100vh;
     display: block;
+  }
+  .capa {
+    position: fixed;
+    inset: 0;
+    z-index: 9;
   }
   .panel {
     position: fixed;

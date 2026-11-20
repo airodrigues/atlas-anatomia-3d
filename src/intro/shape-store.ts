@@ -30,7 +30,7 @@ async function decodeOnMain(url: string): Promise<{ lum: Float32Array; w: number
   return { lum, w: bmp.width, h: bmp.height };
 }
 
-export function createShapeStore(count: number, baseUrl = '/intro/'): ShapeStore {
+export function createShapeStore(count: number, baseUrl = '/intro/', body: 'm' | 'f' = 'm'): ShapeStore {
   const base = new URL(baseUrl, location.href).href;
   const cache = new Map<ShapeId, Promise<Float32Array>>();
   const pending = new Map<number, { shape: ShapeId; resolve: (p: Float32Array) => void; reject: (e: Error) => void }>();
@@ -54,7 +54,7 @@ export function createShapeStore(count: number, baseUrl = '/intro/'): ShapeStore
         } else {
           // o worker não consegue decodificar imagem: decodifica aqui e manda só o sorteio para lá
           decodeOnMain(`${base}${p.shape}.png`).then(
-            (image) => post({ id: reply.id, shape: p.shape, count, baseUrl: base, image }, [image.lum.buffer]),
+            (image) => post({ id: reply.id, shape: p.shape, count, baseUrl: base, body, image }, [image.lum.buffer]),
             (err: unknown) => {
               pending.delete(reply.id);
               p.reject(err instanceof Error ? err : new Error(String(err)));
@@ -77,7 +77,7 @@ export function createShapeStore(count: number, baseUrl = '/intro/'): ShapeStore
       p = new Promise<Float32Array>((resolve, reject) => {
         const reqId = nextId++;
         pending.set(reqId, { shape: id, resolve, reject });
-        post({ id: reqId, shape: id, count, baseUrl: base });
+        post({ id: reqId, shape: id, count, baseUrl: base, body });
       });
       // uma falha não fica guardada: uma nova tentativa pode dar certo
       p.catch(() => cache.delete(id));

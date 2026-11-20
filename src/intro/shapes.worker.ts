@@ -10,6 +10,8 @@ export interface ShapeRequest {
   count: number;
   /** Endereço absoluto da pasta dos arquivos (termina em '/'). */
   baseUrl: string;
+  /** Corpo que o atlas vai mostrar: a figura humana é a dele. */
+  body?: 'm' | 'f';
   /** Imagem já decodificada no fio principal (quando o worker não tem OffscreenCanvas). */
   image?: { lum: Float32Array; w: number; h: number };
 }
@@ -38,10 +40,13 @@ async function decodificar(url: string): Promise<{ lum: Float32Array; w: number;
   return { lum, w: bmp.width, h: bmp.height };
 }
 
-async function humano(count: number, baseUrl: string): Promise<Float32Array> {
-  const manifest = (await (await buscar(baseUrl + 'manifest.json')).json()) as { humano: { count: number; min: number[]; max: number[] } };
-  const q = new Uint16Array(await (await buscar(baseUrl + 'humano.bin')).arrayBuffer());
-  const { count: n, min, max } = manifest.humano;
+async function humano(count: number, baseUrl: string, body: 'm' | 'f'): Promise<Float32Array> {
+  type Caixa = { count: number; min: number[]; max: number[] };
+  const manifest = (await (await buscar(baseUrl + 'manifest.json')).json()) as { humano: Caixa; humanoF?: Caixa };
+  // arquivos gerados antes de existir o corpo feminino só têm a figura masculina
+  const feminino = body === 'f' && !!manifest.humanoF;
+  const q = new Uint16Array(await (await buscar(baseUrl + (feminino ? 'humano-f.bin' : 'humano.bin'))).arrayBuffer());
+  const { count: n, min, max } = feminino ? manifest.humanoF! : manifest.humano;
   const rand = seeded(SEED.humano);
   const pts = new Float32Array(n * 4);
   for (let i = 0; i < n; i++) {
@@ -73,7 +78,7 @@ async function make(req: ShapeRequest): Promise<Float32Array | null> {
     case 'poeira-humano':
       return poeira(0, 0.87, 1.5, 0.7, count, SEED['poeira-humano']);
     case 'humano':
-      return humano(count, baseUrl);
+      return humano(count, baseUrl, req.body ?? 'm');
   }
 }
 

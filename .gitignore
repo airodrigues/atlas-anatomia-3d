@@ -3,6 +3,7 @@ vendor/
 build/
 public/models/
 public/data/
+public/intro/
 dist/
 test-results/
 playwright-report/

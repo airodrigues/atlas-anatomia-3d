@@ -1,10 +1,12 @@
 // Gera os arquivos da abertura em public/intro/ (não versionados):
 //   <figura>.png  — a imagem da figura recortada, reduzida e em tons de cinza (vira partículas no navegador)
-//   humano.bin    — 250 mil pontos da pele do atlas, quantizados (Uint16 × 3 por ponto)
-//   manifest.json — caixa da figura humana e tamanhos das imagens
+//   humano.bin    — 250 mil pontos da pele do atlas (corpo masculino), quantizados (Uint16 × 3 por ponto)
+//   humano-f.bin  — o mesmo para o corpo feminino (a figura final é a do corpo que o atlas vai mostrar)
+//   manifest.json — caixa de cada figura humana e tamanhos das imagens
 // Uso: npx tsx tools/intro/build.ts [--atlas <pasta do atlas>]
-//   A pele é lida de <pasta do atlas>/public/models/skin.lod0.glb; sem --atlas, a pasta atual.
-import { mkdirSync, statSync, writeFileSync } from 'node:fs';
+//   A pele é lida de <pasta do atlas>/public/models/ (skin.lod0.glb e skin-female.lod0.glb) e o corpo de cada peça
+//   de <pasta do atlas>/public/data/structures.json; sem --atlas, a pasta atual.
+import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
@@ -72,11 +74,19 @@ function buildFigure(name: keyof typeof FIGURE_OPTS): { w: number; h: number } {
   return { w: ow, h: oh };
 }
 
-/** Sorteia pontos na pele do atlas, na proporção da área dos triângulos, e grava quantizado. */
-async function buildHuman(atlasDir: string): Promise<{ count: number; min: number[]; max: number[] }> {
+type Corpo = 'm' | 'f';
+const ARQUIVO_HUMANO: Record<Corpo, string> = { m: 'humano.bin', f: 'humano-f.bin' };
+
+/**
+ * Sorteia pontos na pele do atlas, na proporção da área dos triângulos, e grava quantizado.
+ * Entram as peças de pele que existem no corpo pedido: as sem marca de sexo e as do próprio corpo.
+ */
+async function buildHuman(atlasDir: string, corpo: Corpo): Promise<{ count: number; min: number[]; max: number[] }> {
   await MeshoptDecoder.ready;
   const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder });
-  const doc = await io.read(join(atlasDir, 'public/models/skin.lod0.glb'));
+  const estruturas = JSON.parse(readFileSync(join(atlasDir, 'public/data/structures.json'), 'utf8')) as { id: string; sex?: Corpo }[];
+  const sexo = new Map(estruturas.filter((e) => e.sex).map((e) => [e.id, e.sex!]));
+  const arquivos = corpo === 'f' ? ['skin.lod0.glb', 'skin-female.lod0.glb'] : ['skin.lod0.glb'];
   const tris: number[] = []; // 9 números por triângulo, em coordenadas do atlas
   const acumulada: number[] = [];
   let total = 0;
@@ -86,9 +96,12 @@ async function buildHuman(atlasDir: string): Promise<{ count: number; min: numbe
     m[1]! * p[0]! + m[5]! * p[1]! + m[9]! * p[2]! + m[13]!,
     m[2]! * p[0]! + m[6]! * p[1]! + m[10]! * p[2]! + m[14]!,
   ];
-  for (const node of doc.getRoot().listNodes()) {
+  const nos = (await Promise.all(arquivos.map((a) => io.read(join(atlasDir, 'public/models', a))))).flatMap((doc) => doc.getRoot().listNodes());
+  for (const node of nos) {
     const mesh = node.getMesh();
     if (!mesh) continue;
+    const s = sexo.get(node.getName());
+    if (s && s !== corpo) continue; // peça do outro corpo
     const m = node.getWorldMatrix() as unknown as ArrayLike<number>;
     for (const prim of mesh.listPrimitives()) {
       const pos = prim.getAttribute('POSITION');
@@ -140,7 +153,7 @@ async function buildHuman(atlasDir: string): Promise<{ count: number; min: numbe
     const k = i % 3;
     q[i] = Math.round(((pts[i]! - min[k]!) / (max[k]! - min[k]!)) * 65535);
   }
-  writeFileSync(join(OUT, 'humano.bin'), Buffer.from(q.buffer));
+  writeFileSync(join(OUT, ARQUIVO_HUMANO[corpo]), Buffer.from(q.buffer));
   return { count: HUMAN_POINTS, min, max };
 }
 
@@ -149,10 +162,11 @@ const atlasDir = args.includes('--atlas') ? args[args.indexOf('--atlas') + 1]! :
 mkdirSync(OUT, { recursive: true });
 const figuras: Record<string, { w: number; h: number }> = {};
 for (const nome of Object.keys(FIGURAS) as (keyof typeof FIGURE_OPTS)[]) figuras[nome] = buildFigure(nome);
-const humano = await buildHuman(atlasDir);
-writeFileSync(join(OUT, 'manifest.json'), JSON.stringify({ humano, figuras }));
+const humano = await buildHuman(atlasDir, 'm');
+const humanoF = await buildHuman(atlasDir, 'f');
+writeFileSync(join(OUT, 'manifest.json'), JSON.stringify({ humano, humanoF, figuras }));
 let total = 0;
-for (const f of [...Object.keys(FIGURAS).map((n) => `${n}.png`), 'humano.bin', 'manifest.json']) {
+for (const f of [...Object.keys(FIGURAS).map((n) => `${n}.png`), 'humano.bin', 'humano-f.bin', 'manifest.json']) {
   const bytes = statSync(join(OUT, f)).size;
   if (f.endsWith('.png')) total += bytes;
   console.log(`${f.padEnd(16)} ${(bytes / 1024).toFixed(0).padStart(6)} kB`);

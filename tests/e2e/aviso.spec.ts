@@ -2,7 +2,9 @@ import { test, expect } from '@playwright/test';
 import { atlas, ready } from './helpers';
 
 // Estes testes simulam a primeira visita: sem o registro de que o aviso já foi lido (os demais testes começam com ele lido).
-test.use({ storageState: { cookies: [], origins: [] } });
+// A abertura fica desligada aqui; a ordem abertura → aviso é conferida em intro-atlas.spec.ts.
+const origem = `http://localhost:${process.env.ATLAS_PORT ?? '5173'}`;
+test.use({ storageState: { cookies: [], origins: [{ origin: origem, localStorage: [{ name: 'atlas.abertura', value: 'desligada' }] }] } });
 
 test('primeira visita: o aviso aparece antes de tudo, diz o essencial e some depois de "Entendi"', async ({ page }) => {
   await page.goto('/');

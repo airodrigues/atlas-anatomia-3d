@@ -28,8 +28,12 @@
     /** Rejeita se o atlas falhar ao iniciar. */
     atlas: Promise<AtlasHandle>;
     forceWebGL?: boolean;
+    /** Chamado quando o atlas começa a aparecer por trás do clarão: hora de mostrar a interface dele. */
+    onReveal?: () => void;
     /** Chamado uma única vez, quando o atlas já está visível e a abertura pode ser desmontada. */
     onDone: () => void;
+    /** Corpo que o atlas vai mostrar: a figura humana do final é a dele. */
+    body?: 'm' | 'f';
     /** Só para desenvolvimento e testes. */
     store?: ShapeStore;
     count?: number;
@@ -40,7 +44,7 @@
     /** Arquivo da trilha sonora. Se não existir, o botão "Ativar som" não aparece. */
     musicUrl?: string;
   }
-  let { mode, atlas, forceWebGL = false, onDone, store: injectedStore, count, startAt = 0, startPaused = false, atlasCapMs = 8000, musicUrl = `${import.meta.env.BASE_URL}intro/musica.mp3` }: Props = $props();
+  let { mode, atlas, forceWebGL = false, onReveal, onDone, body = 'm', store: injectedStore, count, startAt = 0, startPaused = false, atlasCapMs = 8000, musicUrl = `${import.meta.env.BASE_URL}intro/musica.mp3` }: Props = $props();
 
   /** Quanto a figura humana fica parada antes do clarão, na versão curta (s). */
   const SHORT_HOLD = 0.6;
@@ -102,7 +106,7 @@
     let hidden = document.visibilityState !== 'visible';
     let last = performance.now();
     let raf = 0;
-    const store = injectedStore ?? createShapeStore(600_000);
+    const store = injectedStore ?? createShapeStore(600_000, undefined, body);
     // a trilha só existe na sequência completa; a versão curta (2–3 s) é muda
     let sound: Soundtrack | null = short ? null : createSoundtrack(musicUrl);
     sound?.available.then((ok) => {
@@ -178,6 +182,7 @@
       }
       const ms = REVEAL_MS[h?.theme ?? 'claro'];
       endSound(ms);
+      onReveal?.();
       const c = PALETTE.clarao;
       flashStyle = `opacity: 0; background: ${cssRgba(c.meio, 1)}; transition: opacity ${ms}ms ease-out`;
       textOpacity = 0;

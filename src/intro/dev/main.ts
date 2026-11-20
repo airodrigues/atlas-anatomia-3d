@@ -32,7 +32,7 @@ const atlas: Promise<AtlasHandle> = q.has('atlasfalha')
 atlas.catch(() => {}); // a falha é tratada pelo componente
 
 // armazém de formas, com uma falha de propósito quando pedido
-const real = createShapeStore(600_000);
+const real = createShapeStore(600_000, undefined, q.get('corpo') === 'feminino' ? 'f' : 'm');
 const falha = q.get('falha') as ShapeId | null;
 const store: ShapeStore = falha ? { ...real, get: (id) => (id === falha ? Promise.reject(new Error(`falha de propósito em ${id}`)) : real.get(id)) } : real;
 

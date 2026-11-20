@@ -126,6 +126,8 @@ const estado = (page: Page) => page.evaluate(() => (window as any).__intro.state
 const feitos = (page: Page) => page.evaluate(() => (window as any).__intro.doneCount());
 
 test('modo curto: a pré-tela espera o atlas; depois forma a figura e entrega uma vez só', async ({ page }) => {
+  // os testes do atlas começam com a abertura desligada, e esse registro não é sobrescrito: aqui ele sai de cena
+  await page.addInitScript(() => localStorage.removeItem('atlas.abertura'));
   await abrir(page, '?modo=curta&atlas=2500');
   expect(await estado(page)).toBe('pre-tela');
   await expect.poll(() => estado(page), { timeout: 15_000 }).toBe('tocando');
