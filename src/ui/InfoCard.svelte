@@ -59,7 +59,8 @@
         {#each entry.problemas[0].sintomas as s (s)}<li data-testid="sintoma">{s}</li>{/each}
       </ul>
     {/if}
-    <p class="hint">Clique para saber mais</p>
+    <!-- o cartão acompanha o mouse e não é clicável: a dica manda clicar na própria parte do corpo -->
+    <p class="hint" data-testid="dica-clique">Clique nesta parte do corpo para saber mais</p>
   </div>
 {/if}
 

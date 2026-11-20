@@ -42,6 +42,9 @@ test('o cartão mostra nome, função e um problema comum com sintomas', async (
   expect(await card.getByTestId('sintoma').count()).toBeGreaterThanOrEqual(2);
   await expect(card.getByTestId('tag-ingles')).toHaveCount(0); // nome escrito à mão
   await expect(card).not.toContainText('Descrição automática'); // texto automático nunca aparece no cartão
+  // o cartão segue o mouse e não é clicável; a dica diz onde clicar
+  await expect(card.getByTestId('dica-clique')).toHaveText('Clique nesta parte do corpo para saber mais');
+  expect(await card.evaluate((el) => getComputedStyle(el).pointerEvents)).toBe('none');
 });
 
 test('peça sem ficha própria: nome traduzido com o inglês para conferência e conteúdo herdado, dizendo de onde vem', async ({ page }) => {
