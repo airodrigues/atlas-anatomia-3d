@@ -123,7 +123,7 @@ const MASC = new Set(
 );
 const STOP = new Set('de do da dos das e para com em no na ao à entre'.split(' '));
 /** Palavras que não variam em gênero apesar da terminação. */
-const INVARIABLE = new Set('ázigo hemiázigo psoas iliopsoas platisma atlas porta cava safena'.split(' '));
+const INVARIABLE = new Set('ázigo hemiázigo psoas iliopsoas platisma atlas porta cava safena não'.split(' '));
 
 /** Nomes em que o termo consagrado em português dispensa o termo principal do inglês (chave = slug do inglês). */
 export const HEAD_WAIVERS = new Set<string>([
