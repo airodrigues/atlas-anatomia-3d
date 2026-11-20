@@ -5,11 +5,14 @@ const REGION_SPLIT: ReadonlySet<Layer> = new Set(['muscles', 'skeleton', 'arteri
 
 export type Region = 'head' | 'trunk' | 'upper-limb' | 'lower-limb';
 
-/** Região pelo centro (Y-up, metros; corpo com ~1,75 m). */
+/**
+ * Região pelo centro (Y-up, metros; corpo com ~1,75 m, braços pendentes).
+ * Braço vem antes de perna: as mãos ficam abaixo de 0,85 m, mas com |x| > 0,19 m.
+ */
 export function regionOf([x, y]: readonly number[]): Region {
   if (y! > 1.45) return 'head';
-  if (y! < 0.85) return 'lower-limb';
   if (Math.abs(x!) > 0.19) return 'upper-limb';
+  if (y! < 0.85) return 'lower-limb';
   return 'trunk';
 }
 

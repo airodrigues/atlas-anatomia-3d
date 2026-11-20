@@ -50,3 +50,10 @@ Formato: data · decisão · motivo.
 - 3.921 estruturas + 407 grupos; ids únicos; 4 estruturas NC (orelha interna).
 - **Inserções musculares:** ~705 objetos com sufixo `.o[n]l/r` (origem) e `.e[n]l/r` (inserção) dentro do esqueleto — áreas onde os músculos se prendem no osso. Viram a camada `attachments` (desligada por padrão), ids com `-origem`/`-insercao`.
 - Ossos: 218 · cartilagens: 31 (esqueleto) + 67 (articulações) · dentes: 28 · ligamentos: 308 · cápsulas/bursas: 38 + 78 · músculos: 475 · fáscias: 82 · tendões/bainhas: 48 · artérias: 427 · veias: 232 · coração: 17 · encéfalo/medula/meninges: 287 · nervos: 255 · olho: 32 · orelha: 8 · órgãos viscerais: 118 · linfático: 164 · pele: 250 + 6 pelos · referências: 47.
+
+### `npm run assets` (Task 9) — primeira execução completa
+- Do zero em ~34 s (com cache do Blender ~20 s). 3.921 estruturas, 407 grupos, 28 chunks × 3 LODs.
+- **LOD0 = 42,7 MB** (alvo 40 MB, limite 70 MB) · todos os LODs = 84,6 MB.
+- Região: braço (|x| > 0,19 m) é testado antes de perna (y < 0,85 m), porque as mãos pendem abaixo de 0,85 m.
+- Chunks pequenos (< 1 MB: coração, linfático, vasos/nervos/ossos dos membros, referências) ficam como aviso — camadas naturalmente pequenas.
+- Maiores chunks LOD0: muscles-trunk 5,3 MB, attachments 4,6 MB, brain 4,3 MB, organs 4,0 MB.
