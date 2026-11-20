@@ -65,3 +65,51 @@ test('passar o mouse aumenta e acende a peça, e mostra o nome', async ({ page }
   // a peça cresceu: a matriz da instância não é mais a base
   expect(await atlas<number>(page, `a.scaleOf('${id}')`)).toBeGreaterThan(1.04);
 });
+
+async function hoverOn(page: import('@playwright/test').Page, id: string, fy = 0.5): Promise<[number, number]> {
+  const [x, y] = await atlas<[number, number]>(page, `a.screenOf('${id}', ${fy})`);
+  await page.mouse.move(x - 3, y);
+  await page.mouse.move(x, y);
+  await page.waitForFunction((want) => (window as any).__atlas.hovered === want, id, { timeout: 5000 });
+  return [x, y];
+}
+
+test('contorno ciano aparece em volta da peça apontada', async ({ page }) => {
+  await page.goto('/');
+  await ready(page);
+  const [x, y] = await atlas<[number, number]>(page, `a.screenOf('patella-l')`);
+  const clip = { x: x - 40, y: y - 40, width: 80, height: 80 };
+  const before = (await pixelStats(page, clip)).cyan;
+  await hoverOn(page, 'patella-l');
+  await page.waitForTimeout(400);
+  expect((await pixelStats(page, clip)).cyan - before).toBeGreaterThan(50);
+});
+
+test('sair do canvas limpa o destaque', async ({ page }) => {
+  await page.goto('/');
+  await ready(page);
+  await hoverOn(page, 'patella-l');
+  await page.mouse.move(100, 40); // sobre o painel
+  await page.waitForFunction(() => (window as any).__atlas.hovered === null, null, { timeout: 1000 });
+  await page.waitForTimeout(400);
+  expect(await atlas<number>(page, `a.scaleOf('patella-l')`)).toBeCloseTo(1, 3); // voltou ao tamanho original
+});
+
+test('desligar a camada da peça em destaque limpa o hover e ela deixa de ser detectável', async ({ page }) => {
+  await page.goto('/');
+  await ready(page);
+  const [x, y] = await hoverOn(page, 'patella-l');
+  await atlas(page, `a.setLayer('skeleton', false)`);
+  await page.waitForFunction(() => (window as any).__atlas.hovered !== 'patella-l', null, { timeout: 1000 });
+  const now = await atlas<string | null>(page, `a.pickAt(${x}, ${y})`);
+  expect(now === null || (await atlas(page, `a.layerOf('${now}')`)) !== 'skeleton').toBe(true);
+});
+
+test('após redimensionar, a detecção continua certa', async ({ page }) => {
+  await page.goto('/');
+  await ready(page);
+  await page.setViewportSize({ width: 1200, height: 800 });
+  await page.waitForTimeout(300);
+  expect(await atlas(page, `a.pickAt(...a.screenOf('body-of-sternum'))`)).toBe('body-of-sternum');
+  expect(await atlas(page, `a.pickAt(...a.screenOf('patella-l'))`)).toBe('patella-l');
+});

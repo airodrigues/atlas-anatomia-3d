@@ -8,6 +8,7 @@ import { BatchStore } from './batches.ts';
 import { decodeGid } from './ids.ts';
 import { HighlightController } from './highlight.ts';
 import { Picker } from './picking.ts';
+import { buildPostFx } from './postfx.ts';
 import { LayerState } from './layers.ts';
 import { ChunkLoader, type LayerProgress } from './loader.ts';
 import { MaterialFactory, STATE_WIDTH } from './materials.ts';
@@ -50,6 +51,7 @@ export interface AtlasTestHook {
   /** Fator de escala atual da instância em relação à matriz base. */
   scaleOf(id: string): number;
   setLayerOpacity(layer: Layer, opacity: number): void;
+  setLayer(layer: Layer, on: boolean): void;
 }
 
 declare global {
@@ -70,6 +72,12 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
   const layers = new LayerState(manifest);
   const ctx = await createRenderer(canvas, opts);
   const { scene, camera, renderer } = ctx;
+  ctx.pipeline.outputColorTransform = false; // tom e espaço de cor são aplicados dentro do pós (antes do FXAA)
+  ctx.pipeline.outputNode = buildPostFx(ctx.scenePass, {
+    outlineColor: new THREE.Color(0x3de8ff),
+    outlinePx: 2 * window.devicePixelRatio,
+    bloom: { strength: 0.7, radius: 0.5, threshold: 0 },
+  });
 
   // Luz provisória (o visual definitivo é do Plano 3)
   scene.add(new THREE.HemisphereLight(0xdfefff, 0x1a1410, 1.1));
@@ -156,11 +164,25 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
   };
   picker.onResult(setHovered);
 
+  /** Última posição do cursor sobre o canvas (CSS), ou null se estiver fora. */
+  let pointer: [number, number] | null = null;
+  const repick = () => {
+    if (pointer) picker.request(...toTarget(...pointer));
+  };
   const onPointerMove = (e: PointerEvent) => {
     if (e.buttons !== 0) return; // arrastando a câmera: não detecta
-    picker.request(...toTarget(e.clientX, e.clientY));
+    pointer = [e.clientX, e.clientY];
+    repick();
   };
-  const onPointerLeave = () => picker.cancel();
+  const onPointerLeave = () => {
+    pointer = null;
+    picker.cancel();
+  };
+  // camada desligada: o que estava em destaque nela some, e o que ficou sob o cursor é detectado de novo
+  layers.onChange((layer, on) => {
+    if (!on && registry.get(hoveredGid)?.layer === layer) setHovered(0);
+    repick();
+  });
   canvas.addEventListener('pointermove', onPointerMove);
   canvas.addEventListener('pointerleave', onPointerLeave);
   canvas.addEventListener('pointerdown', onPointerLeave);
@@ -202,6 +224,7 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     displayOf: (id) => registry.byId(id)?.display ?? '',
     scaleOf: (id) => store.currentMatrix(registry.gidOf(id))[0]! / store.baseMatrix(registry.gidOf(id))[0]!,
     setLayerOpacity: (layer, opacity) => materials.setLayerOpacity(layer, opacity),
+    setLayer: (layer, on) => layers.set(layer, on),
   };
   window.__atlas = hook;
   loader.start();

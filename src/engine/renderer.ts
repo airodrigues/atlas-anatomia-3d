@@ -34,6 +34,7 @@ export async function createRenderer(canvas: HTMLCanvasElement, opts: { forceWeb
   const sceneMRT = mrt({ output, id: vec4(0, 0, 0, 0), emissive });
   // Sem isto o alvo `id` ignora a mistura e a pele de vidro (que grava vec4(0)) apagaria o id de trás.
   sceneMRT.setBlendMode('id', new THREE.BlendMode(THREE.MaterialBlending));
+  sceneMRT.setBlendMode('emissive', new THREE.BlendMode(THREE.MaterialBlending));
   scenePass.setMRT(sceneMRT);
   const idTexture = scenePass.getTexture('id');
   idTexture.type = THREE.UnsignedByteType;

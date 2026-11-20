@@ -71,8 +71,11 @@ export class MaterialFactory {
     const dim = this.nodes.dim as never;
 
     mat.colorNode = color(tissueColor(tissue)).mul(mix(float(1), float(NEIGHBOR_DIM), float(dim).mul(amount.oneMinus())));
-    mat.emissiveNode = color(HOVER_GLOW).mul(amount).mul(1.6);
+    const glow = color(HOVER_GLOW).mul(amount).mul(0.55);
+    mat.emissiveNode = glow;
     mat.mrtNode = mrt({
+      // alfa 0 em material translúcido: não apaga o brilho de quem está atrás
+      emissive: vec4(glow, translucent ? 0 : 1),
       id: opacity >= PICKABLE_OPACITY ? vec4(gid.mod(256).div(255), gid.div(256).floor().div(255), amount, 1) : vec4(0, 0, 0, 0),
     });
   }
