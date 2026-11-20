@@ -10,6 +10,7 @@ import { HighlightController } from './highlight.ts';
 import { ContentIndex, type ContentJson, type Info, type NameOrigin } from './content-index.ts';
 import { Navigation } from './navigation.ts';
 import { easeOutCubic } from './hover-math.ts';
+import { heightRangeOf, shiftToHeight } from './camera-math.ts';
 import { slugify } from '../../tools/pipeline/names.ts';
 import { Picker } from './picking.ts';
 import { buildPostFx } from './postfx.ts';
@@ -63,6 +64,15 @@ export interface Engine {
   nameOf(id: string): { text: string; origem: NameOrigin; side: 'l' | 'r' | null; tecnico: string };
   /** Subpartes diretas (sem áreas de fixação). */
   subparts(id: string): string[];
+  /** Altura (m) do ponto para onde a câmera olha; sobe e desce pelo corpo sem mudar ângulo nem zoom. */
+  readonly cameraHeight: number;
+  /** Faixa útil de altura: dos pés ao topo da cabeça. */
+  readonly heightRange: [number, number];
+  setCameraHeight(y: number): void;
+  /** Volta à vista inicial (ou reenquadra a estrutura em foco). */
+  resetView(): void;
+  /** Avisa quando a câmera muda (para o controle de altura acompanhar). */
+  onCamera(cb: (height: number) => void): () => void;
   focus(id: string): void;
   back(): void;
   home(): void;
@@ -128,6 +138,11 @@ export interface AtlasTestHook {
   setMode(mode: ViewMode): void;
   /** Enquadra um ponto: alvo (m), distância (m) e ângulo horizontal (graus; 0 = frente). */
   view(target: [number, number, number], distance: number, degrees?: number): void;
+  /** Estado da câmera: alvo, posição e distância entre os dois. */
+  camera(): { target: [number, number, number]; position: [number, number, number]; distance: number };
+  heightRange: [number, number];
+  setCameraHeight(y: number): void;
+  resetView(): void;
 }
 
 declare global {
@@ -140,6 +155,9 @@ const TARGET = new THREE.Vector3(0, 0.87, 0);
 const DISTANCE = 3.2;
 /** A câmera fica um pouco acima do centro, para a plataforma aparecer. */
 const CAMERA_Y = 1.0;
+/** Limites do zoom: nem atravessar a peça, nem perder o corpo de vista. */
+const MIN_DISTANCE = 0.08;
+const MAX_DISTANCE = 6;
 
 export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL?: boolean; theme?: ThemeId } = {}): Promise<Engine> {
   const [manifest, structures, contentJson] = await Promise.all([
@@ -171,6 +189,10 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
   const controls = new OrbitControls(camera, canvas);
   controls.target.copy(TARGET);
   controls.enableDamping = true;
+  // a roda aproxima o ponto sob o mouse (cabeça, pés, mão), não o centro do corpo
+  controls.zoomToCursor = true;
+  controls.minDistance = MIN_DISTANCE;
+  controls.maxDistance = MAX_DISTANCE;
   controls.update();
 
   const rows = Math.ceil((registry.count + 1) / STATE_WIDTH);
@@ -311,7 +333,7 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     picker.cancel();
   };
   const onPointerDown = (e: PointerEvent) => {
-    press = { x: e.clientX, y: e.clientY, t: performance.now(), target: hoveredId, dragged: false };
+    press = e.button === 0 ? { x: e.clientX, y: e.clientY, t: performance.now(), target: hoveredId, dragged: false } : null;
   };
   const onPointerUp = (e: PointerEvent) => {
     const p = press;
@@ -323,7 +345,7 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.key !== 'Escape') return;
     if (nav.current) nav.back();
-    else flyTo(null); // na raiz: só volta à vista inicial
+    else resetView(); // na raiz: volta à vista inicial
   };
   // com o mouse parado, o que está sob ele muda quando a câmera se move ou um bloco termina de carregar
   controls.addEventListener('change', repick);
@@ -346,6 +368,16 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
   // ── Foco: câmera voa até a estrutura, o resto escurece e as subpartes aparecem ──
   const fly = { active: false, t: 0, fromPos: new THREE.Vector3(), toPos: new THREE.Vector3(), fromTarget: new THREE.Vector3(), toTarget: new THREE.Vector3() };
   const FLY_MS = 600;
+  /** Vista que o usuário tinha ao entrar em foco a partir do corpo inteiro: é para ela que o "Voltar" retorna. */
+  let rootView: { pos: THREE.Vector3; target: THREE.Vector3 } | null = null;
+  const flyToView = (pos: THREE.Vector3, target: THREE.Vector3) => {
+    fly.fromPos.copy(camera.position);
+    fly.fromTarget.copy(controls.target);
+    fly.toPos.copy(pos);
+    fly.toTarget.copy(target);
+    fly.t = 0;
+    fly.active = true;
+  };
   const flyTo = (id: string | null) => {
     fly.fromPos.copy(camera.position);
     fly.fromTarget.copy(controls.target);
@@ -375,8 +407,11 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     return inter / (vol(u) + vol(s.bbox) - inter) >= 0.9;
   };
   const focusListeners = new Set<(path: string[]) => void>();
+  let wasAtRoot = true;
   nav.onChange(() => {
     const cur = nav.current;
+    // entrando em foco a partir do corpo: guarda a vista escolhida (altura, zoom, ângulo)
+    if (cur && wasAtRoot) rootView = { pos: camera.position.clone(), target: controls.target.clone() };
     const hide = new Set(nav.path.filter(isSubdivided).map((id) => registry.gidOf(id)));
     for (const g of hiddenGids) if (!hide.has(g)) store.setVisible(g, true);
     for (const g of hide) store.setVisible(g, false);
@@ -388,7 +423,10 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     focusTexture.needsUpdate = true;
     focusK.value = cur ? 1 : 0;
 
-    flyTo(cur);
+    if (!cur && rootView) flyToView(rootView.pos, rootView.target);
+    else flyTo(cur);
+    if (!cur) rootView = null;
+    wasAtRoot = !cur;
     env.invalidateShadows();
     // o alvo sob o mouse muda de nível ao entrar/sair do foco
     const next = nav.targetFor(pickedId);
@@ -405,6 +443,23 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
   const _v = new THREE.Vector3();
   const _dir = new THREE.Vector3();
   const _size = new THREE.Vector2();
+
+  // ── Altura da câmera: sobe e desce pelo corpo, mantendo ângulo e zoom ──
+  const bodyBoxes = (layer: Layer) => registry.gidsOfLayer(layer).map((g) => registry.get(g)?.bbox);
+  const heightRange: [number, number] = heightRangeOf(bodyBoxes('skin')) ?? heightRangeOf(bodyBoxes('skeleton')) ?? [0, TARGET.y * 2];
+  const cameraListeners = new Set<(height: number) => void>();
+  controls.addEventListener('change', () => {
+    for (const cb of [...cameraListeners]) cb(controls.target.y);
+  });
+  const setCameraHeight = (y: number) => {
+    fly.active = false; // o usuário assumiu a câmera
+    shiftToHeight(camera.position, controls.target, y, heightRange);
+    controls.update();
+  };
+  const resetView = () => {
+    rootView = null;
+    flyTo(nav.current);
+  };
 
   const activeLayers = () => ALL_LAYERS.filter((l) => layers.isOn(l));
   const hook = {
@@ -525,6 +580,14 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
   Object.defineProperty(hook, 'theme', { get: () => themeId });
   hook.setTheme = setTheme;
   hook.setShadows = (on) => env.setShadows(on);
+  hook.camera = () => ({
+    target: controls.target.toArray() as [number, number, number],
+    position: camera.position.toArray() as [number, number, number],
+    distance: camera.position.distanceTo(controls.target),
+  });
+  hook.heightRange = heightRange;
+  hook.setCameraHeight = setCameraHeight;
+  hook.resetView = resetView;
   hook.view = (target, distance, degrees = 0) => {
     const a = (degrees * Math.PI) / 180;
     controls.target.set(...target);
@@ -604,6 +667,16 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
       return { text: pt?.text ?? tecnico, origem: pt?.origem ?? 'ingles', side: s?.side ?? null, tecnico };
     },
     subparts: (id) => (registry.byId(id)?.children ?? []).filter((c) => !registry.byId(c)?.attachment),
+    get cameraHeight() {
+      return controls.target.y;
+    },
+    heightRange,
+    setCameraHeight,
+    resetView,
+    onCamera: (cb) => {
+      cameraListeners.add(cb);
+      return () => cameraListeners.delete(cb);
+    },
     focus: (id) => nav.focus(id),
     back: () => nav.back(),
     home: () => nav.home(),

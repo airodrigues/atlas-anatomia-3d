@@ -279,3 +279,18 @@ Toda chave decidida · chave desconhecida, repetida ou que já tem ficha · term
 - **Ficaram de fora, de propósito:** condições crônicas com forma aguda ou urgentes "só se acontecer X" — asma, glaucoma, hérnias (quando encarceram), insuficiência adrenal, hipertensão portal, epilepsia, isquemia mesentérica, pancreatite, arterite temporal. Elas pediriam frases condicionais novas, que são conteúdo médico a mais.
 - **Limite:** isto é triagem escrita sem revisão de profissional de saúde. **A ausência da linha não quer dizer "não é urgente"**; o aviso geral do site precisa dizer isso.
 - Testes: 169 de lógica/pipeline, 57 de navegador, build.
+
+## Câmera: subir e descer pelo corpo e zoom onde o mouse aponta (pedido do dono, 2026-11-20)
+
+**Problema relatado:** arrastar gira (horizontal) e inclina (vertical), o que é para manter; mas o zoom ia sempre para o centro do corpo, e não havia como aproximar a cabeça ou os pés.
+
+- **A roda do mouse aproxima o ponto sob o cursor** (`zoomToCursor` do OrbitControls). Antes o zoom ia para o alvo fixo da câmera, no meio do tronco.
+- **Controle lateral de altura** ("Cabeça" ▲ barra ▼ "Pés"), ao lado do painel de camadas: move câmera e alvo juntos na vertical, então o ângulo e o zoom ficam como estavam. A faixa vem da caixa da pele (dos pés ao topo da cabeça); os planos de referência, maiores que o corpo, não entram.
+- **Botão "Recentrar"**: volta à vista inicial (ou reenquadra a parte em foco). Necessário porque o zoom no cursor e o arrasto com o botão direito podem deixar a vista fora de centro, e o Esc não é descobrível por uma criança.
+- **"Voltar" devolve a vista escolhida.** Antes, sair de uma parte levava sempre ao corpo inteiro: quem tinha subido até a cabeça, clicado numa peça e voltado perdia a posição. Agora a vista é guardada ao entrar em foco a partir do corpo. Esc na raiz e "Recentrar" continuam indo à vista inicial.
+- **Sincronia em mão única:** o motor avisa a altura e o controle só comanda quando o usuário mexe. Se a câmera sair da faixa, o marcador para na ponta; a câmera nunca é puxada de volta.
+- **Limites de zoom:** 8 cm a 6 m, para não atravessar a peça nem perder o corpo de vista.
+- **Correção de passagem:** clicar com o botão direito sobre uma peça entrava em foco; agora só o botão principal entra (o direito arrasta a vista).
+- **Passo do controle:** contínuo. Com passo de 1 cm a barra parava 1 cm antes do topo (pego por teste).
+- **Efeito conhecido do zoom no cursor:** o centro do giro acompanha o ponto aproximado e pode sair do eixo do corpo (por exemplo, depois de aproximar uma mão). É o esperado ao olhar de perto; "Recentrar" desfaz.
+- Testes: 173 de lógica/pipeline, 62 de navegador (5 novos da câmera: zoom no crânio e nos pés, controle lateral, arrasto preservado, voltar à vista escolhida, botão direito e posição do controle em 1024×768), build.

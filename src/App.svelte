@@ -12,6 +12,7 @@
   import DebugOverlay from './ui/DebugOverlay.svelte';
   import ThemeToggle from './ui/ThemeToggle.svelte';
   import ModeSelect from './ui/ModeSelect.svelte';
+  import HeightControl from './ui/HeightControl.svelte';
 
   let canvas: HTMLCanvasElement;
   let engine: Engine | null = $state(null);
@@ -86,6 +87,7 @@
 
 {#if engine}
   <Breadcrumb {engine} />
+  <HeightControl {engine} />
   <DetailPanel {engine} />
   <InfoCard {engine} />
   <DebugOverlay {engine} />
