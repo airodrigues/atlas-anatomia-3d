@@ -4,7 +4,7 @@
   import type { Info } from '../engine/content-index';
   import type { Structure } from '../../tools/pipeline/types';
   import { LAYER_LABELS } from '../engine/tissue-colors';
-  import { displayName, TAG_INGLES } from './names';
+  import { displayName, ROTULO_INGLES, TAG_INGLES } from './names';
 
   // Cartão do hover: nome, para que serve e um problema comum. Nunca mostra texto automático.
   let { engine }: { engine: Engine } = $props();
@@ -40,6 +40,7 @@
   <div class="card" data-testid="info-card" style:left="{left}px" style:top="{top}px" style:width="{WIDTH}px">
     <h2>{name.text}</h2>
     {#if name.ingles}<span class="tag" data-testid="tag-ingles">{TAG_INGLES}</span>{/if}
+    {#if name.tecnico}<p class="tech" data-testid="nome-ingles">{ROTULO_INGLES}: {name.tecnico}</p>{/if}
     {#if info.own}
       {#if info.own.nomeTecnico}<p class="tech">{info.own.nomeTecnico}</p>{/if}
       <p>{info.own.funcao}</p>

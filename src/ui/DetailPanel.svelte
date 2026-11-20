@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import type { Engine } from '../engine/engine';
-  import { AVISO, displayName, TAG_INGLES } from './names';
+  import { AVISO, displayName, ROTULO_INGLES, TAG_INGLES } from './names';
 
   // Painel do foco: conteúdo completo da estrutura em que o usuário entrou.
   let { engine }: { engine: Engine } = $props();
@@ -25,6 +25,7 @@
     <button type="button" class="back" onclick={() => engine.back()}>Voltar</button>
     <h2>{name.text}</h2>
     {#if name.ingles}<span class="tag" data-testid="tag-ingles">{TAG_INGLES}</span>{/if}
+    {#if name.tecnico}<p class="tech" data-testid="nome-ingles">{ROTULO_INGLES}: {name.tecnico} · tradução não revisada</p>{/if}
 
     {#if info.own}
       {#if info.own.nomeTecnico}<p class="tech">{info.own.nomeTecnico}</p>{/if}

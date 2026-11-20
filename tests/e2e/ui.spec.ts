@@ -44,13 +44,16 @@ test('o cartão mostra nome, função e um problema comum com sintomas', async (
   await expect(card).not.toContainText('Descrição automática'); // texto automático nunca aparece no cartão
 });
 
-test('peça sem ficha própria: nome técnico marcado e conteúdo herdado, dizendo de onde vem', async ({ page }) => {
+test('peça sem ficha própria: nome traduzido com o inglês para conferência e conteúdo herdado, dizendo de onde vem', async ({ page }) => {
   await open(page);
   // uma peça que não pertence a nenhuma parte reconhecível: o alvo do hover é ela mesma
   const [x, y, id] = await pointWhere(page, 'femur-l', `!a.info(id).landmark && ['veins', 'arteries', 'nerves'].includes(a.layerOf(id))`, 0.5);
   await moveTo(page, x, y, id);
   const card = page.getByTestId('info-card');
-  await expect(card.getByTestId('tag-ingles')).toBeVisible();
+  await expect(card.getByTestId('tag-ingles')).toHaveCount(0);
+  // o nome é português (Artéria/Veia/Nervo/Ramo…) e o nome técnico em inglês fica logo abaixo
+  await expect(card.locator('h2')).toHaveText(/^(Artéria|Artérias|Veia|Veias|Nervo|Nervos|Ramo|Ramos|Tronco|Arco|Plexo|Seio|Aorta|Rede|Raiz|Divisão|Fascículo|Primeira|Segunda)/);
+  await expect(card.getByTestId('nome-ingles')).toContainText(await atlas<string>(page, `a.displayOf('${id}')`));
   await expect(card).toContainText('Relacionado a');
   await expect(card).toContainText('Um problema comum');
 });
@@ -71,7 +74,8 @@ test('clicar abre o painel completo; subpartes e trilha navegam', async ({ page 
 
   await panel.getByTestId('subparte').first().click();
   await expect.poll(async () => (await atlas<string[]>(page, 'a.focusPath')).length).toBe(2);
-  await expect(panel.getByTestId('tag-ingles')).toBeVisible(); // subparte ainda sem nome em português
+  await expect(panel.getByTestId('tag-ingles')).toHaveCount(0); // subparte com nome traduzido
+  await expect(panel.getByTestId('nome-ingles')).toContainText('tradução não revisada');
   await panel.getByRole('button', { name: 'Voltar' }).click();
   await expect.poll(() => atlas(page, 'a.focusPath')).toEqual(['heart']);
   await trail.getByRole('button', { name: 'Corpo' }).click();
@@ -134,4 +138,34 @@ test('nomes: lado com concordância neutra, e ramo de artéria mantém o própri
   const hepatic = await atlas<any>(page, `a.info('common-hepatic-artery')`);
   expect(hepatic.inherited.key).toBe('liver');
   expect(hepatic.landmark).toBeNull();
+});
+
+test('nomes traduzidos: exceção fica em inglês marcada; fixação leva prefixo; lado não se repete', async ({ page }) => {
+  await open(page);
+  const panel = page.getByTestId('detail-panel');
+  const title = panel.locator('h2');
+
+  // peça traduzida pelo dicionário: português no título, inglês para conferência
+  await atlas(page, `a.focus('deep-femoral-artery-l')`);
+  await expect(title).toHaveText('Artéria femoral profunda (lado esquerdo)');
+  await expect(panel.getByTestId('nome-ingles')).toContainText('Deep femoral artery');
+  await expect(panel.getByTestId('tag-ingles')).toHaveCount(0);
+
+  // exceção deliberada: a fonte não traz nome; continua em inglês, com a etiqueta
+  await atlas(page, `(a.home(), a.focus('x-l'))`);
+  await expect(title).toHaveText('?x (lado esquerdo)');
+  await expect(panel.getByTestId('tag-ingles')).toBeVisible();
+  await expect(panel.getByTestId('nome-ingles')).toHaveCount(0);
+
+  // área de fixação: nunca o nome puro do músculo
+  await atlas(page, `(a.home(), a.focus('abductor-digiti-minimi-of-foot-e-l'))`);
+  await expect(title).toHaveText('Área de fixação: Músculo abdutor do dedo mínimo do pé (lado esquerdo)');
+
+  // o nome já diz o lado: sem "(lado direito)" repetido
+  await atlas(page, `(a.home(), a.focus('right-testicular-artery-r'))`);
+  await expect(title).toHaveText('Artéria testicular direita');
+
+  // grupo sem ficha também tem nome em português
+  await atlas(page, `(a.home(), a.focus('body-of-sternum'))`);
+  await expect(title).toHaveText('Corpo do esterno');
 });

@@ -16,7 +16,15 @@ export interface ContentJson {
   entries: Record<string, Entry>;
   ids: Record<string, [own: string | null, inherit: string, via: Via, landmark: string | null]>;
   descriptions: Record<string, string>;
+  /** Nome em português por nome-base (dicionário escrito à mão, sem revisão de especialista). */
+  names?: Record<string, string>;
 }
+
+/** De onde vem o nome exibido: da ficha, do dicionário de nomes ou do inglês da fonte. */
+export type NameOrigin = 'ficha' | 'traduzido' | 'ingles';
+
+/** Prefixo das áreas de fixação: a peça é a marca no osso, não o músculo (origem × inserção não é afirmada). */
+export const ATTACHMENT_PREFIX = 'Área de fixação: ';
 
 export interface Info {
   /** Ficha própria da estrutura (escrita à mão). */
@@ -55,9 +63,22 @@ export class ContentIndex {
     return this.json.ids[id]?.[3] ?? null;
   }
 
-  /** Nome a exibir: o da ficha própria (português, escrito à mão) ou `null` se só houver o nome técnico. */
-  manualName(id: string): string | null {
+  /**
+   * Nome em português: o da ficha própria, senão o do dicionário; `null` se só houver o nome técnico em inglês.
+   * Áreas de fixação compartilham o nome-base do músculo e nunca têm ficha própria: levam o nome dele com prefixo.
+   */
+  ptName(id: string, attachment: boolean): { text: string; origem: 'ficha' | 'traduzido' } | null {
     const own = this.json.ids[id]?.[0];
-    return own ? (this.json.entries[own]?.nome ?? null) : null;
+    const ownName = own ? this.json.entries[own]?.nome : undefined;
+    if (ownName) return { text: ownName, origem: 'ficha' };
+    const key = this.baseKeyOf(id);
+    if (!key) return null;
+    const translated = this.json.names?.[key];
+    if (attachment) {
+      const muscle = this.json.entries[key]?.nome;
+      const base = muscle ?? translated;
+      return base ? { text: ATTACHMENT_PREFIX + base, origem: muscle ? 'ficha' : 'traduzido' } : null;
+    }
+    return translated ? { text: translated, origem: 'traduzido' } : null;
   }
 }

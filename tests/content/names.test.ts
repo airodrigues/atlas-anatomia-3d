@@ -107,3 +107,28 @@ test('resolução: chave desconhecida, chave que já tem ficha, exceção duplic
   expect(all).toMatch(/mesmo nome em português/);
   expect(all).toMatch(/Facial vein.*termo principal/);
 });
+
+// ---------------------------------------------------------------- dados reais
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { PUBLIC_DATA_DIR } from '../../tools/pipeline/config.ts';
+import { loadEntries } from '../../tools/content/build.ts';
+import { loadNames } from '../../tools/content/names.ts';
+import { baseKey } from '../../tools/content/schema.ts';
+
+const STRUCTURES = join(PUBLIC_DATA_DIR, 'structures.json');
+
+test.skipIf(!existsSync(STRUCTURES))('dados reais: todo nome está decidido e passa nas verificações', () => {
+  const structures = JSON.parse(readFileSync(STRUCTURES, 'utf8')) as Structure[];
+  const entries = loadEntries();
+  const r = buildNames(structures, entries, loadNames());
+  expect(r.problems).toEqual([]);
+  expect(r.pending).toEqual([]);
+  // exceções são poucas e deliberadas: se crescerem, é para olhar
+  expect(r.kept.length).toBeLessThanOrEqual(10);
+  // toda estrutura chega a um nome em português, salvo as exceções
+  const kept = new Set(r.kept);
+  const semNome = structures.filter((s) => !entries.has(baseKey(s)) && !r.names[baseKey(s)] && !kept.has(baseKey(s)));
+  expect(semNome.map((s) => s.id)).toEqual([]);
+  expect(Object.keys(r.names).length).toBeGreaterThan(2000);
+});

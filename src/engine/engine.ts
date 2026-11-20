@@ -7,7 +7,7 @@ import { ALL_LAYERS, type Layer, type Manifest, type Structure } from '../../too
 import { BatchStore } from './batches.ts';
 import { decodeGid } from './ids.ts';
 import { HighlightController } from './highlight.ts';
-import { ContentIndex, type ContentJson, type Info } from './content-index.ts';
+import { ContentIndex, type ContentJson, type Info, type NameOrigin } from './content-index.ts';
 import { Navigation } from './navigation.ts';
 import { easeOutCubic } from './hover-math.ts';
 import { slugify } from '../../tools/pipeline/names.ts';
@@ -57,8 +57,8 @@ export interface Engine {
   highlight(ids: string[]): void;
   /** Conteúdo de uma estrutura: ficha própria, ficha herdada e parte reconhecível. */
   info(id: string): Info;
-  /** Nome a exibir; `manual` = português escrito à mão (senão é o nome técnico em inglês). */
-  nameOf(id: string): { text: string; manual: boolean; side: 'l' | 'r' | null };
+  /** Nome a exibir, de onde ele vem e o nome técnico em inglês da fonte. */
+  nameOf(id: string): { text: string; origem: NameOrigin; side: 'l' | 'r' | null; tecnico: string };
   /** Subpartes diretas (sem áreas de fixação). */
   subparts(id: string): string[];
   focus(id: string): void;
@@ -587,8 +587,9 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     info: (id) => content.info(id),
     nameOf: (id) => {
       const s = registry.byId(id);
-      const manual = content.manualName(id);
-      return { text: manual ?? s?.display ?? id, manual: manual !== null, side: s?.side ?? null };
+      const tecnico = s?.display ?? id;
+      const pt = content.ptName(id, !!s?.attachment);
+      return { text: pt?.text ?? tecnico, origem: pt?.origem ?? 'ingles', side: s?.side ?? null, tecnico };
     },
     subparts: (id) => (registry.byId(id)?.children ?? []).filter((c) => !registry.byId(c)?.attachment),
     focus: (id) => nav.focus(id),
