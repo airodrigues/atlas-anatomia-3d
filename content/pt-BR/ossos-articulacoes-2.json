@@ -1,0 +1,357 @@
+[
+  {
+    "key": "frontal-bone", "nome": "Osso frontal (testa)", "alvoDoMouse": false,
+    "funcao": "Forma a testa e o teto das órbitas e protege a parte da frente do cérebro.",
+    "oQueFaz": "É um osso único, que nasce dividido em dois e se funde na infância. Dentro dele, acima das sobrancelhas, ficam os seios frontais, cavidades cheias de ar ligadas ao nariz.",
+    "problemas": [
+      { "nome": "Sinusite frontal", "sintomas": ["Dor ou pressão acima das sobrancelhas", "Piora ao abaixar a cabeça", "Nariz entupido com secreção"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "temporal-bone", "nome": "Osso temporal", "alvoDoMouse": false,
+    "funcao": "Forma a lateral do crânio e abriga os órgãos da audição e do equilíbrio.",
+    "oQueFaz": "Fica na altura da orelha. Dentro dele estão a orelha média e a interna. A saliência que se sente atrás da orelha, o processo mastoide, é cheia de pequenas cavidades com ar. Também se articula com a mandíbula.",
+    "problemas": [
+      { "nome": "Mastoidite (complicação de otite)", "sintomas": ["Dor e inchaço atrás da orelha", "Orelha empurrada para a frente", "Febre"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "maxilla", "nome": "Maxila", "alvoDoMouse": false,
+    "funcao": "Sustenta os dentes de cima e forma o centro do rosto, o céu da boca e o chão das órbitas.",
+    "oQueFaz": "São dois ossos unidos no meio. Cada um tem por dentro o seio maxilar, a maior das cavidades de ar ligadas ao nariz, logo acima das raízes dos dentes de trás.",
+    "problemas": [
+      { "nome": "Sinusite maxilar", "sintomas": ["Dor ou pressão nas maçãs do rosto", "Dor nos dentes de cima", "Nariz entupido com secreção"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "zygomatic-bone", "nome": "Osso zigomático (maçã do rosto)", "alvoDoMouse": false,
+    "funcao": "Dá o contorno da maçã do rosto e forma a lateral da órbita.",
+    "oQueFaz": "Liga-se à maxila, ao osso frontal e ao temporal, com o qual forma o arco que se sente à frente da orelha. O músculo da mastigação masseter se prende nele.",
+    "problemas": [
+      { "nome": "Fratura da maçã do rosto", "sintomas": ["Afundamento da bochecha", "Inchaço e olho roxo", "Dormência na bochecha e no lábio de cima"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "nasal-bone", "nome": "Osso nasal", "alvoDoMouse": false,
+    "funcao": "Forma a parte dura de cima do nariz.",
+    "oQueFaz": "São dois ossos pequenos lado a lado, entre os olhos. Dali para baixo o nariz é sustentado por cartilagens, por isso a ponta é flexível.",
+    "problemas": [
+      { "nome": "Fratura do nariz", "sintomas": ["Dor e inchaço depois de uma pancada", "Sangramento nasal", "Nariz torto ou entupido"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "nasal-septal-cartilage", "nome": "Cartilagem do septo nasal", "alvoDoMouse": false,
+    "funcao": "Forma a parte da frente da parede que divide o nariz em duas narinas.",
+    "oQueFaz": "É uma lâmina de cartilagem que continua, para trás, com ossos finos. Dá sustentação à ponta do nariz.",
+    "problemas": [
+      { "nome": "Desvio de septo", "sintomas": ["Nariz entupido, mais de um lado", "Ronco e respiração pela boca", "Sinusites de repetição"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "auditory-ossicles", "nome": "Ossinhos do ouvido", "alvoDoMouse": false,
+    "funcao": "Levam e amplificam as vibrações do tímpano até a orelha interna.",
+    "oQueFaz": "São três, em cadeia: martelo, bigorna e estribo. Ficam na orelha média e são os menores ossos do corpo.",
+    "problemas": [
+      { "nome": "Perda de audição de condução (ossinhos presos ou desligados)", "sintomas": ["Audição abafada", "Dificuldade para ouvir sons baixos", "Pode aparecer depois de otites repetidas"] }
+    ],
+    "curiosidade": "O estribo é o menor osso do corpo humano.",
+    "revisado": false
+  },
+  {
+    "key": "cervical-vertebrae", "nome": "Vértebras cervicais (pescoço)", "alvoDoMouse": false,
+    "funcao": "Sustentam a cabeça, permitem seus movimentos e protegem a medula no pescoço.",
+    "oQueFaz": "São sete. As duas primeiras, atlas e áxis, têm forma especial: uma apoia o crânio e a outra serve de pino para girar a cabeça. Pelas laterais delas sobem artérias que vão para o cérebro.",
+    "problemas": [
+      { "nome": "Hérnia de disco ou desgaste no pescoço", "sintomas": ["Dor no pescoço que vai para o ombro e o braço", "Formigamento nos dedos", "Pescoço duro"] },
+      { "nome": "Lesão em chicote (batida de carro)", "sintomas": ["Dor e rigidez no pescoço", "Dor de cabeça", "Piora nos dias seguintes à batida"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "thoracic-vertebrae", "nome": "Vértebras torácicas", "alvoDoMouse": false,
+    "funcao": "Formam a parte da coluna que sustenta as costelas e protege a medula no tórax.",
+    "oQueFaz": "São doze, e cada uma se articula com um par de costelas. É o trecho menos móvel da coluna, curvado para trás.",
+    "problemas": [
+      { "nome": "Fratura por osteoporose", "sintomas": ["Dor nas costas que surge de repente", "Perda de altura", "Costas cada vez mais curvadas"] },
+      { "nome": "Cifose acentuada (corcunda)", "sintomas": ["Costas curvadas para a frente", "Dor e cansaço nas costas", "Ombros projetados para a frente"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "lumbar-vertebrae", "nome": "Vértebras lombares", "alvoDoMouse": false,
+    "funcao": "Sustentam o peso do tronco e permitem dobrar e girar a cintura.",
+    "oQueFaz": "São cinco, as maiores da coluna, porque carregam mais peso. Ficam entre as costelas e a bacia.",
+    "problemas": [
+      { "nome": "Dor lombar (lombalgia)", "sintomas": ["Dor na parte de baixo das costas", "Rigidez ao levantar ou se abaixar", "Piora com esforço ou muito tempo na mesma posição"] },
+      { "nome": "Hérnia de disco lombar", "sintomas": ["Dor que desce pela nádega e pela perna", "Formigamento na perna ou no pé", "Fraqueza no pé"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "coccyx", "nome": "Cóccix", "alvoDoMouse": false,
+    "funcao": "É a ponta final da coluna; serve de apoio ao sentar e de fixação para músculos do assoalho da bacia.",
+    "oQueFaz": "É formado por pequenas vértebras fundidas, abaixo do sacro. É o que restou da cauda dos nossos ancestrais.",
+    "problemas": [
+      { "nome": "Dor no cóccix (coccidínia)", "sintomas": ["Dor ao sentar, principalmente em superfícies duras", "Dor ao levantar da cadeira", "Costuma aparecer depois de uma queda sentada"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "intervertebral-symphysis", "nome": "Discos intervertebrais", "alvoDoMouse": false,
+    "funcao": "Unem as vértebras, amortecem impactos e dão flexibilidade à coluna.",
+    "oQueFaz": "Cada disco tem um anel de fibras resistentes por fora e um miolo gelatinoso por dentro. Ao longo do dia perdem um pouco de água e à noite a recuperam.",
+    "problemas": [
+      { "nome": "Hérnia de disco", "sintomas": ["Dor nas costas ou no pescoço", "Dor que corre pela perna ou pelo braço", "Formigamento e fraqueza no trajeto do nervo"] },
+      { "nome": "Desgaste do disco", "sintomas": ["Dor que piora ao ficar muito tempo sentado", "Rigidez pela manhã", "Alívio ao mudar de posição"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "joints-of-vertebral-column", "nome": "Articulações da coluna", "alvoDoMouse": false,
+    "funcao": "Unem as vértebras entre si e permitem dobrar, esticar e girar o tronco.",
+    "oQueFaz": "Entre os corpos das vértebras ficam os discos; atrás, pequenas articulações guiam o movimento. Ligamentos compridos correm de cima a baixo e mantêm tudo alinhado.",
+    "problemas": [
+      { "nome": "Artrose da coluna (bico de papagaio)", "sintomas": ["Dor e rigidez nas costas ou no pescoço", "Piora depois de ficar muito tempo parado", "Estalos ao se movimentar"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "costal-cartilages", "nome": "Cartilagens costais", "alvoDoMouse": false,
+    "funcao": "Ligam as costelas ao esterno e dão elasticidade ao tórax para a respiração.",
+    "oQueFaz": "São barras de cartilagem na frente do tórax. As sete primeiras costelas têm cada uma a sua; as três seguintes se prendem à cartilagem de cima.",
+    "problemas": [
+      { "nome": "Costocondrite (inflamação da cartilagem)", "sintomas": ["Dor no peito que piora ao apertar o local", "Dor ao respirar fundo ou tossir", "Sem falta de ar nem suor frio"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "bones-of-free-part-of-upper-limb", "nome": "Ossos do braço, do antebraço e da mão", "alvoDoMouse": false,
+    "funcao": "Dão sustentação ao braço e formam as alavancas que posicionam e movem a mão.",
+    "oQueFaz": "São o úmero, no braço; o rádio e a ulna, no antebraço; e os ossos da mão: oito pequenos no punho, cinco na palma e quatorze nos dedos.",
+    "problemas": [
+      { "nome": "Fratura do punho (queda sobre a mão aberta)", "sintomas": ["Dor e inchaço no punho", "Punho deformado", "Dificuldade para mexer a mão"] },
+      { "nome": "Fratura de dedo ou da mão", "sintomas": ["Dor e inchaço depois de pancada ou queda", "Dedo torto ou encurtado", "Dificuldade para fechar a mão"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "scaphoid-bone", "nome": "Escafoide", "alvoDoMouse": false,
+    "funcao": "Liga as duas fileiras de ossos do punho e ajuda a transmitir a força da mão para o antebraço.",
+    "oQueFaz": "É um osso pequeno, em forma de barco, na base do polegar. Recebe pouco sangue, e por isso demora a consolidar quando quebra.",
+    "problemas": [
+      { "nome": "Fratura do escafoide", "sintomas": ["Dor na base do polegar depois de cair sobre a mão", "Inchaço discreto", "Dor ao apertar a covinha na base do polegar"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "calcaneus", "nome": "Calcâneo (osso do calcanhar)", "alvoDoMouse": false,
+    "funcao": "Recebe o peso do corpo ao pisar e serve de alavanca para a panturrilha.",
+    "oQueFaz": "É o maior osso do pé. O tendão de Aquiles se prende na sua parte de trás, e a fáscia da sola do pé, na de baixo.",
+    "problemas": [
+      { "nome": "Dor no calcanhar por fascite plantar ou esporão", "sintomas": ["Dor na sola do calcanhar nos primeiros passos da manhã", "Melhora depois de andar um pouco", "Volta depois de muito tempo em pé"] },
+      { "nome": "Fratura do calcâneo (queda de altura)", "sintomas": ["Dor forte no calcanhar", "Inchaço e roxo", "Impossibilidade de apoiar o pé"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "metatarsal-bones", "nome": "Metatarsos", "alvoDoMouse": false,
+    "funcao": "Formam a parte do meio do pé e sustentam o arco que amortece a pisada.",
+    "oQueFaz": "São cinco ossos compridos, um para cada dedo. As cabeças deles formam a parte da frente da sola, onde o pé empurra o chão.",
+    "problemas": [
+      { "nome": "Fratura por estresse", "sintomas": ["Dor no peito do pé que piora ao correr ou andar", "Inchaço", "Dor ao apertar um ponto do osso"] },
+      { "nome": "Metatarsalgia", "sintomas": ["Dor na parte da frente da sola", "Sensação de pisar em uma pedra", "Calos embaixo dos dedos"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "acromioclavicular-joint", "nome": "Articulação acromioclavicular", "alvoDoMouse": false,
+    "funcao": "Une a ponta da clavícula à escápula, no alto do ombro.",
+    "oQueFaz": "É uma articulação pequena e quase plana, mantida por ligamentos fortes. Acompanha os movimentos da escápula quando levantamos o braço.",
+    "problemas": [
+      { "nome": "Luxação acromioclavicular (queda sobre o ombro)", "sintomas": ["Dor no alto do ombro", "Calombo ou degrau na ponta da clavícula", "Dor ao cruzar o braço na frente do corpo"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "glenoid-labrum", "nome": "Lábio glenoidal (do ombro)", "alvoDoMouse": false,
+    "funcao": "Aumenta a profundidade do encaixe do ombro e ajuda a manter a cabeça do úmero no lugar.",
+    "oQueFaz": "É um anel de cartilagem fibrosa preso à borda do encaixe da escápula. O tendão da cabeça longa do bíceps se prende na sua parte de cima.",
+    "problemas": [
+      { "nome": "Lesão do lábio do ombro", "sintomas": ["Dor profunda no ombro", "Estalos ou travamento", "Sensação de que o ombro vai sair do lugar"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "annular-ligament-of-radius", "nome": "Ligamento anular do rádio", "alvoDoMouse": false,
+    "funcao": "Abraça a cabeça do rádio e a mantém junto da ulna enquanto o antebraço gira.",
+    "oQueFaz": "É um anel fibroso no cotovelo. Dentro dele a cabeça do rádio roda quando viramos a palma da mão para cima e para baixo.",
+    "problemas": [
+      { "nome": "Pronação dolorosa (cotovelo de babá, em crianças pequenas)", "sintomas": ["A criança para de usar o braço depois de ser puxada pela mão", "Braço parado junto ao corpo", "Choro ao tentar mexer o cotovelo"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "ulnar-collateral-ligament", "nome": "Ligamento colateral ulnar (do cotovelo)", "alvoDoMouse": false,
+    "funcao": "Estabiliza o lado de dentro do cotovelo.",
+    "oQueFaz": "Liga o úmero à ulna e impede que o cotovelo abra para fora. É muito exigido nos movimentos de arremesso.",
+    "problemas": [
+      { "nome": "Lesão por arremessos repetidos", "sintomas": ["Dor no lado de dentro do cotovelo", "Perda de força e de velocidade no arremesso", "Formigamento nos dedos mínimo e anular"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "radiocarpal-joint", "nome": "Punho (articulação radiocarpal)", "alvoDoMouse": false,
+    "funcao": "Une o antebraço à mão e permite dobrar, esticar e inclinar o punho.",
+    "oQueFaz": "O rádio se encaixa na primeira fileira de ossinhos do punho. Uma cápsula e vários ligamentos mantêm o conjunto firme.",
+    "problemas": [
+      { "nome": "Entorse do punho", "sintomas": ["Dor e inchaço depois de uma queda", "Dor ao apoiar a mão", "Roxo no punho"] },
+      { "nome": "Cisto sinovial", "sintomas": ["Caroço arredondado no dorso do punho", "Aumenta e diminui de tamanho", "Às vezes dói ao dobrar o punho"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "joints-of-hand", "nome": "Articulações da mão", "alvoDoMouse": false,
+    "funcao": "Unem os ossos do punho, da palma e dos dedos e permitem os movimentos finos da mão.",
+    "oQueFaz": "São dezenas de pequenas articulações mantidas por ligamentos. A da base do polegar se move em várias direções e é a que permite a pinça.",
+    "problemas": [
+      { "nome": "Artrose das mãos", "sintomas": ["Nódulos duros nas juntas dos dedos", "Dor e rigidez ao usar as mãos", "Dedos que entortam com o tempo"] },
+      { "nome": "Artrite reumatoide", "sintomas": ["Juntas inchadas e quentes nas duas mãos", "Rigidez demorada pela manhã", "Cansaço"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "carpometacarpal-joints", "nome": "Articulações carpometacarpais", "alvoDoMouse": false,
+    "funcao": "Unem os ossos do punho aos ossos da palma da mão.",
+    "oQueFaz": "A do polegar tem forma de sela e se move em todas as direções; as dos outros dedos quase não se movem e dão firmeza à palma.",
+    "problemas": [
+      { "nome": "Rizartrose (artrose da base do polegar)", "sintomas": ["Dor na base do polegar ao abrir potes ou girar a chave", "Perda de força para pinçar", "Base do polegar saliente"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "sacro-iliac-joint", "nome": "Articulação sacroilíaca", "alvoDoMouse": false,
+    "funcao": "Une a coluna à bacia e transmite o peso do tronco para as pernas.",
+    "oQueFaz": "Fica de cada lado do sacro. Move-se muito pouco e é presa por alguns dos ligamentos mais fortes do corpo.",
+    "problemas": [
+      { "nome": "Sacroileíte (inflamação da articulação)", "sintomas": ["Dor na nádega e na parte baixa das costas", "Piora ao ficar muito tempo em pé ou ao subir escadas", "Rigidez pela manhã"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "pubic-symphysis", "nome": "Sínfise púbica", "alvoDoMouse": false,
+    "funcao": "Une os dois ossos do quadril na frente da bacia.",
+    "oQueFaz": "É um disco de cartilagem fibrosa reforçado por ligamentos. Quase não se move, mas fica mais frouxa no fim da gravidez, para facilitar o parto.",
+    "problemas": [
+      { "nome": "Pubalgia (frequente em quem corre e chuta)", "sintomas": ["Dor na virilha e acima do púbis", "Piora ao correr, chutar ou mudar de direção", "Dor ao levantar da cama"] },
+      { "nome": "Dor na sínfise na gravidez", "sintomas": ["Dor no púbis ao andar", "Dor ao virar na cama ou abrir as pernas", "Sensação de estalo na bacia"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "acetabular-labrum", "nome": "Lábio do acetábulo (do quadril)", "alvoDoMouse": false,
+    "funcao": "Aumenta a profundidade do encaixe do quadril e ajuda a vedar a articulação.",
+    "oQueFaz": "É um anel de cartilagem fibrosa preso à borda do encaixe do osso do quadril, em volta da cabeça do fêmur.",
+    "problemas": [
+      { "nome": "Lesão do lábio do quadril", "sintomas": ["Dor na virilha", "Estalo ou travamento do quadril", "Piora ao ficar muito tempo sentado"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "anterior-cruciate-ligament", "nome": "Ligamento cruzado anterior", "alvoDoMouse": false,
+    "funcao": "Impede que a tíbia deslize para a frente e dá firmeza ao joelho nos giros.",
+    "oQueFaz": "Fica dentro do joelho, cruzando com o ligamento cruzado posterior. Liga a parte de trás do fêmur à parte da frente da tíbia.",
+    "problemas": [
+      { "nome": "Ruptura do ligamento cruzado anterior", "sintomas": ["Estalo no joelho ao torcer ou cair de um salto", "Inchaço rápido", "Joelho que falseia"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "posterior-cruciate-ligament", "nome": "Ligamento cruzado posterior", "alvoDoMouse": false,
+    "funcao": "Impede que a tíbia deslize para trás em relação ao fêmur.",
+    "oQueFaz": "Fica dentro do joelho, atrás do cruzado anterior, e é mais grosso que ele. Lesa-se com pancadas na frente da perna com o joelho dobrado.",
+    "problemas": [
+      { "nome": "Lesão do ligamento cruzado posterior", "sintomas": ["Dor atrás do joelho", "Inchaço", "Insegurança ao descer escadas ou ladeiras"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "medial-meniscus", "nome": "Menisco medial", "alvoDoMouse": false,
+    "funcao": "Amortece e distribui o peso no lado de dentro do joelho.",
+    "oQueFaz": "É uma meia-lua de cartilagem fibrosa entre o fêmur e a tíbia. Por ser mais preso que o menisco lateral, se machuca com mais facilidade nas torções.",
+    "problemas": [
+      { "nome": "Lesão do menisco", "sintomas": ["Dor no lado de dentro do joelho", "Joelho que trava ou estala", "Inchaço que aparece no dia seguinte"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "lateral-meniscus", "nome": "Menisco lateral", "alvoDoMouse": false,
+    "funcao": "Amortece e distribui o peso no lado de fora do joelho.",
+    "oQueFaz": "É uma cartilagem fibrosa quase circular entre o fêmur e a tíbia. É mais móvel que o menisco medial.",
+    "problemas": [
+      { "nome": "Lesão do menisco", "sintomas": ["Dor no lado de fora do joelho", "Joelho que trava ou estala", "Inchaço"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "fibular-collateral-ligament", "nome": "Ligamento colateral lateral do joelho", "alvoDoMouse": false,
+    "funcao": "Estabiliza o lado de fora do joelho.",
+    "oQueFaz": "É um cordão firme que liga o fêmur à cabeça da fíbula. Impede que o joelho abra para fora.",
+    "problemas": [
+      { "nome": "Lesão do ligamento colateral lateral", "sintomas": ["Dor no lado de fora do joelho", "Inchaço", "Joelho instável ao apoiar o peso"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "superficial-part-of-tibial-collateral-ligament", "nome": "Ligamento colateral medial do joelho", "alvoDoMouse": false,
+    "funcao": "Estabiliza o lado de dentro do joelho.",
+    "oQueFaz": "É uma faixa larga que liga o fêmur à tíbia. Impede que o joelho abra para dentro quando leva uma pancada pelo lado de fora.",
+    "problemas": [
+      { "nome": "Lesão do ligamento colateral medial", "sintomas": ["Dor no lado de dentro do joelho", "Inchaço", "Dor ao torcer ou receber pancada lateral"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "anterior-talofibular-ligament", "nome": "Ligamento talofibular anterior", "alvoDoMouse": false,
+    "funcao": "Segura o tornozelo pelo lado de fora e impede que o pé vire para dentro.",
+    "oQueFaz": "Liga a ponta da fíbula ao tálus. É o primeiro ligamento a esticar quando se pisa em falso.",
+    "problemas": [
+      { "nome": "Entorse de tornozelo", "sintomas": ["Dor e inchaço no lado de fora do tornozelo", "Roxo que desce para o pé", "Dificuldade para apoiar o pé"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "joints-of-foot", "nome": "Articulações do pé", "alvoDoMouse": false,
+    "funcao": "Unem os ossos do pé e permitem que ele se adapte ao chão e empurre o corpo ao andar.",
+    "oQueFaz": "As de trás deixam o pé virar para dentro e para fora; as do meio sustentam os arcos; as da frente dobram os dedos na hora do impulso.",
+    "problemas": [
+      { "nome": "Artrose do pé", "sintomas": ["Dor ao andar", "Rigidez pela manhã", "Inchaço no dorso do pé"] },
+      { "nome": "Entorse do meio do pé", "sintomas": ["Dor no dorso do pé depois de torcer", "Inchaço e roxo na sola", "Dor ao ficar na ponta dos pés"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "metatarsophalangeal-joints", "nome": "Articulações da base dos dedos do pé", "alvoDoMouse": false,
+    "funcao": "Unem os metatarsos aos dedos e dobram na hora de dar o impulso do passo.",
+    "oQueFaz": "A do dedão é a maior e a que recebe mais carga. Embaixo dela ficam dois ossinhos que funcionam como roldanas para os tendões.",
+    "problemas": [
+      { "nome": "Joanete (hálux valgo)", "sintomas": ["Calombo na base do dedão", "Dedão desviado para os outros dedos", "Dor com sapato apertado"] },
+      { "nome": "Crise de gota", "sintomas": ["Dor súbita e muito forte na base do dedão", "Junta vermelha, quente e inchada", "Costuma começar de madrugada"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "inguinal-ligament", "nome": "Ligamento inguinal", "alvoDoMouse": false,
+    "funcao": "Forma a borda de baixo da parede da barriga, na dobra da virilha.",
+    "oQueFaz": "É uma faixa fibrosa que vai do osso da bacia ao púbis. Por baixo dela passam os vasos e os nervos que vão para a perna; logo acima fica o canal inguinal.",
+    "problemas": [
+      { "nome": "Hérnia inguinal", "sintomas": ["Caroço na virilha que aumenta ao tossir ou fazer força", "Peso ou desconforto na virilha", "O caroço diminui ao deitar"] }
+    ],
+    "revisado": false
+  }
+]
