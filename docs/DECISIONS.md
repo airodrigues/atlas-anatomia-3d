@@ -364,3 +364,49 @@ Toda chave decidida · chave desconhecida, repetida ou que já tem ficha · term
 - **Linha "Faz parte de: …" no painel de detalhes**, logo abaixo do nome: abre o que está um nível acima na hierarquia (Bexiga → Sistema urinário). Quando o item de cima é outra peça e não um grupo (o tronco de um vaso ou nervo, o osso de uma área de fixação), o rótulo é "Ligado a", porque "faz parte de" seria falso. Segue o corpo escolhido; no topo da hierarquia a linha não aparece.
 - **Botão "Ver útero, ovários e tubas"** abaixo da nota do corpo feminino: entra no sistema genital feminino, o que abre a janela de corte. Sem ele não havia como chegar a esses órgãos pelo mouse, porque ficam atrás do intestino e a janela só abre depois de entrar na parte.
 - Testes: 208 de lógica/pipeline, 75 de navegador (2 novos).
+
+## Abertura cósmica (2026-11-20) — pedido do dono
+
+Abertura do site: uma sequência de cerca de 70 s em partículas de luz, da nuvem de gás ao corpo humano, com contador de anos e uma frase por ato; no fim um clarão entrega o atlas. Design: `docs/superpowers/specs/2026-11-20-abertura-cosmica-design.md` (a seção 13 lista o que mudou na construção). Plano: `docs/superpowers/plans/2026-11-20-abertura-cosmica.md`. Medições: `docs/abertura/MEDICOES.md`. Código em `src/intro/`.
+
+### Como funciona
+- **Primeira visita:** sequência completa. **Quem volta** (registro `atlas.abertura = vista` no navegador) ou pede menos movimento ao sistema: só o trecho final, de cerca de 4 s. **"Pular"** leva a esse mesmo trecho final. **"Rever a abertura"**, no rodapé, toca a completa de novo.
+- **Desligada** (`?semabertura`, ou `atlas.abertura = desligada`, usado pelos testes): nada da abertura é baixado e o atlas liga como antes. `?abertura` força a completa.
+- **Pré-tela:** um ponto pulsando enquanto o atlas baixa, monta as peças e prepara os materiais (medido: 5,5 s com o cache vazio). Depois o atlas fica parado (`setRendering(false)`) enquanto a animação toca, e volta a desenhar atrás do clarão. Teto de espera: 8 s.
+- **Se algo falha** (um arquivo da abertura, o desenhista, o atlas): a abertura sai da frente e o atlas aparece. Ninguém fica preso.
+- **Som:** botão "Ativar som" durante a sequência completa. Só aparece se existir `public/intro/musica.mp3`; a música só é baixada por quem liga o som.
+- **A figura humana do final** é sorteada sobre a pele do corpo que o atlas vai mostrar (masculino ou feminino) e termina na vista inicial do atlas, que agora mora em `src/engine/home-view.ts`.
+
+### Regras que ficam valendo
+- **Todas as cores da abertura em `src/intro/palette.ts`**; um teste impede cor escrita em outro arquivo dela.
+- **A abertura não usa os materiais do atlas.** A mistura aditiva das partículas vive só no desenhista da abertura (`src/intro/particles.ts`); a regra "nada de mistura aditiva nos materiais do atlas" continua valendo.
+- **Ganchos novos do motor:** `whenLoaded()`, `warmUp()`, `setRendering(on)`/`rendering` e `snapHome()` (sai do foco e põe a câmera na vista inicial sem animação; `resetView()` continua sendo o voo animado do "Recentrar").
+- **Os testes de navegador começam com a abertura desligada** (`playwright.config.ts`). Teste que simula primeira visita precisa dizer o que há guardado; ver `tests/e2e/intro-atlas.spec.ts` e `aviso.spec.ts`.
+- **Depois de gerar os modelos de novo (`npm run assets`), rodar `npm run intro`**: a figura humana da abertura é derivada da pele do atlas. Os arquivos de `public/intro/` não são versionados.
+- A porta do servidor nos testes vem de `ATLAS_PORT` (padrão 5173).
+
+### Medido (Edge, WebGPU, máquina do dono)
+- 2560 × 1440: 600 mil partículas do começo ao fim; 100% dos quadros da animação em até 16,7 ms; entrega sem engasgo (pior quadro 29 ms). 3840 × 2160: 300 mil partículas, 99,8%.
+- Um único quadro acima de 50 ms (58 ms), no instante zero, ainda coberto pela pré-tela.
+- Download da abertura: figuras 548 kB; figura humana 1,5 MB (quem volta baixa só ela); música 1,8 MB, só para quem liga o som.
+
+### Decisões do dono
+- Visual aprovado depois de ver no computador ("ficou muito bom no PC"); cor das figuras: azul.
+- Pré-tela de cerca de 5 s aceita, inclusive para quem volta.
+- A bolha de filamentos no lugar da casca ondulada da explosão ("ficou melhor, pode apagar o antigo").
+- Botão "Ativar som"; música gerada por ele no Gemini ("The Clockwork Horizon"). Encaixe final e licença: "no final voltamos à música".
+
+### Decisões minhas, não confirmadas item a item
+- Abertura antes do aviso geral na primeira visita de todas; o aviso aparece quando o atlas é entregue.
+- "Rever a abertura" no rodapé, não no painel (no painel estourava a altura em 1024 × 768).
+- Silhueta final do corpo escolhido; "Pular" toca a versão curta; texto ao lado da figura humana; versão curta para quem pede menos movimento.
+- Recorte da música: de 3,7 s a 77,7 s da faixa, para a subida dela cair na explosão (20 s).
+
+### Limites conhecidos
+- **Conexão lenta:** passado o teto de 8 s, a animação começa com o atlas ainda carregando e pode travar. Pendência para antes de publicar.
+- **Datas e simplificações:** as datas vêm de resumos de busca (design §11) e a sequência é uma encenação; os créditos do site dizem isso. Conferir página por página antes de publicar.
+- **Licenças** das cinco imagens (ChatGPT) e da música (Gemini) para uso em site público: não conferidas; ver `docs/ASSETS_LICENSES.md`. A música está fora do repositório.
+- Não testado: celular e toque, placas de vídeo fracas, a reserva WebGL2 dentro do atlas (só na página de desenvolvimento), versão de produção.
+- Vídeo com som não pôde ser gravado (a ferramenta captura só imagem); a música foi avaliada só pela curva de volume, não ouvida por mim.
+
+- Testes: 23 de lógica da abertura (230 no total), 15 de navegador da abertura isolada e 13 da abertura dentro do atlas. Capturas em `docs/abertura/capturas/`.

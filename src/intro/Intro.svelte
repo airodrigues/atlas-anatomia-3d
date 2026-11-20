@@ -59,7 +59,10 @@
   let textOpacity = $state(0);
   let lateral = $state(false);
   let onLight = $state(false);
-  let flashStyle = $state('opacity: 0');
+  // A camada do clarão existe desde o começo, com um degradê transparente: criada só na hora do clarão, ela custava
+  // um quadro de 54 ms (medido) bem no instante em que a figura começa a brilhar.
+  const FLASH_OFF = `opacity: 1; background: radial-gradient(circle at 50% 44%, ${cssRgba(PALETTE.clarao.centro, 0)} 0%, ${cssRgba(PALETTE.clarao.meio, 0)} 4vmax, ${cssRgba(PALETTE.clarao.borda, 0)} 7vmax)`;
+  let flashStyle = $state(FLASH_OFF);
   let canvasHidden = $state(false);
   let gone = $state(false);
   /** A pré-tela fica na tela enquanto `phase` é 'pre-tela' e mais um instante, dissolvendo. */
@@ -160,7 +163,7 @@
     };
     const setFlash = (f: number): void => {
       if (f <= 0) {
-        flashStyle = 'opacity: 0';
+        if (flashStyle !== FLASH_OFF) flashStyle = FLASH_OFF;
         return;
       }
       // nasce no peito da figura e cresce até cobrir a tela

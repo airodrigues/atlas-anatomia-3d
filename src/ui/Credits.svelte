@@ -26,6 +26,15 @@
       <li>Nomes das peças em português: traduzidos para este atlas a partir dos nomes técnicos em inglês do Z-Anatomy, ainda não revisados por especialista. O nome em inglês aparece junto para conferência.</li>
       <li>Descrições automáticas: Wikipédia, CC BY-SA, via Z-Anatomy, com tradução automática.</li>
     </ul>
+    <h3>Abertura</h3>
+    <ul>
+      <li>
+        A abertura é uma encenação: conta em cerca de um minuto uma história de bilhões de anos. As datas são aproximadas e muita coisa foi
+        simplificada. Por exemplo: foram muitas gerações de estrelas, não uma só, e os animais mostrados são representações, não espécies exatas.
+      </li>
+      <li>As figuras da célula e dos animais foram geradas por inteligência artificial para este atlas. A figura humana é feita a partir da pele do modelo do atlas.</li>
+      <li>Música: "The Clockwork Horizon", gerada por inteligência artificial para este atlas.</li>
+    </ul>
     <p class="warn">{AVISO}</p>
     <button type="button" onclick={() => (open = false)}>Fechar</button>
   </div>
@@ -54,6 +63,9 @@
     left: 50%;
     transform: translate(-50%, -50%);
     width: min(560px, 90vw);
+    /* a lista cresceu: em janelas baixas ela rola por dentro, em vez de sair da tela */
+    max-height: 92vh;
+    overflow-y: auto;
     box-sizing: border-box;
     padding: 18px 20px;
     background: var(--painel);

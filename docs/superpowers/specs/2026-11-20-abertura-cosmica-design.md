@@ -340,3 +340,39 @@ Esses quatro pontos são as primeiras tarefas do plano.
 
 - **No ato 1 o contador corre de 13,8 para 13,5 bilhões de anos**, em vez de ficar parado em 13,5. É a regra de §6.4: o contador não pode parecer parado.
 - **Tempos da escada da vida:** cada forma leva cerca de 1,6 s para se formar e fica cerca de 2 s na tela.
+
+## 13. O que mudou na construção (20/11/2026)
+
+O que foi construído difere deste documento nos pontos abaixo. Medições em `docs/abertura/MEDICOES.md`; decisões e pendências em `docs/DECISIONS.md`, seção "Abertura cósmica".
+
+### 13.1 Decididas pelo dono durante a construção
+
+- **Pré-tela de cerca de 5 s, também para quem volta** (§6.1 e §7.2 falavam em 1 s ou menos). O atlas carregando por baixo travava a animação por 0,3 a 2,3 s de cada vez; por isso ele se prepara inteiro durante a pré-tela e fica parado enquanto a animação toca. O dono aceitou: "ele piscando mostra que está trabalhando e não travado". Medido com o atlas de verdade: 5,5 s.
+- **O que sobra da explosão** é uma bolha quase redonda coberta por uma rede de filamentos, não a casca ondulada da primeira versão. O dono comparou as duas e ficou com a nova.
+- **Som:** fora do escopo neste documento (§2); o dono pediu um botão "Ativar som". A abertura continua muda por padrão, porque os navegadores só deixam tocar som depois de um gesto da pessoa. A música escolhida por ele é um trecho de uma faixa gerada no Gemini; o encaixe final e a licença ficaram para depois (pendência).
+- **Cor das figuras:** azul.
+
+### 13.2 Decisões minhas, ainda não confirmadas item a item pelo dono
+
+- **Ordem na primeira visita de todas: abertura primeiro, aviso geral depois.** O aviso do site ("Antes de explorar") aparece quando o atlas é entregue, não antes da abertura.
+- **"Rever a abertura" fica no rodapé**, ao lado de "Créditos", e não no painel: no painel ele empurrava o conteúdo para baixo do rodapé em janelas de 1024 × 768.
+- **A figura humana do final é a do corpo que o atlas vai mostrar** (masculino ou feminino). O corpo feminino não existia quando este documento foi escrito.
+- **"Pular" toca a versão curta** (poeira → figura → clarão, cerca de 4 s) em vez de cortar direto para o atlas.
+- **Com a figura humana na tela, o contador e a frase vão para o lado esquerdo**, para não cobrir as pernas dela.
+- **A passagem entre as figuras da escada da vida tem um redemoinho mais forte** que o do teste de aparência; com os valores antigos a forma quase não se desfazia.
+- **Quem pede menos movimento ao sistema** (preferência de acessibilidade) recebe a versão curta mesmo na primeira visita.
+
+### 13.3 Diferenças de arquitetura em relação a §7
+
+- O motor do atlas não começa pausado. Ele liga normalmente, escondido atrás da pré-tela, porque a preparação dos materiais depende de ele estar desenhando; quando termina, a página o pausa e a animação começa. Os ganchos novos do motor são `whenLoaded`, `warmUp`, `setRendering`/`rendering` e `snapHome` (o nome `resetView` já existia, com outro comportamento).
+- A vista inicial do atlas (alvo, altura, distância e campo de visão da câmera) fica em `src/engine/home-view.ts`, usada pelo motor e pela abertura; é isso que faz a figura humana pousar sobre o corpo.
+- A camada do clarão existe desde o começo com um degradê transparente; criada só na hora, custava um quadro de 54 ms no instante mais visível.
+- A interface do atlas (painel, cartões, rodapé) não existe enquanto a abertura cobre a tela; ela é montada quando o clarão começa a recuar.
+- O plano B de §7.5 não foi necessário: a meta de fluidez foi atingida.
+
+### 13.4 Pendências antes de uma publicação
+
+- **Conexão lenta:** se o atlas não ficar pronto em 8 s, a animação começa assim mesmo e pode travar quando os arquivos chegarem. Resolver direito exige separar "baixar" de "processar" no motor do atlas.
+- **Datas (§11):** continuam vindas de resumos de busca, não da leitura de cada página. Os créditos do site dizem que a abertura é uma encenação com datas aproximadas.
+- **Licenças** das imagens geradas e da música: ver `docs/ASSETS_LICENSES.md`.
+- **Celular:** a abertura não foi testada em telas pequenas nem em toque.

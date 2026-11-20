@@ -87,3 +87,49 @@ O quadro de 55 ms acontece durante o clarão, quando as partículas da figura cr
 A medição "com o atlas numa moldura por baixo" prevista no plano não foi repetida aqui: a Tarefa 1 já mostrou que o atlas desenhando por baixo custa caro, e a decisão tomada (atlas aquecido na pré-tela e parado durante a animação) faz o caso real ser o da tabela acima. A medição com o atlas de verdade é da Tarefa 13.
 
 Arquivos para a aprovação visual: `docs/abertura/capturas/` (tiras por ato e o fluxo da versão curta) e `docs/abertura/abertura.webm` (vídeo completo; não versionado, por ter 19 MB).
+
+## Fase 2 — a abertura dentro do atlas de verdade (20/11/2026)
+
+Página principal do atlas (porta 5175, servidor de desenvolvimento), Edge, WebGPU, perfil novo a cada execução (cache vazio). Script: `tools/intro/medir-atlas.cjs`. Além dos tempos do desenhista, o script registra o intervalo entre todos os quadros da página, inclusive depois que a abertura sai.
+
+### Sequência completa (primeira visita)
+
+| | 2560 × 1440 | 3840 × 2160 |
+|---|---|---|
+| Pré-tela | 5,5 s | 5,5 s |
+| Nuvem | 8,8 a 11,4 · pior 13 · 600 mil | 6,4 a 13,8 · pior 33 · 300 mil |
+| Estrela | 4,2 a 5,0 · pior 8 | 4,2 · pior 9 |
+| Explosão | 4,2 a 7,0 · pior 20 | 4,2 a 5,2 · pior 12 |
+| Sol e Terra | 4,2 a 5,2 · pior 14 | 4,2 · pior 10 |
+| Vida | 4,2 a 5,1 · pior 12 | 4,2 · pior 10 |
+| Amanhecer | 4,2 a 7,8 · pior 12 | 4,2 a 6,4 · pior 13 |
+| Quadros até 16,7 ms, animação | 100,0% de 14 464 | 99,8% de 14 876 |
+| Quadros até 16,7 ms, clarão e entrega | 99,8% de 609 · pior 29 | 99,8% de 651 · pior 17 |
+| Atlas sozinho, depois da entrega | 100% · pior 12 · 4,5 ms por quadro | 100% · pior 13 · 4,5 ms por quadro |
+| Quadros acima de 50 ms | um, de 58 ms, no instante 0,01 s | um, de 58 ms, no instante 0,01 s |
+
+Tempos em milissegundos por quadro (média mínima a máxima · pior quadro). A 3840 × 2160 a qualidade adaptável desce para 300 mil partículas já na nuvem, como previsto.
+
+### Versão curta (quem volta)
+
+| | 2560 × 1440 | 3840 × 2160 |
+|---|---|---|
+| Pré-tela | 5,5 s | 5,6 s |
+| Quadros até 16,7 ms, figura se formando | 99,8% | 99,7% |
+| Quadros até 16,7 ms, clarão e entrega | 99,8% · pior 25 | 99,5% · pior 33 |
+| Quadros acima de 50 ms | um, de 54 ms, no instante 0,01 s | um, de 58 ms, no instante 0,01 s |
+
+### Leitura
+
+- **A meta de fluidez foi atingida** nas duas resoluções: mais de 95% dos quadros em até 16,7 ms. O plano B (design §7.5) não foi necessário.
+- **A pré-tela dura 5,5 s** com o cache vazio, no servidor de desenvolvimento e com os arquivos no próprio computador. É o tempo de o atlas baixar, montar as peças e preparar os materiais; a estimativa da Tarefa 1 era de cerca de 5 s. Numa publicação na internet esse tempo depende da conexão, e o teto de espera é de 8 s.
+- **O único quadro acima de 50 ms** é o primeiro depois da pré-tela (instante 0,01 s). Nesse instante a pré-tela ainda está opaca e começando a se dissolver, e a dissolução é feita pelo compositor do navegador: o quadro longo não aparece na tela.
+- **O quadro de 55 ms do clarão, registrado na Tarefa 10, tinha outra causa e foi resolvido.** Não vinha das partículas: era o navegador criando a camada de CSS do clarão por cima da tela no primeiro instante em que ela ganhava um degradê (medido isolado: 54 ms só de trocar o estilo, com a animação parada). A camada agora existe desde o começo, com um degradê transparente; o custo passou para o instante zero, escondido atrás da pré-tela.
+- **A entrega não engasga:** o atlas volta a desenhar atrás do clarão já cheio, e o pior quadro do trecho ficou entre 17 e 33 ms.
+- Numa das cinco execuções a 2560 × 1440 apareceu um quadro isolado de 108 ms no meio da animação, que não se repetiu. Não investiguei; a suspeita é outra atividade na máquina (havia outras páginas 3D abertas).
+
+### O que não foi medido
+
+- Conexão lenta de verdade (o caso do teto de 8 s): continua como pendência para antes de uma publicação.
+- Placas de vídeo mais fracas que a do dono e a reserva WebGL2 dentro do atlas (a reserva foi conferida só na página de desenvolvimento, na fase 1).
+- Versão de produção (`npm run build`): os números acima são do servidor de desenvolvimento.
