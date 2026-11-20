@@ -29,7 +29,7 @@ const st = (base: string, layer: Layer, parent: string | null, extra: Partial<St
   const id = base.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') + (side ? `-${side}` : '') + (extra.isGroup ? '-g' : '');
   n++;
   return {
-    id, sourceKey: id, rawName: base, display: base, base, system: 'visceral', layer, tissue: 'organ', side, isVariant: false, attachment: null,
+    sourceKey: id, rawName: base, display: base, base, system: 'visceral', layer, tissue: 'organ', side, isVariant: false, attachment: null,
     isGroup: false, parent, children: [], bbox: null, center: null, tris: 1, hasUV: false, license: 'x', nonCommercial: false, chunk: 'c', lods: [1], ...extra, id,
   } as Structure;
 };

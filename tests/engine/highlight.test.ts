@@ -1,6 +1,6 @@
 import { test, expect, beforeEach } from 'vitest';
 import { HighlightController } from '../../src/engine/highlight.ts';
-import type { BBox, Vec3 } from '../../tools/pipeline/types.ts';
+import type { BBox } from '../../tools/pipeline/types.ts';
 import { apply, IDENTITY } from './helpers.ts';
 
 const boxes: Record<number, BBox> = { 1: [[0, 0, 0], [1, 1, 1]], 2: [[2, 0, 0], [3, 1, 1]] };
@@ -16,11 +16,7 @@ beforeEach(() => {
   dim = 0;
   dirty = 0;
   h = new HighlightController({
-    bboxOf: (gids) => {
-      const bs = gids.map((g) => boxes[g]!).filter(Boolean);
-      if (!bs.length) return null;
-      return [[0, 1, 2].map((i) => Math.min(...bs.map((b) => b[0][i]!))) as Vec3, [0, 1, 2].map((i) => Math.max(...bs.map((b) => b[1][i]!))) as Vec3];
-    },
+    boxOf: (gid) => boxes[gid] ?? null,
     state,
     markStateDirty: () => dirty++,
     setMatrix: (gid, m) => (matrices[gid] = new Float32Array(m)),
@@ -30,7 +26,7 @@ beforeEach(() => {
   });
 });
 
-test('conjunto de várias malhas cresce em torno de um centro comum, sem sair do lugar', () => {
+test('num conjunto, cada peça cresce em torno do PRÓPRIO centro (nenhuma sai do lugar)', () => {
   h.setTarget([1, 2]);
   h.update(180);
   expect(h.active).toBe(true);
@@ -38,11 +34,12 @@ test('conjunto de várias malhas cresce em torno de um centro comum, sem sair do
   expect(state[2]).toBe(255);
   expect(dim).toBeCloseTo(1);
   expect(dirty).toBeGreaterThan(0);
-  // centro da união = (1.5, 0.5, 0.5): os dois se afastam dele em x
-  expect(apply(matrices[1]!, [0.5, 0.5, 0.5])[0]).toBeLessThan(0.5);
-  expect(apply(matrices[2]!, [2.5, 0.5, 0.5])[0]).toBeGreaterThan(2.5);
-  // o centro não se move: avançar para a câmera tapava os vizinhos e os deixava inalcançáveis
-  expect(apply(matrices[1]!, [1.5, 0.5, 0.5])).toEqual([1.5, 0.5, 0.5]);
+  // o centro de cada peça não se move (com centro comum, as peças das pontas andariam e tapariam vizinhos)
+  expect(apply(matrices[1]!, [0.5, 0.5, 0.5])).toEqual([0.5, 0.5, 0.5]);
+  expect(apply(matrices[2]!, [2.5, 0.5, 0.5])).toEqual([2.5, 0.5, 0.5]);
+  // e cada uma cresce: um canto se afasta do centro da própria peça
+  expect(apply(matrices[1]!, [1, 1, 1])[0]).toBeGreaterThan(1);
+  expect(apply(matrices[2]!, [2, 0, 0])[0]).toBeLessThan(2);
 });
 
 test('meio da animação: intensidade parcial', () => {
@@ -80,7 +77,7 @@ test('voltar ao alvo anterior no meio da descida retoma de onde estava', () => {
   const mid = state[1]!;
   h.setTarget([1]);
   h.update(1);
-  expect(state[1]).toBeGreaterThanOrEqual(mid - 2); // não recomeça do zero
+  expect(state[1]).toBeGreaterThanOrEqual(mid - 2);
 });
 
 test('gid não carregado é ignorado sem erro', () => {
@@ -89,10 +86,11 @@ test('gid não carregado é ignorado sem erro', () => {
   expect(h.active).toBe(false);
 });
 
-test('mesmo alvo repetido não reinicia a animação', () => {
+test('conjunto que ganha peças (camada carregou) continua aceso, sem reiniciar', () => {
   h.setTarget([1]);
   h.update(180);
-  h.setTarget([1]);
+  h.setTarget([1, 2]);
   h.update(1);
-  expect(state[1]).toBe(255);
+  expect(state[1]).toBe(255); // a que já estava acesa não pisca
+  expect(h.active).toBe(true);
 });

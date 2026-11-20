@@ -63,7 +63,7 @@ for (const id of ['claro', 'escuro'] as ThemeId[]) {
       for (const [x, y] of points) {
         await page.mouse.move(x, y);
         await page.waitForTimeout(260);
-        const h = await atlas<string | null>(page, 'a.hovered');
+        const h = await atlas<string | null>(page, 'a.picked'); // a peça crua (o alvo do destaque pode ser a parte inteira)
         if (h) swept.add(h);
       }
       await page.mouse.move(100, 40);
@@ -217,7 +217,7 @@ test('numa peça fina, o contorno não cobre o brilho do destaque', async ({ pag
   const coreBefore = await pixelStats(page, core);
   await page.mouse.move(x - 3, y);
   await page.mouse.move(x, y);
-  await page.waitForFunction((want) => (window as any).__atlas.hovered === want, id, { timeout: 5000 });
+  await page.waitForFunction((want) => (window as any).__atlas.picked === want, id, { timeout: 5000 });
   await page.waitForTimeout(400);
   const after = await pixelStats(page, clip, outline);
   // a peça cresceu e pode ter se deslocado alguns pixels: relocaliza o miolo dela nesta linha

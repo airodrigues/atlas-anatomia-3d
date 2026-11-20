@@ -134,7 +134,7 @@ test('com o mouse parado, o destaque se atualiza quando uma camada termina de ca
   const first = await atlas<string>(page, `a.pickAt(${x}, ${y})`);
   await page.mouse.move(x - 3, y);
   await page.mouse.move(x, y);
-  await page.waitForFunction((want) => (window as any).__atlas.hovered === want, first, { timeout: 5000 });
+  await page.waitForFunction((want) => (window as any).__atlas.picked === want, first, { timeout: 5000 });
   // músculos carregam por cima: sem mexer o mouse, o destaque passa para um músculo
   await atlas(page, `a.setLayer('muscles', true)`);
   await atlas(page, 'a.whenIdle()');

@@ -66,12 +66,12 @@ export async function pixelStats(
   }, [png, near ?? null, tol] as const);
 }
 
-/** Passa o mouse de verdade sobre a estrutura e espera ela virar o hover. */
+/** Passa o mouse de verdade sobre a estrutura e espera ela ser a peça sob o cursor. */
 export async function hoverOn(page: Page, id: string, fy = 0.5): Promise<[number, number]> {
   const [x, y] = await atlas<[number, number]>(page, `a.screenOf('${id}', ${fy})`);
   await page.mouse.move(x - 3, y);
   await page.mouse.move(x, y);
-  await page.waitForFunction((want) => (window as any).__atlas.hovered === want, id, { timeout: 5000 });
+  await page.waitForFunction((want) => (window as any).__atlas.picked === want, id, { timeout: 5000 });
   return [x, y];
 }
 

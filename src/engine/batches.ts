@@ -102,6 +102,12 @@ export class BatchStore {
     for (const b of this.byLayer.get(layer) ?? []) b.visible = on;
   }
 
+  /** Mostra/esconde uma peça dentro do seu lote. */
+  setVisible(gid: number, on: boolean): void {
+    const slot = this.slots.get(gid);
+    if (slot) slot.batch.setVisibleAt(slot.instance, on);
+  }
+
   baseMatrix(gid: number): Float32Array {
     return this.slots.get(gid)!.base;
   }

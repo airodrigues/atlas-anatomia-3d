@@ -7,6 +7,10 @@ import { ALL_LAYERS, type Layer, type Manifest, type Structure } from '../../too
 import { BatchStore } from './batches.ts';
 import { decodeGid } from './ids.ts';
 import { HighlightController } from './highlight.ts';
+import { ContentIndex, type ContentJson, type Info } from './content-index.ts';
+import { Navigation } from './navigation.ts';
+import { easeOutCubic } from './hover-math.ts';
+import { slugify } from '../../tools/pipeline/names.ts';
 import { Picker } from './picking.ts';
 import { buildPostFx } from './postfx.ts';
 import { FrameStats } from './stats.ts';
@@ -51,6 +55,18 @@ export interface Engine {
   onHover(cb: (s: Structure | null) => void): () => void;
   /** Destaca um conjunto de estruturas (grupos incluem todas as malhas descendentes). Vazio = limpar. */
   highlight(ids: string[]): void;
+  /** Conteúdo de uma estrutura: ficha própria, ficha herdada e parte reconhecível. */
+  info(id: string): Info;
+  /** Nome a exibir; `manual` = português escrito à mão (senão é o nome técnico em inglês). */
+  nameOf(id: string): { text: string; manual: boolean; side: 'l' | 'r' | null };
+  /** Subpartes diretas (sem áreas de fixação). */
+  subparts(id: string): string[];
+  focus(id: string): void;
+  back(): void;
+  home(): void;
+  goTo(index: number): void;
+  readonly focusPath: string[];
+  onFocus(cb: (path: string[]) => void): () => void;
   readonly theme: ThemeId;
   setTheme(id: ThemeId): void;
   onTheme(cb: (id: ThemeId) => void): () => void;
@@ -69,6 +85,15 @@ export interface AtlasTestHook {
   errors: string[];
   /** id da estrutura em hover, ou null. */
   hovered: string | null;
+  /** id da peça crua sob o cursor (sem subir para a parte reconhecível). */
+  picked: string | null;
+  focusPath: string[];
+  focus(id: string): void;
+  back(): void;
+  home(): void;
+  /** ids das malhas de uma estrutura que estão na tela. */
+  piecesOf(id: string): string[];
+  info(id: string): Info;
   whenIdle(): Promise<void>;
   /** Detecta em coordenadas CSS da janela (espera o próximo quadro). */
   pickAt(cssX: number, cssY: number): Promise<string | null>;
@@ -113,9 +138,10 @@ const DISTANCE = 3.2;
 const CAMERA_Y = 1.0;
 
 export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL?: boolean; theme?: ThemeId } = {}): Promise<Engine> {
-  const [manifest, structures] = await Promise.all([
+  const [manifest, structures, contentJson] = await Promise.all([
     fetch('/data/manifest.json').then((r) => r.json() as Promise<Manifest>),
     fetch('/data/structures.json').then((r) => r.json() as Promise<Structure[]>),
+    fetch('/data/content.json').then((r) => r.json() as Promise<ContentJson>),
   ]);
   const registry = new StructureRegistry(structures);
   const layers = new LayerState(manifest);
@@ -148,7 +174,11 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
   const stateTexture = new THREE.DataTexture(state, STATE_WIDTH, rows, THREE.RedFormat, THREE.UnsignedByteType);
   stateTexture.needsUpdate = true;
   const dim = uniform(0);
-  const materials = new MaterialFactory({ stateTexture, dim, theme: U });
+  const focusData = new Uint8Array(STATE_WIDTH * rows);
+  const focusTexture = new THREE.DataTexture(focusData, STATE_WIDTH, rows, THREE.RedFormat, THREE.UnsignedByteType);
+  focusTexture.needsUpdate = true;
+  const focusK = uniform(0);
+  const materials = new MaterialFactory({ stateTexture, dim, theme: U, focusTexture, focusK });
   const store = new BatchStore(scene, materials, registry, (batch) => env.setShadowFlags(batch));
   /** Opacidade de camada: muda o material e quem projeta/recebe sombra. */
   const setLayerOpacity = (layer: Layer, opacity: number) => {
@@ -201,7 +231,7 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
   };
 
   const highlight = new HighlightController({
-    bboxOf: (gids) => registry.bboxOf(gids),
+    boxOf: (gid) => registry.get(gid)?.bbox ?? null,
     state,
     markStateDirty: () => {
       stateTexture.needsUpdate = true;
@@ -214,32 +244,80 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     },
   });
 
+  const content = new ContentIndex(contentJson, (id) => {
+    const s = registry.byId(id);
+    return s ? slugify(s.base, null) : null;
+  });
+  const isInside = (id: string, ancestorId: string): boolean => {
+    for (let x = registry.byId(id); x; x = x.parent ? registry.byId(x.parent) : undefined) if (x.id === ancestorId) return true;
+    return false;
+  };
+  const nav = new Navigation({ landmarkOf: (id) => content.landmarkOf(id), isInside });
+
   const picker = new Picker(readGid);
   const hoverListeners = new Set<(s: Structure | null) => void>();
-  let hoveredGid = 0;
-  const setHovered = (gid: number) => {
+  /** Peça crua sob o cursor. */
+  let pickedId: string | null = null;
+  /** O que está em destaque: a parte reconhecível da peça (fora do foco) ou a própria peça (dentro dele). */
+  let hoveredId: string | null = null;
+  /** Peças-mãe escondidas para as subpartes aparecerem (ex.: fígado × segmentos). */
+  const hiddenGids = new Set<number>();
+  /** Malhas de uma estrutura que estão de fato na tela (camada ligada, bloco carregado, não escondidas). */
+  const visibleGids = (id: string): number[] =>
+    registry.meshGidsOf(id).filter((g) => layers.isOn(registry.get(g)!.layer) && store.isLoaded(g) && !hiddenGids.has(g));
+  const refreshHighlight = () => highlight.setTarget(hoveredId ? visibleGids(hoveredId) : []);
+  const setPicked = (gid: number) => {
     const s = registry.get(gid);
-    const next = s && layers.isOn(s.layer) ? gid : 0;
-    if (next === hoveredGid) return;
-    hoveredGid = next;
-    highlight.setTarget(next ? [next] : []); // por peça; partes reconhecíveis (conjuntos) vêm no Plano 4
-    for (const cb of [...hoverListeners]) cb(registry.get(next) ?? null);
+    pickedId = s && layers.isOn(s.layer) ? s.id : null;
+    const next = nav.targetFor(pickedId);
+    if (next !== hoveredId) {
+      hoveredId = next;
+      for (const cb of [...hoverListeners]) cb(next ? (registry.byId(next) ?? null) : null);
+    }
+    refreshHighlight();
   };
-  picker.onResult(setHovered);
+  picker.onResult(setPicked);
 
   /** Última posição do cursor sobre o canvas (CSS), ou null se estiver fora. */
   let pointer: [number, number] | null = null;
   const repick = () => {
     if (pointer) picker.request(...toTarget(...pointer));
   };
+  /** Botão apertado: onde, quando e o que estava em destaque (para distinguir clique de arrasto). */
+  let press: { x: number; y: number; t: number; target: string | null; dragged: boolean } | null = null;
+  const CLICK_PX = 5;
+  const CLICK_MS = 400;
   const onPointerMove = (e: PointerEvent) => {
-    if (e.buttons !== 0) return; // arrastando a câmera: não detecta
+    if (e.buttons !== 0) {
+      // arrastando a câmera: depois de 5 px deixa de ser clique e o destaque some
+      if (press && !press.dragged && Math.hypot(e.clientX - press.x, e.clientY - press.y) > CLICK_PX) {
+        press.dragged = true;
+        pointer = null;
+        picker.cancel();
+      }
+      return;
+    }
     pointer = [e.clientX, e.clientY];
     repick();
   };
   const onPointerLeave = () => {
     pointer = null;
     picker.cancel();
+  };
+  const onPointerDown = (e: PointerEvent) => {
+    press = { x: e.clientX, y: e.clientY, t: performance.now(), target: hoveredId, dragged: false };
+  };
+  const onPointerUp = (e: PointerEvent) => {
+    const p = press;
+    press = null;
+    if (p && !p.dragged && performance.now() - p.t <= CLICK_MS && p.target) nav.focus(p.target);
+    pointer = [e.clientX, e.clientY];
+    repick();
+  };
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (e.key !== 'Escape') return;
+    if (nav.current) nav.back();
+    else flyTo(null); // na raiz: só volta à vista inicial
   };
   // com o mouse parado, o que está sob ele muda quando a câmera se move ou um bloco termina de carregar
   controls.addEventListener('change', repick);
@@ -248,15 +326,78 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
   layers.onChange(() => env.invalidateShadows());
   // camada desligada: o que estava em destaque nela some, e o que ficou sob o cursor é detectado de novo
   layers.onChange((layer, on) => {
-    if (!on && registry.get(hoveredGid)?.layer === layer) setHovered(0);
+    if (!on && pickedId && registry.byId(pickedId)?.layer === layer) setPicked(0);
+    else refreshHighlight();
     repick();
   });
+  loader.onProgress(refreshHighlight); // peças do alvo que acabaram de carregar entram no destaque
   canvas.addEventListener('pointermove', onPointerMove);
   canvas.addEventListener('pointerleave', onPointerLeave);
-  canvas.addEventListener('pointerdown', onPointerLeave);
+  canvas.addEventListener('pointerdown', onPointerDown);
+  canvas.addEventListener('pointerup', onPointerUp);
+  window.addEventListener('keydown', onKeyDown);
+
+  // ── Foco: câmera voa até a estrutura, o resto escurece e as subpartes aparecem ──
+  const fly = { active: false, t: 0, fromPos: new THREE.Vector3(), toPos: new THREE.Vector3(), fromTarget: new THREE.Vector3(), toTarget: new THREE.Vector3() };
+  const FLY_MS = 600;
+  const flyTo = (id: string | null) => {
+    fly.fromPos.copy(camera.position);
+    fly.fromTarget.copy(controls.target);
+    const box = id ? (registry.bboxOf(registry.meshGidsOf(id)) ?? registry.byId(id)?.bbox ?? null) : null;
+    if (!box) {
+      fly.toTarget.copy(TARGET);
+      fly.toPos.set(TARGET.x, CAMERA_Y, DISTANCE);
+    } else {
+      fly.toTarget.set((box[0][0] + box[1][0]) / 2, (box[0][1] + box[1][1]) / 2, (box[0][2] + box[1][2]) / 2);
+      const radius = Math.hypot(box[1][0] - box[0][0], box[1][1] - box[0][1], box[1][2] - box[0][2]) / 2;
+      const distance = Math.min(DISTANCE, Math.max(0.25, (radius / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2))) * 1.25));
+      const dir = _dir.copy(camera.position).sub(controls.target).normalize(); // mantém o ângulo de visão atual
+      fly.toPos.copy(fly.toTarget).addScaledVector(dir, distance);
+    }
+    fly.t = 0;
+    fly.active = true;
+  };
+  /** Peça-mãe cujas filhas ocupam a mesma caixa (IoU ≥ 0,9): some enquanto está na trilha, para as filhas aparecerem. */
+  const isSubdivided = (id: string): boolean => {
+    const s = registry.byId(id);
+    if (!s || s.isGroup || !s.bbox) return false;
+    const kids = s.children.map((c) => registry.byId(c)).filter((k) => k && !k.isGroup && !k.attachment && k.bbox) as Structure[];
+    if (!kids.length) return false;
+    const u = registry.bboxOf(kids.map((k) => registry.gidOf(k.id)))!;
+    const vol = (b: typeof u) => Math.max(0, b[1][0] - b[0][0]) * Math.max(0, b[1][1] - b[0][1]) * Math.max(0, b[1][2] - b[0][2]);
+    const inter = vol([[0, 1, 2].map((i) => Math.max(u[0][i]!, s.bbox![0][i]!)), [0, 1, 2].map((i) => Math.min(u[1][i]!, s.bbox![1][i]!))] as typeof u);
+    return inter / (vol(u) + vol(s.bbox) - inter) >= 0.9;
+  };
+  const focusListeners = new Set<(path: string[]) => void>();
+  nav.onChange(() => {
+    const cur = nav.current;
+    const hide = new Set(nav.path.filter(isSubdivided).map((id) => registry.gidOf(id)));
+    for (const g of hiddenGids) if (!hide.has(g)) store.setVisible(g, true);
+    for (const g of hide) store.setVisible(g, false);
+    hiddenGids.clear();
+    for (const g of hide) hiddenGids.add(g);
+
+    focusData.fill(0);
+    if (cur) for (const g of registry.meshGidsOf(cur)) focusData[g] = 255;
+    focusTexture.needsUpdate = true;
+    focusK.value = cur ? 1 : 0;
+
+    flyTo(cur);
+    env.invalidateShadows();
+    // o alvo sob o mouse muda de nível ao entrar/sair do foco
+    const next = nav.targetFor(pickedId);
+    if (next !== hoveredId) {
+      hoveredId = next;
+      for (const cb of [...hoverListeners]) cb(next ? (registry.byId(next) ?? null) : null);
+    }
+    refreshHighlight();
+    repick();
+    for (const cb of [...focusListeners]) cb(nav.path);
+  });
 
   const nextFrame = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
   const _v = new THREE.Vector3();
+  const _dir = new THREE.Vector3();
   const _size = new THREE.Vector2();
 
   const activeLayers = () => ALL_LAYERS.filter((l) => layers.isOn(l));
@@ -275,8 +416,19 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
       return ALL_LAYERS.map((l) => loader.progress(l).error).filter((e): e is string => !!e);
     },
     get hovered() {
-      return registry.get(hoveredGid)?.id ?? null;
+      return hoveredId;
     },
+    get picked() {
+      return pickedId;
+    },
+    get focusPath() {
+      return nav.path;
+    },
+    focus: (id: string) => nav.focus(id),
+    back: () => nav.back(),
+    home: () => nav.home(),
+    piecesOf: (id: string) => visibleGids(id).map((g) => registry.get(g)!.id),
+    info: (id: string) => content.info(id),
     whenIdle: () => loader.whenIdle(),
     pickAt: async (cssX, cssY) => {
       await nextFrame();
@@ -305,6 +457,13 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
   window.addEventListener('resize', onResize);
   let wasHighlighting = false;
   const renderFrame = (dt: number) => {
+    if (fly.active) {
+      fly.t = Math.min(1, fly.t + dt / FLY_MS);
+      const k = easeOutCubic(fly.t);
+      camera.position.lerpVectors(fly.fromPos, fly.toPos, k);
+      controls.target.lerpVectors(fly.fromTarget, fly.toTarget, k);
+      if (fly.t >= 1) fly.active = false;
+    }
     controls.update();
     highlight.update(dt);
     // peças em destaque mudam de tamanho: a sombra acompanha (e mais um quadro depois que tudo volta ao lugar)
@@ -417,6 +576,24 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     setLayerOpacity,
     highlight: (ids) => highlight.setTarget(ids.flatMap((id) => registry.meshGidsOf(id))),
     stats,
+    info: (id) => content.info(id),
+    nameOf: (id) => {
+      const s = registry.byId(id);
+      const manual = content.manualName(id);
+      return { text: manual ?? s?.display ?? id, manual: manual !== null, side: s?.side ?? null };
+    },
+    subparts: (id) => (registry.byId(id)?.children ?? []).filter((c) => !registry.byId(c)?.attachment),
+    focus: (id) => nav.focus(id),
+    back: () => nav.back(),
+    home: () => nav.home(),
+    goTo: (index) => nav.goTo(index),
+    get focusPath() {
+      return nav.path;
+    },
+    onFocus: (cb) => {
+      focusListeners.add(cb);
+      return () => focusListeners.delete(cb);
+    },
     get theme() {
       return themeId;
     },
@@ -440,7 +617,9 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     dispose: () => {
       canvas.removeEventListener('pointermove', onPointerMove);
       canvas.removeEventListener('pointerleave', onPointerLeave);
-      canvas.removeEventListener('pointerdown', onPointerLeave);
+      canvas.removeEventListener('pointerdown', onPointerDown);
+      canvas.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('keydown', onKeyDown);
       renderer.setAnimationLoop(null);
       window.removeEventListener('resize', onResize);
       controls.dispose();

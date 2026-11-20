@@ -12,6 +12,8 @@ import type { ViewMode } from './modes.ts';
 export const STATE_WIDTH = 128;
 /** Abaixo disto o material é "vidro": não grava id (o mouse o atravessa). */
 export const PICKABLE_OPACITY = 0.5;
+/** Brilho do que fica fora do foco (substitui o desfoque de profundidade do design). */
+export const OUT_OF_FOCUS = 0.45;
 
 type UniformFloat = { value: number };
 type FloatNode = ReturnType<typeof float>;
@@ -22,6 +24,10 @@ export interface MaterialNodes {
   /** 0–1: quanto escurecer quem não está em destaque. */
   dim: UniformFloat & object;
   theme: ThemeUniforms;
+  /** R8, mesma grade da textura de estado: 255 = a peça está dentro do foco atual. */
+  focusTexture: THREE.DataTexture;
+  /** 1 quando há foco (o que está fora dele escurece), 0 sem foco. */
+  focusK: UniformFloat & object;
 }
 
 /** Altura do relevo procedural (≈ −1…1), em espaço de mundo: não depende de UV. `scale` em ciclos por metro. */
@@ -165,7 +171,10 @@ export class MaterialFactory {
     const gid = idBase.add(float(batchIndirectIndex));
     const amount = textureLoad(this.nodes.stateTexture, ivec2(int(gid.mod(STATE_WIDTH)), int(gid.div(STATE_WIDTH).floor()))).r;
     const dim = this.nodes.dim as never;
-    const dimmed = mix(float(1), U.neighborDim, float(dim).mul(amount.oneMinus()));
+    const cell = ivec2(int(gid.mod(STATE_WIDTH)), int(gid.div(STATE_WIDTH).floor()));
+    const inFocus = textureLoad(this.nodes.focusTexture, cell).r;
+    const outOfFocus = mix(float(1), float(OUT_OF_FOCUS), float(this.nodes.focusK as never).mul(inFocus.oneMinus()));
+    const dimmed = mix(float(1), U.neighborDim, float(dim).mul(amount.oneMinus())).mul(outOfFocus);
 
     // 0 de frente, 1 na silhueta
     const facing = normalView.dot(positionViewDirection).abs().clamp(0, 1);
