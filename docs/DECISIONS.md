@@ -157,6 +157,8 @@ Formato: data · decisão · motivo.
 ### O que foi entregue
 - **78 fichas escritas à mão** em `content/pt-BR/` (órgãos, coração e vasos, sistema nervoso, ossos, músculos, articulações, linfático) + **15 reservas por camada**. Todas `revisado: false`.
 - **Cobertura (3.921 peças):** ficha própria 73 · regra de órgão 118 · ancestral com ficha 1.701 · reserva da camada 1.982 · isentas (planos de referência) 47. Ou seja, 1.892 peças chegam a uma ficha específica; 100% das não isentas chegam a um problema com sintomas (teste).
+  - Das 1.701 "por ancestral", 288 são **ramos de vasos e nervos que herdam o conteúdo do tronco** (a relação é "ramo de", não "parte de"); o restante são partes de fato (peças do encéfalo, do coração, ossos de um grupo, áreas de fixação).
+  - **1.430 peças pertencem a uma parte reconhecível** (o hover fora do foco destaca a parte inteira); as demais são o próprio alvo.
 - **Navegação em níveis:** fora do foco o mouse destaca a parte reconhecível inteira; o clique entra, abre o painel e libera as peças; Esc e a trilha voltam. Entrar no fígado esconde a peça-mãe e mostra os 8 segmentos.
 - **Interface:** cartão de hover (nome, função, "um problema comum" com sintomas), painel de detalhes, trilha, créditos (com a Wikipédia), "Pele opaca".
 
@@ -167,10 +169,20 @@ Formato: data · decisão · motivo.
 - **Chave de conteúdo = nome-base**; esquerdo e direito compartilham a ficha. Chave que não existe nos dados reprova o build.
 - **Regra de órgão com limite de palavra:** "epigastric" (parede do abdome) casava com "gastric" e herdava do estômago; corrigido com teste. "Suprarenal" não herda do rim.
 - **Destaque de conjunto:** cada peça cresce em torno do próprio centro (centro comum deslocaria as pontas de grupos grandes e taparia vizinhos). A varredura de alcance continua passando com conjuntos acesos.
+- **Em vasos e nervos, ramo não é parte:** a hierarquia põe a artéria dorsal do pé sob a femoral e a renal sob a aorta. Uma peça dessas camadas só sobe para uma parte reconhecível passando apenas por grupos; ramo de malha mantém o próprio nome e herda só o conteúdo. O tronco com ficha acende sozinho, sem os ramos.
+- **Lado com concordância neutra:** "Patela (lado esquerdo)", não "Patela (esquerdo)".
+- **Custo de um conjunto grande aceso** (cérebro, 169 peças, tudo ligado, 1440p): 6,97 ms contra 6,59 ms com nada aceso.
 - **Clique ≠ arrasto:** clique = soltar a menos de 5 px e 400 ms; arrastar não entra em foco.
 - **DOF substituído** por escurecer para 45% o que está fora do foco. **Opacidade por camada:** só "Pele opaca" por enquanto.
 - Áreas de fixação herdam a ficha do músculo correspondente e pertencem ao osso em que estão; não são rotuladas como origem/inserção.
 
+### Para o dono decidir
+- Alguns itens listados como "sintomas" são avisos, não sintomas (ex.: "A ruptura é uma emergência", "Mais comum com o avanço da idade", "Costuma não dar sintomas"). Mantidos por serem úteis a um leigo; reescrever ou separar num campo próprio é decisão de conteúdo.
+
 ### Segue adiado
 - Tradução para pt-BR dos nomes das ~2.170 peças sem ficha; fichas para mais partes (meta do design: 250–300); revisão do conteúdo por profissional de saúde.
 - DOF real, opacidade das demais camadas, emendas da pele, peças longas que se deslocam ao acender, SSR, névoa volumétrica, LOD.
+
+### Números finais do Plano 4 (Edge, WebGPU, tudo ligado)
+- 2560×1440: 6,5 ms/quadro (155 FPS), detecção 4,2 ms · 4K: 6,9 ms (146 FPS), detecção 8,2 ms.
+- Testes: 144 de lógica/pipeline, 51 de navegador, benchmark nas duas resoluções, build (página 59 kB + motor 1,0 MB).

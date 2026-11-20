@@ -94,6 +94,8 @@ export interface AtlasTestHook {
   /** ids das malhas de uma estrutura que estão na tela. */
   piecesOf(id: string): string[];
   info(id: string): Info;
+  /** Acende estruturas sem depender do mouse (medições e capturas). */
+  highlight(ids: string[]): void;
   whenIdle(): Promise<void>;
   /** Detecta em coordenadas CSS da janela (espera o próximo quadro). */
   pickAt(cssX: number, cssY: number): Promise<string | null>;
@@ -264,8 +266,9 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
   /** Peças-mãe escondidas para as subpartes aparecerem (ex.: fígado × segmentos). */
   const hiddenGids = new Set<number>();
   /** Malhas de uma estrutura que estão de fato na tela (camada ligada, bloco carregado, não escondidas). */
+  const BRANCH_LAYERS: ReadonlySet<Layer> = new Set(['arteries', 'veins', 'nerves']); // filho de malha = ramo, não parte
   const visibleGids = (id: string): number[] =>
-    registry.meshGidsOf(id).filter((g) => layers.isOn(registry.get(g)!.layer) && store.isLoaded(g) && !hiddenGids.has(g));
+    registry.meshGidsOf(id, { stopAtMesh: BRANCH_LAYERS.has(registry.byId(id)?.layer ?? 'organs') }).filter((g) => layers.isOn(registry.get(g)!.layer) && store.isLoaded(g) && !hiddenGids.has(g));
   const refreshHighlight = () => highlight.setTarget(hoveredId ? visibleGids(hoveredId) : []);
   const setPicked = (gid: number) => {
     const s = registry.get(gid);
@@ -429,6 +432,10 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     back: () => nav.back(),
     home: () => nav.home(),
     piecesOf: (id: string) => visibleGids(id).map((g) => registry.get(g)!.id),
+    highlight: (ids: string[]) => {
+      hoveredId = ids[0] ?? null;
+      highlight.setTarget(ids.flatMap(visibleGids));
+    },
     info: (id: string) => content.info(id),
     whenIdle: () => loader.whenIdle(),
     pickAt: async (cssX, cssY) => {

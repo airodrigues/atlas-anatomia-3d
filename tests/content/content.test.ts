@@ -112,3 +112,27 @@ test('regra de órgão não casa pedaços de palavra (epigástrica ≠ gástrica
   expect(r.get('left-renal-artery')!.inherit).toBe('kidney');
   expect(r.get('gastroduodenal-artery')!.inherit).toBe('stomach');
 });
+
+test('em vasos e nervos, ramo não é parte: o ramo de um tronco com ficha não sobe para o tronco', () => {
+  const s = [
+    st('Aorta', 'arteries', null, { isGroup: true }),
+    st('Abdominal aorta', 'arteries', 'aorta-g'),
+    st('Left renal artery', 'arteries', 'abdominal-aorta'),
+    st('Femoral artery', 'arteries', null, { side: 'l' }),
+    st('Popliteal artery', 'arteries', 'femoral-artery-l', { side: 'l' }),
+    st('Dorsalis pedis artery', 'arteries', 'popliteal-artery-l', { side: 'l' }),
+    st('Liver', 'organs', null),
+    st('Posterior segment of liver (I)', 'organs', 'liver'),
+  ];
+  const entries = new Map(['aorta', 'femoral-artery', 'kidney', 'liver', '@arteries', '@organs'].map((k) => [k, entry(k)]));
+  const r = resolveContent(s, entries);
+  // parte direta de um grupo com ficha: pertence a ele
+  expect(r.get('abdominal-aorta')).toEqual({ own: null, inherit: 'aorta', via: 'ancestral', landmark: 'aorta-g' });
+  // ramo de uma artéria: mantém o próprio nome (sem parte reconhecível), mas o conteúdo segue a herança
+  expect(r.get('left-renal-artery')).toEqual({ own: null, inherit: 'kidney', via: 'orgao', landmark: null });
+  expect(r.get('popliteal-artery-l')).toEqual({ own: null, inherit: 'femoral-artery', via: 'ancestral', landmark: null });
+  expect(r.get('dorsalis-pedis-artery-l')!.landmark).toBeNull();
+  expect(r.get('femoral-artery-l')!.landmark).toBe('femoral-artery-l');
+  // em órgãos, filho de malha continua sendo parte (segmento do fígado)
+  expect(r.get('posterior-segment-of-liver-i')!.landmark).toBe('liver');
+});

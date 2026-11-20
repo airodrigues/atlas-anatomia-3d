@@ -1,5 +1,5 @@
 {
- "date": "2026-11-20T10:00:27.633Z",
+ "date": "2026-11-20T10:09:45.743Z",
  "label": "2560×1440, escala 1",
  "renderSize": [
   3840,
@@ -8,9 +8,9 @@
  "structures": 3921,
  "triangles": 9273033,
  "drawCalls": 3937,
- "orbitAvgMs": 6.46,
- "orbitP95Ms": 8.2,
+ "orbitAvgMs": 6.45,
+ "orbitP95Ms": 8.1,
  "orbitFps": 155,
- "pickMs": 4.28,
+ "pickMs": 4.15,
  "hoverHits": 50
 }

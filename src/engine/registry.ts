@@ -44,14 +44,18 @@ export class StructureRegistry {
     return this.all.get(id);
   }
 
-  /** A própria estrutura (se for malha) mais todas as malhas descendentes. */
-  meshGidsOf(id: string): number[] {
+  /**
+   * A própria estrutura (se for malha) mais as malhas descendentes.
+   * `stopAtMesh`: não desce abaixo de uma malha (um tronco arterial sem os seus ramos).
+   */
+  meshGidsOf(id: string, opts: { stopAtMesh?: boolean } = {}): number[] {
     const out: number[] = [];
     const walk = (sid: string) => {
       const s = this.all.get(sid);
       if (!s) return;
       const gid = this.gidById.get(sid);
       if (gid) out.push(gid);
+      if (gid && opts.stopAtMesh) return;
       for (const c of s.children) walk(c);
     };
     walk(id);

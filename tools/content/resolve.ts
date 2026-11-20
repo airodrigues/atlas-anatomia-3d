@@ -27,6 +27,12 @@ const ORGAN_RULES: [RegExp, string][] = [
 ];
 const ORGAN_RULE_LAYERS: ReadonlySet<Layer> = new Set(['arteries', 'veins', 'nerves', 'lymph', 'membranes']);
 
+/**
+ * Camadas em que "filho de uma malha" significa RAMO, não parte (a artéria dorsal do pé está sob a femoral).
+ * Nelas, uma peça só pertence a uma parte reconhecível se chegar até ela passando apenas por grupos.
+ */
+export const BRANCH_LAYERS: ReadonlySet<Layer> = new Set(['arteries', 'veins', 'nerves']);
+
 /** Camada isenta: planos e linhas de referência não são partes do corpo. */
 export const EXEMPT_LAYER: Layer = 'references';
 
@@ -52,7 +58,20 @@ export function resolveContent(structures: Structure[], entries: Map<string, Ent
     const own = ownKey(s);
     const chain = ancestors(s);
     const nearest = chain.find((a) => ownKey(a));
-    const landmark = own ? s.id : (nearest?.id ?? null);
+    // parte reconhecível: em camadas de ramos, a subida para no primeiro ancestral que é malha sem ficha
+    let part: Structure | undefined;
+    if (BRANCH_LAYERS.has(s.layer)) {
+      for (const a of chain) {
+        if (ownKey(a)) {
+          // o caminho até aqui só passou por grupos; o dono também precisa ser um grupo
+          // (se for uma malha, a peça é um ramo dela, não uma parte)
+          part = a.isGroup ? a : undefined;
+          break;
+        }
+        if (!a.isGroup) break;
+      }
+    } else part = nearest;
+    const landmark = own ? s.id : (part?.id ?? null);
 
     if (own) {
       out.set(s.id, { own, inherit: own, via: 'propria', landmark });

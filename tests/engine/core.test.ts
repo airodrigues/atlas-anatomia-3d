@@ -75,3 +75,11 @@ test('gids do mesmo chunk + tecido são contíguos (um lote = uma faixa)', () =>
   expect(r.gidOf('a')).toBeLessThan(r.gidOf('c')); // ordem original preservada dentro da faixa
   expect(new Set(['a', 'b', 'c', 'd'].map((id) => r.gidOf(id))).size).toBe(4);
 });
+
+test('registro: malhas de uma estrutura sem descer abaixo de outra malha (tronco sem os ramos)', () => {
+  const trunk = { ...mesh('trunk'), children: ['branch'] };
+  const r = new StructureRegistry([group('tree', ['trunk', 'arch']), { ...trunk, parent: 'tree' }, mesh('branch', 'trunk'), mesh('arch', 'tree')]);
+  expect(r.meshGidsOf('trunk').length).toBe(2); // padrão: com os ramos
+  expect(r.meshGidsOf('trunk', { stopAtMesh: true })).toEqual([r.gidOf('trunk')]);
+  expect(r.meshGidsOf('tree', { stopAtMesh: true }).sort()).toEqual([r.gidOf('trunk'), r.gidOf('arch')].sort());
+});

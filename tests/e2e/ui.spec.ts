@@ -118,3 +118,20 @@ for (const tema of ['claro', 'escuro']) {
     expect(contrastRatio(rgbOf(css.c), rgbOf(css.b))).toBeGreaterThanOrEqual(4.5);
   });
 }
+
+test('nomes: lado com concordância neutra, e ramo de artéria mantém o próprio nome', async ({ page }) => {
+  await open(page);
+  const [x, y, id] = await pointWhere(page, 'patella-l', `id === 'patella-l'`);
+  await moveTo(page, x, y, id);
+  await expect(page.getByTestId('info-card').locator('h2')).toHaveText('Patela (lado esquerdo)');
+  // um ramo distante não vira "Artéria femoral": não pertence a nenhuma parte reconhecível, mas herda o conteúdo
+  const branch = await atlas<any>(page, `a.info('dorsalis-pedis-artery-l')`);
+  expect(branch.landmark).toBeNull();
+  expect(branch.inherited.key).toBe('femoral-artery');
+  // e o tronco com ficha acende sozinho, sem os ramos
+  expect(await atlas(page, `a.piecesOf('femoral-artery-l')`)).toEqual(['femoral-artery-l']);
+  // a artéria hepática herda do fígado (exemplo do design), com o próprio nome
+  const hepatic = await atlas<any>(page, `a.info('common-hepatic-artery')`);
+  expect(hepatic.inherited.key).toBe('liver');
+  expect(hepatic.landmark).toBeNull();
+});
