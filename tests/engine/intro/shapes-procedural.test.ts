@@ -1,11 +1,11 @@
 // tests/engine/intro/shapes-procedural.test.ts
 import { expect, test } from 'vitest';
-import { disco, estrela, nuvem, poeira, remanescente, terra } from '../../../src/intro/shapes-procedural.ts';
+import { disco, estrela, nuvem, poeira, remanescente, remanescenteAntigo, terra } from '../../../src/intro/shapes-procedural.ts';
 
 const raio = (p: Float32Array, i: number) => Math.hypot(p[i]!, p[i + 1]!, p[i + 2]!);
 
 test('todas as formas têm o tamanho pedido, valores finitos e são reproduzíveis', () => {
-  for (const f of [nuvem, estrela, remanescente, disco, terra]) {
+  for (const f of [nuvem, estrela, remanescente, remanescenteAntigo, disco, terra]) {
     const p = f(3000, 5);
     expect(p.length).toBe(12000);
     expect(Array.from(p).every((v) => Number.isFinite(v))).toBe(true);
