@@ -1,0 +1,157 @@
+[
+  {
+    "key": "pancreas", "nome": "Pâncreas",
+    "funcao": "Produz enzimas que digerem os alimentos e a insulina, que controla o açúcar do sangue.",
+    "oQueFaz": "O pâncreas fica atrás do estômago. Uma parte dele solta suco digestivo no intestino; outra parte lança hormônios no sangue, como a insulina e o glucagon, que regulam a glicose.",
+    "problemas": [
+      { "nome": "Diabetes", "sintomas": ["Muita sede", "Urinar muitas vezes", "Cansaço e perda de peso sem explicação"] },
+      { "nome": "Pancreatite (inflamação do pâncreas)", "sintomas": ["Dor forte na parte de cima da barriga, que vai para as costas", "Enjoo e vômitos", "Barriga sensível ao toque"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "gallbladder", "nome": "Vesícula biliar",
+    "funcao": "Guarda a bile produzida pelo fígado e a solta no intestino depois das refeições.",
+    "oQueFaz": "A vesícula é uma pequena bolsa embaixo do fígado. Quando comemos gordura, ela se contrai e manda a bile para o intestino, onde ajuda a digerir.",
+    "problemas": [
+      { "nome": "Pedra na vesícula (cálculo biliar)", "sintomas": ["Dor no lado direito da barriga depois de comer gordura", "Enjoo", "Às vezes não dá sintoma nenhum"] },
+      { "nome": "Colecistite (inflamação da vesícula)", "sintomas": ["Dor forte e contínua no lado direito da barriga", "Febre", "Vômitos"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "spleen", "nome": "Baço",
+    "funcao": "Filtra o sangue, retira glóbulos vermelhos velhos e ajuda na defesa contra infecções.",
+    "oQueFaz": "O baço fica do lado esquerdo, atrás das costelas. Funciona como um filtro do sangue e guarda células de defesa e plaquetas.",
+    "problemas": [
+      { "nome": "Baço aumentado (esplenomegalia)", "sintomas": ["Sensação de estômago cheio com pouca comida", "Desconforto no lado esquerdo da barriga", "Cansaço"] },
+      { "nome": "Ruptura do baço depois de pancada", "sintomas": ["Dor no lado esquerdo da barriga", "Tontura", "Palidez; é uma emergência"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "urinary-bladder", "nome": "Bexiga",
+    "funcao": "Guarda a urina que vem dos rins até a hora de urinar.",
+    "oQueFaz": "A bexiga é uma bolsa muscular e elástica. Quando enche, envia o sinal de vontade de urinar; ao contrair, expulsa a urina pela uretra.",
+    "problemas": [
+      { "nome": "Infecção urinária (cistite)", "sintomas": ["Ardor ao urinar", "Vontade de urinar toda hora", "Urina turva ou com cheiro forte"] },
+      { "nome": "Incontinência urinária", "sintomas": ["Perda de urina ao tossir ou rir", "Vontade súbita e difícil de segurar", "Acordar várias vezes para urinar"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "trachea", "nome": "Traqueia",
+    "funcao": "Leva o ar da garganta até os brônquios e os pulmões.",
+    "oQueFaz": "A traqueia é um tubo mantido aberto por anéis de cartilagem. Por dentro, tem muco e pequenos cílios que seguram poeira e germes e os empurram para fora.",
+    "problemas": [
+      { "nome": "Traqueíte (inflamação da traqueia)", "sintomas": ["Tosse seca", "Rouquidão", "Dor ou ardência ao respirar fundo"] },
+      { "nome": "Engasgo (objeto preso na via aérea)", "sintomas": ["Tosse forte e súbita", "Dificuldade para respirar ou falar", "Lábios arroxeados; é uma emergência"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "larynx", "nome": "Laringe",
+    "funcao": "Produz a voz e impede que comida entre na via do ar.",
+    "oQueFaz": "A laringe fica no pescoço, acima da traqueia. Nela estão as pregas vocais, que vibram com a passagem do ar. Ao engolir, uma tampa chamada epiglote fecha a entrada.",
+    "problemas": [
+      { "nome": "Laringite", "sintomas": ["Rouquidão", "Voz fraca ou perda da voz", "Garganta arranhando"] },
+      { "nome": "Nódulos nas pregas vocais (calos)", "sintomas": ["Rouquidão que não passa", "Voz cansada ao fim do dia", "Dificuldade para alcançar tons agudos"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "oesophagus", "nome": "Esôfago",
+    "funcao": "Leva a comida da garganta até o estômago.",
+    "oQueFaz": "O esôfago é um tubo muscular que empurra o alimento com movimentos em onda. Na parte de baixo, um anel de músculo impede que o conteúdo do estômago volte.",
+    "problemas": [
+      { "nome": "Refluxo e esofagite", "sintomas": ["Azia", "Queimação no peito", "Gosto azedo na boca"] },
+      { "nome": "Dificuldade para engolir (disfagia)", "sintomas": ["Sensação de comida parada no peito", "Engasgos ao comer", "Perda de peso"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "small-intestine", "nome": "Intestino delgado",
+    "funcao": "Termina a digestão e absorve a maior parte dos nutrientes.",
+    "oQueFaz": "É um tubo longo e dobrado, dividido em duodeno, jejuno e íleo. Sua parede tem milhões de pequenas dobras que aumentam a área de absorção.",
+    "problemas": [
+      { "nome": "Gastroenterite (infecção intestinal)", "sintomas": ["Diarreia", "Cólicas", "Enjoo e vômitos"] },
+      { "nome": "Doença celíaca (intolerância ao glúten)", "sintomas": ["Diarreia ou barriga estufada depois de comer glúten", "Perda de peso", "Anemia"] }
+    ],
+    "curiosidade": "Esticado, o intestino delgado de um adulto tem vários metros de comprimento.",
+    "revisado": false
+  },
+  {
+    "key": "large-intestine", "nome": "Intestino grosso",
+    "funcao": "Absorve água e forma as fezes.",
+    "oQueFaz": "O intestino grosso contorna o abdome e termina no reto. Nele vivem trilhões de bactérias que ajudam a fermentar restos de alimento e a produzir algumas vitaminas.",
+    "problemas": [
+      { "nome": "Prisão de ventre (constipação)", "sintomas": ["Evacuar poucas vezes na semana", "Fezes duras", "Esforço para evacuar"] },
+      { "nome": "Síndrome do intestino irritável", "sintomas": ["Cólicas que melhoram ao evacuar", "Barriga estufada", "Diarreia e prisão de ventre alternadas"] },
+      { "nome": "Apendicite", "sintomas": ["Dor que começa perto do umbigo e vai para o lado direito de baixo", "Febre", "Enjoo; precisa de avaliação rápida"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "thyroid-gland", "nome": "Tireoide",
+    "funcao": "Produz hormônios que regulam a velocidade do metabolismo.",
+    "oQueFaz": "A tireoide fica na frente do pescoço e tem forma de borboleta. Seus hormônios influenciam o gasto de energia, os batimentos do coração, a temperatura e o humor.",
+    "problemas": [
+      { "nome": "Hipotireoidismo (tireoide lenta)", "sintomas": ["Cansaço", "Ganho de peso e sensação de frio", "Pele seca e intestino preso"] },
+      { "nome": "Hipertireoidismo (tireoide acelerada)", "sintomas": ["Coração acelerado", "Perda de peso", "Nervosismo e tremor nas mãos"] },
+      { "nome": "Nódulo na tireoide", "sintomas": ["Caroço no pescoço", "Quase sempre sem outros sintomas", "Às vezes rouquidão"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "prostate", "nome": "Próstata",
+    "funcao": "Produz parte do líquido do sêmen.",
+    "oQueFaz": "A próstata é uma glândula do homem, do tamanho de uma noz, que fica abaixo da bexiga e envolve o começo da uretra. Por isso, quando cresce, atrapalha a passagem da urina.",
+    "problemas": [
+      { "nome": "Aumento benigno da próstata", "sintomas": ["Jato de urina fraco", "Acordar à noite para urinar", "Sensação de não esvaziar a bexiga"] },
+      { "nome": "Prostatite (inflamação)", "sintomas": ["Dor ao urinar", "Dor na região entre o saco e o ânus", "Febre em alguns casos"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "testis", "nome": "Testículo",
+    "funcao": "Produz os espermatozoides e a testosterona.",
+    "oQueFaz": "Os testículos ficam na bolsa escrotal, fora do abdome, porque precisam de uma temperatura um pouco mais baixa que a do corpo para produzir espermatozoides.",
+    "problemas": [
+      { "nome": "Torção do testículo", "sintomas": ["Dor súbita e forte", "Inchaço", "Enjoo; é uma emergência"] },
+      { "nome": "Varicocele (varizes no testículo)", "sintomas": ["Peso ou dor leve na bolsa escrotal", "Veias dilatadas visíveis", "Muitas vezes sem sintomas"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "tongue", "nome": "Língua",
+    "funcao": "Sente o gosto, ajuda a mastigar, engolir e falar.",
+    "oQueFaz": "A língua é um conjunto de músculos coberto por papilas, onde ficam os botões do paladar. Ela mistura o alimento com a saliva e o empurra para a garganta.",
+    "problemas": [
+      { "nome": "Afta", "sintomas": ["Pequena ferida esbranquiçada", "Dor ao comer ou falar", "Some sozinha em alguns dias"] },
+      { "nome": "Candidíase oral (sapinho)", "sintomas": ["Placas brancas que saem ao raspar", "Ardência", "Gosto alterado"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "eye", "nome": "Olho",
+    "funcao": "Capta a luz e a transforma em sinais que o cérebro entende como imagem.",
+    "oQueFaz": "A luz atravessa a córnea e o cristalino, que a focalizam na retina, no fundo do olho. A retina converte a luz em impulsos nervosos, levados ao cérebro pelo nervo óptico.",
+    "problemas": [
+      { "nome": "Erros de grau (miopia, hipermetropia, astigmatismo)", "sintomas": ["Visão embaçada de longe ou de perto", "Dor de cabeça", "Apertar os olhos para enxergar"] },
+      { "nome": "Catarata", "sintomas": ["Visão turva, como através de um vidro fosco", "Ofuscamento com luz forte", "Cores desbotadas"] },
+      { "nome": "Conjuntivite", "sintomas": ["Olho vermelho", "Coceira ou sensação de areia", "Secreção"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "ear", "nome": "Orelha (ouvido)",
+    "funcao": "Capta os sons e ajuda a manter o equilíbrio.",
+    "oQueFaz": "O som faz o tímpano vibrar; três ossinhos passam a vibração para a cóclea, que a transforma em sinais nervosos. Ao lado dela, o labirinto informa ao cérebro a posição e o movimento da cabeça.",
+    "problemas": [
+      { "nome": "Otite (infecção do ouvido)", "sintomas": ["Dor de ouvido", "Sensação de ouvido tampado", "Febre, principalmente em crianças"] },
+      { "nome": "Perda de audição", "sintomas": ["Pedir para repetir o que foi dito", "Aumentar muito o volume", "Zumbido"] },
+      { "nome": "Labirintite e vertigem", "sintomas": ["Tontura rotatória", "Enjoo", "Desequilíbrio"] }
+    ],
+    "revisado": false
+  }
+]

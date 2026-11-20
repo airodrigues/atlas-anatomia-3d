@@ -1,0 +1,184 @@
+[
+  {
+    "key": "triceps-brachii-muscle", "nome": "Tríceps",
+    "funcao": "Estica o cotovelo.",
+    "oQueFaz": "Fica na parte de trás do braço e tem três \"cabeças\" que se juntam num tendão preso à ponta do cotovelo. Trabalha ao empurrar e ao apoiar o corpo com os braços.",
+    "problemas": [
+      { "nome": "Tendinite do tríceps", "sintomas": ["Dor atrás do cotovelo", "Piora ao empurrar ou esticar o braço com força", "Sensibilidade ao toque"] },
+      { "nome": "Distensão muscular", "sintomas": ["Dor súbita atrás do braço", "Inchaço ou mancha roxa", "Fraqueza para esticar o cotovelo"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "deltoid-muscle", "nome": "Deltoide",
+    "funcao": "Levanta o braço para o lado, para a frente e para trás.",
+    "oQueFaz": "É o músculo que dá o contorno arredondado do ombro. Cobre a articulação e tem três partes, que agem em direções diferentes.",
+    "problemas": [
+      { "nome": "Dor no ombro por sobrecarga", "sintomas": ["Dor ao levantar o braço", "Piora com peso ou movimento repetido", "Sensibilidade ao toque"] },
+      { "nome": "Bursite do ombro (inflamação sob o deltoide)", "sintomas": ["Dor ao levantar o braço acima da cabeça", "Dor ao deitar sobre o ombro", "Fraqueza"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "pectoralis-major-muscle", "nome": "Peitoral maior",
+    "funcao": "Puxa o braço para a frente e para junto do corpo.",
+    "oQueFaz": "É o grande músculo em leque do peito. Vai da clavícula, do esterno e das costelas até o osso do braço. Trabalha ao empurrar, abraçar e fazer flexões.",
+    "problemas": [
+      { "nome": "Distensão do peitoral", "sintomas": ["Dor no peito ou na axila durante um esforço", "Mancha roxa", "Fraqueza ao empurrar"] },
+      { "nome": "Ruptura do tendão do peitoral", "sintomas": ["Estalo e dor súbita", "Mancha roxa no braço e no peito", "Deformidade ao contrair o músculo"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "rectus-abdominis-muscle", "nome": "Reto do abdome",
+    "funcao": "Dobra o tronco para a frente e ajuda a firmar a barriga.",
+    "oQueFaz": "São duas faixas verticais na frente da barriga, divididas por tendões que formam os \"gomos\". Também ajudam a tossir e a fazer força.",
+    "problemas": [
+      { "nome": "Diástase (afastamento dos dois lados do músculo)", "sintomas": ["Saliência no meio da barriga ao fazer força", "Fraqueza no abdome", "Comum depois da gravidez"] },
+      { "nome": "Distensão abdominal", "sintomas": ["Dor ao contrair a barriga", "Piora ao tossir ou levantar da cama", "Sensibilidade ao toque"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "gluteus-maximus-muscle", "nome": "Glúteo máximo",
+    "funcao": "Estica o quadril: levanta o corpo da cadeira, sobe escadas e impulsiona a corrida.",
+    "oQueFaz": "É o músculo mais volumoso do corpo e dá a forma às nádegas. Mantém o tronco ereto quando estamos em pé.",
+    "problemas": [
+      { "nome": "Dor no glúteo por sobrecarga ou contratura", "sintomas": ["Dor ao sentar ou subir escadas", "Ponto dolorido ao apertar", "Rigidez"] },
+      { "nome": "Fraqueza do glúteo", "sintomas": ["Dor na lombar ou no joelho ao correr", "Quadril caindo para um lado ao andar", "Cansaço ao subir escadas"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "trapezius-muscle", "nome": "Trapézio",
+    "funcao": "Move e firma as escápulas e ajuda a sustentar a cabeça.",
+    "oQueFaz": "É um músculo largo que vai da nuca e da coluna até os ombros. A parte de cima eleva os ombros; a do meio e a de baixo puxam as escápulas para trás e para baixo.",
+    "problemas": [
+      { "nome": "Tensão muscular no pescoço e nos ombros", "sintomas": ["Dor e rigidez na nuca", "Pontos doloridos ao apertar", "Dor de cabeça que começa atrás"] },
+      { "nome": "Torcicolo", "sintomas": ["Dor ao virar o pescoço", "Pescoço preso para um lado", "Músculo endurecido"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "latissimus-dorsi-muscle", "nome": "Grande dorsal",
+    "funcao": "Puxa o braço para baixo e para trás, como ao nadar ou subir na barra.",
+    "oQueFaz": "É o músculo mais largo das costas. Sai da parte de baixo da coluna e da bacia e vai até o osso do braço.",
+    "problemas": [
+      { "nome": "Distensão do grande dorsal", "sintomas": ["Dor na lateral das costas", "Piora ao puxar ou levantar o braço", "Sensibilidade ao toque"] },
+      { "nome": "Contratura muscular", "sintomas": ["Dor e rigidez nas costas", "Ponto endurecido", "Piora com certos movimentos"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "sternocleidomastoid-muscle", "nome": "Esternocleidomastóideo",
+    "funcao": "Vira e inclina a cabeça.",
+    "oQueFaz": "É o músculo que aparece na lateral do pescoço ao virar a cabeça. Vai do esterno e da clavícula até atrás da orelha.",
+    "problemas": [
+      { "nome": "Torcicolo", "sintomas": ["Cabeça inclinada para um lado", "Dor ao virar o pescoço", "Músculo duro e dolorido"] },
+      { "nome": "Tensão muscular", "sintomas": ["Dor na lateral do pescoço", "Dor de cabeça", "Piora com má postura"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "diaphragm", "nome": "Diafragma",
+    "funcao": "É o principal músculo da respiração.",
+    "oQueFaz": "É uma cúpula de músculo que separa o tórax do abdome. Ao contrair, desce e puxa o ar para os pulmões; ao relaxar, sobe e o ar sai.",
+    "problemas": [
+      { "nome": "Soluço", "sintomas": ["Contrações repetidas e involuntárias", "Som característico", "Quase sempre passa sozinho"] },
+      { "nome": "Hérnia de hiato (parte do estômago sobe pelo diafragma)", "sintomas": ["Azia", "Queimação no peito", "Piora ao deitar depois de comer"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "calcaneal-tendon", "nome": "Tendão de Aquiles",
+    "nomeTecnico": "Tendo calcaneus",
+    "funcao": "Liga os músculos da panturrilha ao calcanhar e permite ficar na ponta dos pés.",
+    "oQueFaz": "É o tendão mais grosso e forte do corpo. Transmite a força da panturrilha ao pé a cada passo, corrida ou salto.",
+    "problemas": [
+      { "nome": "Tendinite de Aquiles", "sintomas": ["Dor atrás do calcanhar", "Rigidez pela manhã", "Piora ao correr ou subir escadas"] },
+      { "nome": "Ruptura do tendão", "sintomas": ["Estalo e dor súbita, como uma pedrada", "Não consegue ficar na ponta do pé", "Inchaço"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "hip-joint", "nome": "Articulação do quadril",
+    "funcao": "Liga a perna ao tronco e permite andar, sentar e girar a perna.",
+    "oQueFaz": "A cabeça arredondada do fêmur encaixa numa cavidade do osso do quadril, como uma bola num soquete. É uma articulação muito estável, feita para suportar peso.",
+    "problemas": [
+      { "nome": "Artrose do quadril", "sintomas": ["Dor na virilha ao andar", "Rigidez ao levantar", "Dificuldade para calçar meias"] },
+      { "nome": "Bursite do quadril", "sintomas": ["Dor na lateral do quadril", "Piora ao deitar sobre esse lado", "Dor ao subir escadas"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "glenohumeral-joint", "nome": "Articulação do ombro",
+    "funcao": "Permite mover o braço em quase todas as direções.",
+    "oQueFaz": "A cabeça do úmero se apoia numa cavidade rasa da escápula. É a articulação mais móvel do corpo e, por isso, também a que mais sai do lugar.",
+    "problemas": [
+      { "nome": "Lesão do manguito rotador (tendões do ombro)", "sintomas": ["Dor ao levantar o braço", "Dor à noite ao deitar sobre o ombro", "Fraqueza"] },
+      { "nome": "Luxação do ombro", "sintomas": ["Dor intensa depois de queda ou puxão", "Ombro deformado", "Braço travado"] },
+      { "nome": "Ombro congelado (capsulite)", "sintomas": ["Dor que piora aos poucos", "Ombro cada vez mais preso", "Dificuldade para pentear o cabelo ou vestir roupa"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "elbow-joint", "nome": "Cotovelo",
+    "funcao": "Dobra e estica o braço e permite girar o antebraço.",
+    "oQueFaz": "Une o úmero ao rádio e à ulna. Funciona como uma dobradiça, com um giro extra que vira a palma da mão para cima e para baixo.",
+    "problemas": [
+      { "nome": "Epicondilite (\"cotovelo de tenista\")", "sintomas": ["Dor do lado de fora do cotovelo", "Piora ao segurar ou torcer objetos", "Sensibilidade ao toque"] },
+      { "nome": "Bursite do cotovelo", "sintomas": ["Inchaço mole atrás do cotovelo", "Dor ao apoiar", "Vermelhidão se houver infecção"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "ankle-joint", "nome": "Tornozelo",
+    "funcao": "Liga a perna ao pé e permite levantar e abaixar a ponta do pé.",
+    "oQueFaz": "A tíbia e a fíbula abraçam um osso do pé, o tálus. Ligamentos dos dois lados seguram a articulação; os de fora são os que mais se machucam nas torções.",
+    "problemas": [
+      { "nome": "Entorse do tornozelo", "sintomas": ["Dor depois de torcer o pé", "Inchaço", "Mancha roxa do lado de fora"] },
+      { "nome": "Instabilidade crônica", "sintomas": ["Torções repetidas", "Sensação de tornozelo \"frouxo\"", "Dor ao andar em terreno irregular"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "temporomandibular-joint", "nome": "Articulação da mandíbula (ATM)",
+    "funcao": "Abre e fecha a boca para mastigar, falar e bocejar.",
+    "oQueFaz": "Fica logo à frente da orelha, uma de cada lado. Um pequeno disco de cartilagem entre os ossos deixa o movimento suave.",
+    "problemas": [
+      { "nome": "Disfunção da ATM", "sintomas": ["Dor perto da orelha ao mastigar", "Estalos ao abrir a boca", "Boca que trava ou abre pouco"] },
+      { "nome": "Bruxismo (ranger ou apertar os dentes)", "sintomas": ["Dor na mandíbula ao acordar", "Dor de cabeça", "Dentes desgastados"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "lymph-nodes", "nome": "Linfonodos",
+    "funcao": "Filtram a linfa e ativam as células de defesa contra infecções.",
+    "oQueFaz": "São pequenos caroços em forma de feijão, agrupados no pescoço, nas axilas, na virilha e dentro do tórax e do abdome. Incham quando estão combatendo uma infecção por perto.",
+    "problemas": [
+      { "nome": "Linfonodos inchados por infecção (ínguas)", "sintomas": ["Caroço dolorido e móvel", "Aparece junto com gripe, dor de garganta ou ferida próxima", "Diminui em algumas semanas"] },
+      { "nome": "Linfoma (câncer dos linfonodos)", "sintomas": ["Caroço que cresce e não dói", "Febre e suor à noite", "Perda de peso sem explicação"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "palatine-tonsil", "nome": "Amígdalas",
+    "funcao": "Ajudam a defender a entrada da garganta contra germes.",
+    "oQueFaz": "São duas massas de tecido de defesa, uma de cada lado do fundo da garganta. Fazem parte de um anel de proteção na entrada das vias de ar e de alimento.",
+    "problemas": [
+      { "nome": "Amigdalite", "sintomas": ["Dor de garganta e dor ao engolir", "Febre", "Amígdalas vermelhas, às vezes com placas"] },
+      { "nome": "Amígdalas grandes", "sintomas": ["Ronco", "Respirar pela boca", "Sono agitado, principalmente em crianças"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "thymus", "nome": "Timo",
+    "funcao": "Amadurece células de defesa chamadas linfócitos T.",
+    "oQueFaz": "Fica atrás do esterno, na frente do coração. É grande e ativo na infância e vai encolhendo depois da adolescência, sendo substituído aos poucos por gordura.",
+    "problemas": [
+      { "nome": "Timoma (tumor do timo)", "sintomas": ["Muitas vezes sem sintomas", "Tosse ou dor no peito", "Falta de ar"] },
+      { "nome": "Miastenia grave (doença ligada ao timo)", "sintomas": ["Pálpebras caídas", "Visão dupla", "Fraqueza que piora ao longo do dia"] }
+    ],
+    "revisado": false
+  }
+]

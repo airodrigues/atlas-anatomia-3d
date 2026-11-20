@@ -1,0 +1,164 @@
+[
+  {
+    "key": "cranium", "nome": "Crânio",
+    "funcao": "Protege o encéfalo e dá forma à cabeça e ao rosto.",
+    "oQueFaz": "É formado por vários ossos unidos por articulações fixas, as suturas. Tem aberturas por onde passam nervos e vasos e as cavidades dos olhos, do nariz e dos ouvidos.",
+    "problemas": [
+      { "nome": "Traumatismo craniano", "sintomas": ["Dor de cabeça depois de pancada", "Sonolência ou confusão", "Vômitos; precisa de avaliação"] },
+      { "nome": "Sinusite (inflamação das cavidades dos ossos do rosto)", "sintomas": ["Dor ou pressão no rosto", "Nariz entupido", "Secreção espessa"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "mandible", "nome": "Mandíbula",
+    "funcao": "Segura os dentes de baixo e se move para mastigar e falar.",
+    "oQueFaz": "É o único osso da cabeça que se mexe de forma ampla. Articula-se com o crânio logo à frente das orelhas.",
+    "problemas": [
+      { "nome": "Disfunção da articulação da mandíbula (ATM)", "sintomas": ["Dor perto da orelha ao mastigar", "Estalos ao abrir a boca", "Dificuldade para abrir muito a boca"] },
+      { "nome": "Fratura da mandíbula", "sintomas": ["Dor e inchaço", "Dentes que não encaixam como antes", "Dificuldade para abrir a boca"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "teeth", "nome": "Dentes",
+    "funcao": "Cortam e trituram os alimentos e ajudam na fala.",
+    "oQueFaz": "Cada dente tem uma coroa coberta de esmalte, o tecido mais duro do corpo, e uma raiz presa ao osso. Por dentro, a polpa tem nervos e vasos.",
+    "problemas": [
+      { "nome": "Cárie", "sintomas": ["Dor ou sensibilidade a doce, frio ou quente", "Mancha ou buraco no dente", "Mau hálito"] },
+      { "nome": "Gengivite e periodontite", "sintomas": ["Gengiva vermelha e inchada", "Sangramento ao escovar", "Dentes amolecidos em casos avançados"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "vertebral-column", "nome": "Coluna vertebral",
+    "funcao": "Sustenta o tronco e a cabeça, permite dobrar o corpo e protege a medula espinhal.",
+    "oQueFaz": "É uma pilha de vértebras separadas por discos que amortecem o impacto. Tem curvas naturais no pescoço, nas costas e na lombar.",
+    "problemas": [
+      { "nome": "Dor lombar (lombalgia)", "sintomas": ["Dor na parte de baixo das costas", "Rigidez", "Piora ao ficar muito tempo na mesma posição"] },
+      { "nome": "Hérnia de disco", "sintomas": ["Dor que vai para a perna ou o braço", "Formigamento", "Fraqueza"] },
+      { "nome": "Escoliose (coluna torta para o lado)", "sintomas": ["Ombros ou quadris desnivelados", "Costas assimétricas ao se curvar", "Costuma não doer no início"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "ribs", "nome": "Costelas",
+    "funcao": "Protegem o coração e os pulmões e se movem para a respiração.",
+    "oQueFaz": "São doze pares de ossos curvos presos à coluna. A maioria se liga ao esterno por cartilagem, formando uma grade flexível que sobe e desce ao respirar.",
+    "problemas": [
+      { "nome": "Fratura de costela", "sintomas": ["Dor forte ao respirar fundo ou tossir", "Dor ao toque no local", "Às vezes mancha roxa"] },
+      { "nome": "Costocondrite (inflamação da cartilagem)", "sintomas": ["Dor na frente do peito", "Piora ao apertar o local", "Piora ao respirar fundo"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "sternum", "nome": "Esterno",
+    "funcao": "Fecha a frente do tórax e protege o coração.",
+    "oQueFaz": "É o osso chato no meio do peito. As clavículas e as cartilagens das costelas se prendem nele.",
+    "problemas": [
+      { "nome": "Fratura do esterno (pancada no peito)", "sintomas": ["Dor no meio do peito", "Piora ao respirar ou tossir", "Inchaço local"] },
+      { "nome": "Costocondrite", "sintomas": ["Dor ao lado do esterno", "Piora ao apertar", "Piora com movimento"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "clavicle", "nome": "Clavícula",
+    "funcao": "Liga o braço ao tronco e mantém o ombro afastado do peito.",
+    "oQueFaz": "É o osso em forma de S deitado que se sente entre o pescoço e o ombro. Funciona como uma escora.",
+    "problemas": [
+      { "nome": "Fratura da clavícula", "sintomas": ["Dor depois de queda sobre o ombro", "Caroço ou deformidade no local", "Dificuldade para levantar o braço"] },
+      { "nome": "Luxação na ponta do ombro (acromioclavicular)", "sintomas": ["Dor no alto do ombro", "Saliência na ponta", "Dor ao cruzar o braço"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "scapula", "nome": "Escápula",
+    "funcao": "Serve de base para os movimentos do ombro e de apoio para vários músculos.",
+    "oQueFaz": "É o osso triangular e chato nas costas, antes chamado de omoplata. Desliza sobre as costelas e forma, com o úmero, a articulação do ombro.",
+    "problemas": [
+      { "nome": "Escápula alada (saliente)", "sintomas": ["Borda da escápula saltada nas costas", "Fraqueza para levantar o braço", "Dor no ombro"] },
+      { "nome": "Dor entre as escápulas por tensão muscular", "sintomas": ["Dor ou queimação nas costas", "Piora com má postura", "Rigidez"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "humerus", "nome": "Úmero",
+    "funcao": "É o osso do braço: liga o ombro ao cotovelo.",
+    "oQueFaz": "Em cima, sua cabeça arredondada encaixa na escápula; embaixo, articula-se com o rádio e a ulna. Nele se prendem os músculos que movem o ombro e o cotovelo.",
+    "problemas": [
+      { "nome": "Fratura do úmero", "sintomas": ["Dor forte no braço", "Inchaço e mancha roxa", "Não consegue mover o braço"] },
+      { "nome": "Luxação do ombro (o úmero sai do encaixe)", "sintomas": ["Dor intensa", "Ombro deformado", "Braço travado"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "radius", "nome": "Rádio",
+    "funcao": "Com a ulna, forma o antebraço e permite girar a mão.",
+    "oQueFaz": "Fica do lado do polegar. Ao girar a palma para cima ou para baixo, o rádio gira em volta da ulna.",
+    "problemas": [
+      { "nome": "Fratura do punho (ponta do rádio)", "sintomas": ["Dor depois de cair apoiando a mão", "Inchaço", "Punho deformado"] },
+      { "nome": "Fratura do rádio perto do cotovelo", "sintomas": ["Dor ao girar o antebraço", "Inchaço no cotovelo", "Dificuldade para esticar o braço"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "ulna", "nome": "Ulna",
+    "funcao": "Com o rádio, forma o antebraço e a dobradiça do cotovelo.",
+    "oQueFaz": "Fica do lado do dedo mínimo. Sua ponta de cima, o olécrano, é a parte dura que se sente atrás do cotovelo.",
+    "problemas": [
+      { "nome": "Fratura do olécrano (ponta do cotovelo)", "sintomas": ["Dor atrás do cotovelo depois de queda", "Inchaço", "Não consegue esticar o braço"] },
+      { "nome": "Bursite do cotovelo", "sintomas": ["Inchaço mole atrás do cotovelo", "Dor ao apoiar", "Vermelhidão se houver infecção"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "hip-bone", "nome": "Osso do quadril",
+    "funcao": "Liga a coluna às pernas e sustenta os órgãos da pelve.",
+    "oQueFaz": "Cada lado é a união de três ossos: ílio, ísquio e púbis. Juntos com o sacro formam a bacia. A cavidade lateral, o acetábulo, recebe a cabeça do fêmur.",
+    "problemas": [
+      { "nome": "Fratura da bacia", "sintomas": ["Dor forte no quadril ou na virilha", "Não consegue apoiar o peso", "Geralmente depois de queda ou acidente"] },
+      { "nome": "Artrose do quadril", "sintomas": ["Dor na virilha ao andar", "Rigidez", "Dificuldade para calçar sapatos"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "sacrum", "nome": "Sacro",
+    "funcao": "Une a coluna à bacia e transmite o peso do tronco para as pernas.",
+    "oQueFaz": "É um osso triangular formado por cinco vértebras fundidas. Por seus orifícios saem nervos para as pernas e para a região da pelve.",
+    "problemas": [
+      { "nome": "Dor na articulação sacroilíaca", "sintomas": ["Dor na parte de baixo das costas, de um lado", "Dor no glúteo", "Piora ao subir escadas ou ficar muito tempo em pé"] },
+      { "nome": "Dor no cóccix depois de queda sentado", "sintomas": ["Dor ao sentar", "Piora ao levantar da cadeira", "Sensibilidade ao toque"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "tibia", "nome": "Tíbia",
+    "funcao": "É o osso principal da perna: sustenta o peso entre o joelho e o tornozelo.",
+    "oQueFaz": "É a \"canela\". Sua borda da frente fica logo abaixo da pele; em cima forma o joelho com o fêmur e embaixo, o tornozelo.",
+    "problemas": [
+      { "nome": "Fratura da tíbia", "sintomas": ["Dor forte na perna", "Não consegue apoiar", "Deformidade ou inchaço"] },
+      { "nome": "Canelite (dor na canela por excesso de impacto)", "sintomas": ["Dor na frente da perna ao correr", "Sensibilidade ao toque", "Melhora com repouso"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "fibula", "nome": "Fíbula",
+    "funcao": "Dá estabilidade ao tornozelo e serve de apoio para músculos da perna.",
+    "oQueFaz": "É o osso fino do lado de fora da perna, antes chamado de perônio. Sua ponta de baixo forma o \"osso\" saliente do lado de fora do tornozelo.",
+    "problemas": [
+      { "nome": "Fratura do tornozelo (ponta da fíbula)", "sintomas": ["Dor depois de torcer o pé", "Inchaço e mancha roxa", "Dificuldade para apoiar"] },
+      { "nome": "Fratura por estresse", "sintomas": ["Dor que piora com corrida", "Dor em um ponto do osso", "Melhora com repouso"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "bones-of-foot", "nome": "Ossos do pé",
+    "funcao": "Sustentam o peso do corpo e formam os arcos que amortecem o impacto ao andar.",
+    "oQueFaz": "Cada pé tem 26 ossos: os do tarso, atrás (como o calcanhar), os metatarsos, no meio, e as falanges, nos dedos.",
+    "problemas": [
+      { "nome": "Fascite plantar", "sintomas": ["Dor embaixo do calcanhar", "Pior nos primeiros passos da manhã", "Melhora um pouco ao andar"] },
+      { "nome": "Joanete", "sintomas": ["Saliência na base do dedão", "Dedão virando para os outros dedos", "Dor com sapato apertado"] },
+      { "nome": "Fratura por estresse do metatarso", "sintomas": ["Dor no meio do pé ao andar", "Inchaço", "Melhora com repouso"] }
+    ],
+    "revisado": false
+  }
+]

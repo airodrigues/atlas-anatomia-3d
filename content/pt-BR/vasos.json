@@ -1,0 +1,73 @@
+[
+  {
+    "key": "aorta", "nome": "Aorta",
+    "funcao": "É a maior artéria do corpo: recebe o sangue do coração e o distribui para todos os órgãos.",
+    "oQueFaz": "A aorta sai do coração, faz uma curva no tórax e desce pelo abdome, soltando ramos para a cabeça, os braços, os órgãos e as pernas.",
+    "problemas": [
+      { "nome": "Aneurisma da aorta (dilatação)", "sintomas": ["Costuma não dar sintomas", "Às vezes pulsação ou dor na barriga ou nas costas", "A ruptura é uma emergência"] },
+      { "nome": "Dissecção da aorta (rasgo na parede)", "sintomas": ["Dor súbita e muito forte no peito ou nas costas", "Suor frio", "Desmaio; é uma emergência"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "arteries-of-heart", "nome": "Artérias coronárias",
+    "funcao": "Levam sangue com oxigênio para o próprio músculo do coração.",
+    "oQueFaz": "As coronárias nascem no começo da aorta e contornam o coração. Como o coração trabalha sem parar, depende delas o tempo todo.",
+    "problemas": [
+      { "nome": "Doença coronariana (placas de gordura)", "sintomas": ["Dor ou aperto no peito ao esforço (angina)", "Falta de ar", "Cansaço fácil"] },
+      { "nome": "Infarto (artéria entupida de repente)", "sintomas": ["Dor forte no peito que não passa", "Dor no braço, no queixo ou nas costas", "Suor frio e enjoo; é uma emergência"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "pulmonary-arteries", "nome": "Artérias pulmonares",
+    "funcao": "Levam o sangue do coração para os pulmões, onde ele recebe oxigênio.",
+    "oQueFaz": "Saem do lado direito do coração e se dividem em ramos para cada pulmão. São as únicas artérias que carregam sangue pobre em oxigênio.",
+    "problemas": [
+      { "nome": "Embolia pulmonar (coágulo no pulmão)", "sintomas": ["Falta de ar súbita", "Dor no peito ao respirar", "Coração acelerado; é uma emergência"] },
+      { "nome": "Hipertensão pulmonar", "sintomas": ["Falta de ar aos esforços", "Cansaço", "Inchaço nas pernas"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "superior-vena-cava", "nome": "Veia cava superior",
+    "funcao": "Traz de volta ao coração o sangue da cabeça, do pescoço e dos braços.",
+    "oQueFaz": "É uma veia larga e curta, no alto do tórax, que deságua no lado direito do coração.",
+    "problemas": [
+      { "nome": "Compressão da veia cava superior", "sintomas": ["Inchaço do rosto e do pescoço", "Veias saltadas no peito", "Falta de ar"] },
+      { "nome": "Trombose (coágulo), às vezes ligada a cateteres", "sintomas": ["Inchaço de um braço", "Dor", "Sensação de peso"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "femoral-artery", "nome": "Artéria femoral",
+    "funcao": "Leva o sangue para a coxa e, pelos seus ramos, para toda a perna.",
+    "oQueFaz": "É a continuação da artéria que vem da pelve. Passa pela virilha, onde dá para sentir o pulso, e desce pela coxa até atrás do joelho.",
+    "problemas": [
+      { "nome": "Doença arterial periférica (artéria estreitada)", "sintomas": ["Dor na panturrilha ao andar, que melhora parando", "Pés frios", "Feridas que demoram a cicatrizar"] },
+      { "nome": "Obstrução súbita da artéria", "sintomas": ["Dor forte na perna", "Perna pálida e fria", "Formigamento; é uma emergência"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "great-saphenous-vein", "nome": "Veia safena magna",
+    "funcao": "Recolhe o sangue da pele e da parte superficial da perna e o leva até a virilha.",
+    "oQueFaz": "É a veia mais longa do corpo: vai do tornozelo à virilha, pela parte de dentro da perna. Suas válvulas ajudam o sangue a subir contra a gravidade.",
+    "problemas": [
+      { "nome": "Varizes", "sintomas": ["Veias dilatadas e tortuosas", "Peso e cansaço nas pernas", "Inchaço no fim do dia"] },
+      { "nome": "Tromboflebite (inflamação com coágulo)", "sintomas": ["Cordão endurecido e dolorido sob a pele", "Vermelhidão", "Calor no local"] }
+    ],
+    "curiosidade": "Um trecho da safena costuma ser usado como \"ponte\" nas cirurgias de revascularização do coração.",
+    "revisado": false
+  },
+  {
+    "key": "internal-jugular-vein", "nome": "Veia jugular interna",
+    "funcao": "Traz o sangue do cérebro, do rosto e do pescoço de volta em direção ao coração.",
+    "oQueFaz": "Desce pelo pescoço ao lado da artéria carótida e se junta à veia do braço para formar as grandes veias do tórax.",
+    "problemas": [
+      { "nome": "Trombose da jugular (coágulo)", "sintomas": ["Dor e inchaço no pescoço", "Febre em alguns casos", "Às vezes ligada a cateter"] },
+      { "nome": "Jugular saltada (sinal de pressão alta no lado direito do coração)", "sintomas": ["Veia do pescoço visível mesmo sentado", "Falta de ar", "Inchaço nas pernas"] }
+    ],
+    "revisado": false
+  }
+]

@@ -1,0 +1,123 @@
+[
+  {
+    "key": "cerebrum", "nome": "Cérebro",
+    "funcao": "Cuida do pensamento, da memória, da fala, dos sentidos e dos movimentos voluntários.",
+    "oQueFaz": "É a maior parte do encéfalo, dividida em dois hemisférios. A camada de fora, o córtex, tem áreas especializadas: visão atrás, movimento e planejamento na frente, audição e linguagem dos lados.",
+    "problemas": [
+      { "nome": "AVC (derrame)", "sintomas": ["Fraqueza ou dormência de um lado do corpo", "Fala enrolada", "Boca torta"] },
+      { "nome": "Doença de Alzheimer", "sintomas": ["Esquecimento de fatos recentes", "Dificuldade para achar palavras", "Desorientação"] },
+      { "nome": "Epilepsia", "sintomas": ["Crises com movimentos involuntários", "Perda de consciência", "Momentos de \"desligamento\""] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "cerebellum", "nome": "Cerebelo",
+    "funcao": "Coordena os movimentos e mantém o equilíbrio.",
+    "oQueFaz": "O cerebelo fica na parte de trás e de baixo do encéfalo. Ele ajusta a força e a precisão dos movimentos e ajuda a aprender gestos, como andar de bicicleta.",
+    "problemas": [
+      { "nome": "Ataxia (falta de coordenação)", "sintomas": ["Andar cambaleante", "Dificuldade em movimentos finos", "Fala arrastada"] },
+      { "nome": "AVC no cerebelo", "sintomas": ["Tontura forte e súbita", "Desequilíbrio", "Enjoo e vômitos"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "brainstem", "nome": "Tronco encefálico",
+    "funcao": "Controla funções automáticas, como respirar, engolir e manter o coração batendo.",
+    "oQueFaz": "Liga o cérebro à medula espinhal. Por ele passam quase todos os sinais entre o cérebro e o corpo, e dele saem a maioria dos nervos da cabeça.",
+    "problemas": [
+      { "nome": "AVC do tronco encefálico", "sintomas": ["Visão dupla", "Dificuldade para engolir ou falar", "Tontura e desequilíbrio"] },
+      { "nome": "Compressão por inchaço ou pancada na cabeça", "sintomas": ["Sonolência", "Vômitos", "Respiração irregular; é uma emergência"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "spinal-cord", "nome": "Medula espinhal",
+    "funcao": "Leva os comandos do cérebro para o corpo e traz as sensações de volta.",
+    "oQueFaz": "A medula passa por dentro da coluna vertebral. Dela saem os nervos para o tronco, os braços e as pernas. Também comanda reflexos rápidos, como tirar a mão de algo quente.",
+    "problemas": [
+      { "nome": "Lesão da medula (trauma)", "sintomas": ["Perda de força abaixo do ponto lesado", "Perda de sensibilidade", "Dificuldade para controlar urina e fezes"] },
+      { "nome": "Compressão por hérnia de disco", "sintomas": ["Dor nas costas que vai para braço ou perna", "Formigamento", "Fraqueza"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "sciatic-nerve", "nome": "Nervo ciático",
+    "funcao": "Comanda os músculos de trás da coxa, da perna e do pé e leva a sensibilidade dessa região.",
+    "oQueFaz": "É o nervo mais grosso e mais longo do corpo. Nasce na parte de baixo da coluna, passa pelo glúteo e desce por trás da coxa até se dividir perto do joelho.",
+    "problemas": [
+      { "nome": "Ciática (nervo ciático comprimido)", "sintomas": ["Dor que desce da lombar ou do glúteo pela perna", "Formigamento ou dormência", "Fraqueza na perna ou no pé"] },
+      { "nome": "Síndrome do piriforme", "sintomas": ["Dor funda no glúteo", "Piora ao ficar sentado", "Dor que desce pela coxa"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "median-nerve", "nome": "Nervo mediano",
+    "funcao": "Dá movimento e sensibilidade a parte da mão, principalmente polegar, indicador e dedo médio.",
+    "oQueFaz": "Desce pelo braço e pelo antebraço e entra na mão por um túnel estreito no punho, o túnel do carpo.",
+    "problemas": [
+      { "nome": "Síndrome do túnel do carpo", "sintomas": ["Formigamento no polegar, indicador e dedo médio", "Piora à noite", "Fraqueza para segurar objetos"] },
+      { "nome": "Lesão por corte no punho ou antebraço", "sintomas": ["Perda de sensibilidade na palma", "Dificuldade para dobrar o polegar", "Fraqueza na pinça"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "ulnar-nerve", "nome": "Nervo ulnar",
+    "funcao": "Dá sensibilidade ao dedo mínimo e comanda os pequenos músculos da mão.",
+    "oQueFaz": "Passa por trás do cotovelo, quase na superfície. É ele que dá o \"choque\" quando se bate o cotovelo.",
+    "problemas": [
+      { "nome": "Compressão no cotovelo", "sintomas": ["Formigamento no dedo mínimo e no anelar", "Piora com o cotovelo dobrado", "Fraqueza na mão"] },
+      { "nome": "Compressão no punho", "sintomas": ["Dormência no dedo mínimo", "Dificuldade em movimentos finos", "Perda de força ao apertar"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "radial-nerve", "nome": "Nervo radial",
+    "funcao": "Comanda os músculos que esticam o cotovelo, o punho e os dedos.",
+    "oQueFaz": "Contorna o osso do braço por trás e segue pelo antebraço até as costas da mão, onde também dá sensibilidade.",
+    "problemas": [
+      { "nome": "Paralisia do radial por compressão (\"mão caída\")", "sintomas": ["Não consegue levantar o punho", "Dormência nas costas da mão", "Costuma surgir depois de dormir sobre o braço"] },
+      { "nome": "Lesão em fratura do braço", "sintomas": ["Fraqueza para esticar os dedos", "Formigamento", "Dor no braço"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "facial-nerve-vii", "nome": "Nervo facial",
+    "funcao": "Comanda os músculos da expressão do rosto.",
+    "oQueFaz": "Sai do tronco encefálico, atravessa o osso atrás da orelha e se espalha pelo rosto. Também leva o gosto da parte da frente da língua.",
+    "problemas": [
+      { "nome": "Paralisia facial (paralisia de Bell)", "sintomas": ["Um lado do rosto caído", "Dificuldade para fechar o olho", "Boca torta ao sorrir"] },
+      { "nome": "Espasmo hemifacial", "sintomas": ["Contrações involuntárias de um lado do rosto", "Começa em volta do olho", "Piora com cansaço"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "trigeminal-nerve-v", "nome": "Nervo trigêmeo",
+    "funcao": "Leva a sensibilidade do rosto e comanda os músculos da mastigação.",
+    "oQueFaz": "Tem três ramos: um para a testa e os olhos, um para a bochecha e os dentes de cima, e um para o queixo e os dentes de baixo.",
+    "problemas": [
+      { "nome": "Neuralgia do trigêmeo", "sintomas": ["Dor em choque de um lado do rosto", "Crises curtas e muito fortes", "Disparada por toque, mastigar ou escovar os dentes"] },
+      { "nome": "Herpes-zóster no rosto (cobreiro)", "sintomas": ["Dor em queimação", "Bolhas em faixa de um lado só", "Coceira"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "optic-nerve-ii", "nome": "Nervo óptico",
+    "funcao": "Leva as imagens captadas pelo olho até o cérebro.",
+    "oQueFaz": "É um feixe com cerca de um milhão de fibras que sai do fundo do olho. Parte das fibras de cada olho cruza para o outro lado antes de chegar ao cérebro.",
+    "problemas": [
+      { "nome": "Glaucoma", "sintomas": ["Perda lenta da visão lateral", "Costuma não doer", "Só se percebe em fase avançada"] },
+      { "nome": "Neurite óptica (inflamação)", "sintomas": ["Perda de visão em um olho em horas ou dias", "Dor ao mexer o olho", "Cores desbotadas"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "vagus-nerve-x", "nome": "Nervo vago",
+    "funcao": "Regula funções automáticas, como os batimentos do coração e a digestão.",
+    "oQueFaz": "Sai do tronco encefálico e desce pelo pescoço até o tórax e o abdome. Também participa da fala e do ato de engolir.",
+    "problemas": [
+      { "nome": "Desmaio vasovagal", "sintomas": ["Tontura e visão escurecendo", "Suor frio e palidez", "Desmaio curto, com recuperação rápida"] },
+      { "nome": "Rouquidão por lesão do nervo", "sintomas": ["Voz fraca ou soprosa", "Engasgos com líquidos", "Tosse fraca"] }
+    ],
+    "revisado": false
+  }
+]
