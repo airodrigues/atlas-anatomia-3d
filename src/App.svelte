@@ -3,6 +3,7 @@
   import { createEngine, type Engine } from './engine/engine';
   import LayerPanel from './ui/LayerPanel.svelte';
   import HoverLabel from './ui/HoverLabel.svelte';
+  import DebugOverlay from './ui/DebugOverlay.svelte';
 
   let canvas: HTMLCanvasElement;
   let engine: Engine | null = $state(null);
@@ -39,6 +40,7 @@
 
 {#if engine}
   <HoverLabel {engine} />
+  <DebugOverlay {engine} />
 {/if}
 
 <footer>

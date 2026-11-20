@@ -9,11 +9,26 @@ import { decodeGid } from './ids.ts';
 import { HighlightController } from './highlight.ts';
 import { Picker } from './picking.ts';
 import { buildPostFx } from './postfx.ts';
+import { FrameStats } from './stats.ts';
 import { LayerState } from './layers.ts';
 import { ChunkLoader, type LayerProgress } from './loader.ts';
 import { MaterialFactory, STATE_WIDTH } from './materials.ts';
 import { StructureRegistry } from './registry.ts';
 import { createRenderer, type Backend } from './renderer.ts';
+
+export interface EngineStats {
+  backend: Backend;
+  fps: number;
+  avgMs: number;
+  p95Ms: number;
+  /** Tempo médio da leitura de detecção, em ms. */
+  pickMs: number;
+  drawCalls: number;
+  triangles: number;
+  structures: number;
+  loadedChunks: number;
+  totalChunks: number;
+}
 
 export interface Engine {
   readonly backend: Backend;
@@ -30,6 +45,7 @@ export interface Engine {
   onHover(cb: (s: Structure | null) => void): () => void;
   /** Destaca um conjunto de estruturas (grupos incluem todas as malhas descendentes). Vazio = limpar. */
   highlight(ids: string[]): void;
+  stats(): EngineStats;
   dispose(): void;
 }
 
@@ -52,6 +68,12 @@ export interface AtlasTestHook {
   scaleOf(id: string): number;
   setLayerOpacity(layer: Layer, opacity: number): void;
   setLayer(layer: Layer, on: boolean): void;
+  stats(): EngineStats;
+  /**
+   * Benchmark: pausa o laço, gira a câmera 360° em `frames` quadros esperando a GPU terminar cada um
+   * (só WebGPU mede a GPU de verdade) e devolve os tempos.
+   */
+  bench(frames: number): Promise<{ avgMs: number; p95Ms: number; fps: number; frames: number }>;
 }
 
 declare global {
@@ -122,12 +144,19 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
   for (const layer of ALL_LAYERS) store.setLayerVisible(layer, layers.isOn(layer));
   layers.onChange((layer, on) => store.setLayerVisible(layer, on));
 
+  const frameStats = new FrameStats();
+  const pickStats = new FrameStats();
+  renderer.info.autoReset = false; // zeramos por quadro: o pipeline faz várias passadas
+  let lastInfo = { drawCalls: 0, triangles: 0 };
+
   // ── Detecção sob o cursor ─────────────────────────────────────────────
   const rt = ctx.scenePass.renderTarget as THREE.RenderTarget;
   const readGid = async (px: number, py: number): Promise<number> => {
     if (px < 0 || py < 0 || px >= rt.width || py >= rt.height) return 0;
     const y = ctx.backend === 'webgl2' ? rt.height - 1 - py : py; // WebGL lê de baixo para cima
+    const t0 = performance.now();
     const d = (await renderer.readRenderTargetPixelsAsync(rt, px, y, 1, 1, rt.textures.indexOf(ctx.idTexture))) as ArrayLike<number>;
+    pickStats.push(performance.now() - t0);
     const k = d instanceof Uint8Array ? 1 : 255;
     return decodeGid(d[0]! * k, d[1]! * k);
   };
@@ -191,7 +220,7 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
   const _v = new THREE.Vector3();
 
   const activeLayers = () => ALL_LAYERS.filter((l) => layers.isOn(l));
-  const hook: AtlasTestHook = {
+  const hook = {
     backend: ctx.backend,
     get structureCount() {
       return store.loadedCount;
@@ -224,23 +253,69 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     displayOf: (id) => registry.byId(id)?.display ?? '',
     scaleOf: (id) => store.currentMatrix(registry.gidOf(id))[0]! / store.baseMatrix(registry.gidOf(id))[0]!,
     setLayerOpacity: (layer, opacity) => materials.setLayerOpacity(layer, opacity),
-    setLayer: (layer, on) => layers.set(layer, on),
-  };
+    setLayer: (layer: Layer, on: boolean) => layers.set(layer, on),
+  } as AtlasTestHook;
   window.__atlas = hook;
   loader.start();
 
   const onResize = () => ctx.resize();
   window.addEventListener('resize', onResize);
-  let last = performance.now();
-  renderer.setAnimationLoop(() => {
-    const now = performance.now();
-    const dt = Math.min(100, now - last);
-    last = now;
+  const renderFrame = (dt: number) => {
     controls.update();
     highlight.update(dt, [camera.position.x, camera.position.y, camera.position.z]);
+    renderer.info.reset();
     ctx.render();
+    lastInfo = { drawCalls: renderer.info.render.drawCalls, triangles: renderer.info.render.triangles };
+  };
+  let last = performance.now();
+  const loop = () => {
+    const now = performance.now();
+    const elapsed = now - last;
+    last = now;
+    frameStats.push(elapsed);
+    renderFrame(Math.min(100, elapsed));
     picker.update();
+  };
+  renderer.setAnimationLoop(loop);
+
+  const stats = (): EngineStats => ({
+    backend: ctx.backend,
+    fps: frameStats.fps,
+    avgMs: frameStats.avgMs,
+    p95Ms: frameStats.p95Ms,
+    pickMs: pickStats.avgMs,
+    drawCalls: lastInfo.drawCalls,
+    triangles: lastInfo.triangles,
+    structures: store.loadedCount,
+    loadedChunks: hook.loadedChunks,
+    totalChunks: hook.totalChunks,
   });
+  hook.stats = stats;
+  hook.bench = async (frames) => {
+    const device = (renderer.backend as { device?: { queue: { onSubmittedWorkDone(): Promise<void> } } }).device;
+    const gpuDone = () => (device ? device.queue.onSubmittedWorkDone() : nextFrame());
+    renderer.setAnimationLoop(null);
+    const bench = new FrameStats();
+    const times: number[] = [];
+    try {
+      for (let i = 0; i < frames + 10; i++) {
+        const angle = (i / frames) * Math.PI * 2;
+        camera.position.set(TARGET.x + Math.sin(angle) * DISTANCE, TARGET.y, TARGET.z + Math.cos(angle) * DISTANCE);
+        const t0 = performance.now();
+        renderFrame(16);
+        await gpuDone();
+        if (i >= 10) times.push(performance.now() - t0); // 10 quadros de aquecimento
+      }
+    } finally {
+      camera.position.set(TARGET.x, TARGET.y, DISTANCE);
+      last = performance.now();
+      renderer.setAnimationLoop(loop);
+    }
+    times.sort((a, b) => a - b);
+    for (const t of times) bench.push(t);
+    const avgMs = times.reduce((a, b) => a + b, 0) / times.length;
+    return { avgMs, p95Ms: times[Math.ceil(times.length * 0.95) - 1]!, fps: 1000 / avgMs, frames: times.length };
+  };
 
   return {
     backend: ctx.backend,
@@ -251,6 +326,7 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     onProgress: (cb) => loader.onProgress(cb),
     setLayerOpacity: (layer, opacity) => materials.setLayerOpacity(layer, opacity),
     highlight: (ids) => highlight.setTarget(ids.flatMap((id) => registry.meshGidsOf(id))),
+    stats,
     onHover: (cb) => {
       hoverListeners.add(cb);
       return () => hoverListeners.delete(cb);

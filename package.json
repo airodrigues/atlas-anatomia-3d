@@ -24,6 +24,7 @@
     "@types/node": "^26.6.6",
     "@types/papaparse": "^5.5.2",
     "@types/three": "^0.187.0",
+    "@webgpu/types": "^0.1.74",
     "meshoptimizer": "^1.3.0",
     "papaparse": "^5.7.1",
     "svelte": "^5.58.0",

@@ -10,6 +10,6 @@ export default defineConfig({
   webServer: { command: 'npx vite --port 5173 --strictPort', url: 'http://localhost:5173', reuseExistingServer: true, timeout: 60_000 },
   projects: [
     { name: 'e2e', testDir: 'tests/e2e', use: { launchOptions: { args: gpuArgs } } },
-    { name: 'perf', testDir: 'perf', use: { viewport: { width: 2560, height: 1440 }, launchOptions: { args: [...gpuArgs, '--disable-gpu-vsync', '--disable-frame-rate-limit'] } } },
+    { name: 'perf', testDir: 'perf', use: { viewport: { width: 2560, height: 1440 }, launchOptions: { args: gpuArgs } } }, // o giro sincroniza com a GPU por conta própria; vsync normal mantém a detecção realista
   ],
 });

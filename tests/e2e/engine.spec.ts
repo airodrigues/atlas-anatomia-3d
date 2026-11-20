@@ -113,3 +113,36 @@ test('após redimensionar, a detecção continua certa', async ({ page }) => {
   expect(await atlas(page, `a.pickAt(...a.screenOf('body-of-sternum'))`)).toBe('body-of-sternum');
   expect(await atlas(page, `a.pickAt(...a.screenOf('patella-l'))`)).toBe('patella-l');
 });
+
+test('F2 mostra o medidor com o backend e o FPS', async ({ page }) => {
+  await page.goto('/');
+  await ready(page);
+  await expect(page.getByTestId('debug-overlay')).toHaveCount(0);
+  await page.keyboard.press('F2');
+  await expect(page.getByTestId('debug-overlay')).toContainText('webgpu');
+  await expect(page.getByTestId('debug-overlay')).toContainText('FPS');
+  const st = await atlas(page, 'a.stats()');
+  expect(st.structures).toBeGreaterThan(1500); // camadas iniciais: 1.898
+  expect(st.triangles).toBeGreaterThan(1_000_000);
+  await page.keyboard.press('F2');
+  await expect(page.getByTestId('debug-overlay')).toHaveCount(0);
+});
+
+test('reserva WebGL2 (?webgl) renderiza e detecta', async ({ page }) => {
+  await page.goto('/?webgl');
+  await ready(page);
+  expect(await atlas(page, 'a.backend')).toBe('webgl2');
+  expect(await atlas(page, `a.pickAt(...a.screenOf('hairs-of-head', 0.93))`)).toBe('hairs-of-head');
+  expect(await atlas(page, `a.pickAt(...a.screenOf('body-of-sternum'))`)).toBe('body-of-sternum');
+  expect(await atlas(page, 'a.errors')).toEqual([]);
+});
+
+test('falha ao baixar um bloco aparece na camada e não derruba as outras', async ({ page }) => {
+  await page.route('**/models/organs.lod0.glb', (r) => r.abort());
+  await page.goto('/');
+  await page.waitForFunction(() => (window as any).__atlas?.whenIdle);
+  await atlas(page, 'a.whenIdle()');
+  expect((await atlas<string[]>(page, 'a.errors')).join(' ')).toContain('organs');
+  await expect(page.getByText('erro ao carregar')).toBeVisible();
+  expect(await atlas(page, `a.pickAt(...a.screenOf('patella-l'))`)).toBe('patella-l'); // o resto funciona
+});

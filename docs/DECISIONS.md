@@ -89,3 +89,12 @@ Formato: data · decisão · motivo.
 - **Hover por peça** neste plano; a API de destaque já recebe conjuntos. Partes reconhecíveis (níveis de navegação) no Plano 4.
 - **Sem MSAA na cena** (faria média de ids nas bordas); anti-serrilhado por pós.
 - **Alvo `id` RGBA8:** r,g = gid; b = intensidade do destaque; material translúcido grava id inteiro (opacidade ≥ 0,5) ou nada.
+
+### Motor em uso (fim do Plano 2) — números medidos
+- **Benchmark** (`npm run bench`, Edge, WebGPU, 2560×1440, pixel ratio 1, todas as 3.921 estruturas, com contorno + bloom + FXAA): quadro médio **5,5 ms** (≈ 182 FPS), p95 7,8 ms; leitura de detecção **4,4 ms** em média; 50 de 50 passagens do mouse acertaram uma estrutura. Relatório em `perf/REPORT.md`; base em `perf/baseline.json`.
+- Em uso normal (vsync a 144 Hz, tudo ligado): 144 FPS, detecção ≈ 7 ms (um quadro).
+- A reserva WebGL2 (`?webgl`) renderiza e detecta (teste e2e).
+- **Ajustes visuais do hover:** brilho quente 0,55 e bloom {0,7; raio 0,5}; contorno ciano aplicado depois do tom de cor (antes ficava branco sob o bloom).
+- **Efeito a observar:** a peça em destaque avança até 2 cm para a câmera e cresce 5–14%; órgãos encostados em ossos (ex.: fígado sob as costelas) passam à frente deles enquanto destacados.
+- O hover destaca a **malha apontada**; conjuntos (`engine.highlight(ids)`) já funcionam e serão usados pelos níveis de navegação do Plano 4.
+- Nomes exibidos ainda em inglês (tradução é do Plano 4).
