@@ -8,9 +8,13 @@ export type SystemId =
   | 'regions'
   | 'lymphoid'
   | 'visceral'
-  | 'references';
+  | 'references'
+  /** Peças do corpo feminino (outra fonte; não passam pelo Blender). */
+  | 'female';
 
 export type Side = 'l' | 'r' | null;
+/** De que corpo é a peça; ausente = vale para os dois. */
+export type Sex = 'f' | 'm';
 export type NameKind = 'structure' | 'label' | 'group' | 'cross-section';
 export type Attachment = 'origin' | 'insertion' | null;
 
@@ -28,6 +32,8 @@ export interface RawNode {
   tris: number;
   verts: number;
   hasUV: boolean;
+  /** Id de uma estrutura de outro sistema que adota este nó como filho (só para raízes). */
+  parentId?: string;
 }
 
 export interface SystemNodes {
@@ -78,6 +84,8 @@ export interface Structure {
   side: Side;
   isVariant: boolean;
   attachment: Attachment;
+  /** Peça só do corpo feminino ou só do masculino; ausente = dos dois. */
+  sex?: Sex;
   isGroup: boolean;
   parent: string | null;
   children: string[];
@@ -102,7 +110,8 @@ export interface ChunkLod {
 }
 
 export interface Manifest {
-  chunks: { name: string; layer: Layer; lods: ChunkLod[] }[];
+  /** `sex`: chunk só de um dos corpos (o outro não o baixa). */
+  chunks: { name: string; layer: Layer; sex?: Sex; lods: ChunkLod[] }[];
   totalBytes: number;
   lod0Bytes: number;
 }

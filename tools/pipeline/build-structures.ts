@@ -3,6 +3,7 @@ import { classify } from './classify.ts';
 import type { CollectionRef } from './layers-csv.ts';
 import { licenseFor } from './licenses.ts';
 import { parseName, slugify } from './names.ts';
+import { sexOf } from './sex.ts';
 import type { BBox, RawNode, Structure, Vec3 } from './types.ts';
 
 const centerOf = (b: BBox): Vec3 => [0, 1, 2].map((i) => (b[0][i]! + b[1][i]!) / 2) as Vec3;
@@ -25,6 +26,8 @@ export function buildStructures(
   /** id → sistema que o reservou primeiro. */
   const used = new Map<string, SystemId>();
   const out: Structure[] = [];
+  /** [filho, pai] entre sistemas (raízes femininas penduradas em estruturas que já existem). */
+  const adoptions: [string, string][] = [];
 
   /**
    * Colisão entre sistemas → `<id>--<sistema>`; nome repetido no mesmo sistema
@@ -59,6 +62,8 @@ export function buildStructures(
       const { layer, tissue } = classify(system, parsed.base, ancestry, collections.get(parsed.rawName) ?? [], parsed.attachment);
       const id = uniqueId(slugify(parsed.base, parsed.side, parsed.attachmentTag), system);
       idByKey.set(n.key, id);
+      if (n.parentId) adoptions.push([id, n.parentId]);
+      const sex = sexOf(system, parsed.base, ancestry);
       local.push({
         id,
         sourceKey: n.key,
@@ -71,6 +76,7 @@ export function buildStructures(
         side: parsed.side,
         isVariant: parsed.isVariant,
         attachment: parsed.attachment,
+        ...(sex ? { sex } : {}),
         isGroup: n.type === 'EMPTY',
         parent: null,
         children: [],
@@ -106,6 +112,14 @@ export function buildStructures(
     for (const s of local) if (s.isGroup && !s.bbox) boxOf(s);
 
     out.push(...local);
+  }
+
+  const all = new Map(out.map((s) => [s.id, s]));
+  for (const [childId, parentId] of adoptions) {
+    const parent = all.get(parentId);
+    if (!parent) throw new Error(`Estrutura "${parentId}" não existe para adotar "${childId}"`);
+    all.get(childId)!.parent = parentId;
+    parent.children.push(childId);
   }
   return out;
 }
