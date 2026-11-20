@@ -13,13 +13,15 @@ const rgbOf = (css: string): number => {
   return (Math.round(m[0]!) << 16) | (Math.round(m[1]!) << 8) | Math.round(m[2]!);
 };
 
-test('o tema padrão é o claro; ?tema=escuro abre o escuro', async ({ page }) => {
+test('o tema padrão é o escuro; ?tema=claro abre o claro', async ({ page }) => {
+  // os testes começam com o tema claro guardado (playwright.config.ts); aqui é a primeira visita, sem nada guardado
+  await page.addInitScript(() => localStorage.removeItem('atlas.tema'));
   await open(page);
-  expect(await atlas(page, 'a.theme')).toBe('claro');
-  expect((await pixelStats(page, CORNER)).luma).toBeGreaterThan(150);
-  await open(page, '?tema=escuro');
   expect(await atlas(page, 'a.theme')).toBe('escuro');
   expect((await pixelStats(page, CORNER)).luma).toBeLessThan(45);
+  await open(page, '?tema=claro');
+  expect(await atlas(page, 'a.theme')).toBe('claro');
+  expect((await pixelStats(page, CORNER)).luma).toBeGreaterThan(150);
 });
 
 test('o botão de tema alterna, persiste ao recarregar e não gera erro', async ({ page }) => {

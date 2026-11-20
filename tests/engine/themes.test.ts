@@ -19,12 +19,13 @@ test('escala de renderização: 1,5× com teto de pixels (9 MP), nunca abaixo de
   expect(2560 * 1440 * 1.5 * 1.5 * s * s).toBeLessThanOrEqual(MAX_RENDER_PIXELS + 1);
 });
 
-test('tema padrão é o claro; URL vence o salvo; valor inválido cai no padrão', () => {
-  expect(DEFAULT_THEME).toBe('claro');
+test('tema padrão é o escuro; URL vence o salvo; valor inválido cai no padrão', () => {
+  expect(DEFAULT_THEME).toBe('escuro');
   expect(resolveTheme('?tema=escuro', 'claro')).toBe('escuro');
-  expect(resolveTheme('', 'escuro')).toBe('escuro');
-  expect(resolveTheme('', 'xyz')).toBe('claro');
-  expect(resolveTheme('?tema=nada', null)).toBe('claro');
+  expect(resolveTheme('?tema=claro', 'escuro')).toBe('claro');
+  expect(resolveTheme('', 'claro')).toBe('claro');
+  expect(resolveTheme('', 'xyz')).toBe('escuro');
+  expect(resolveTheme('?tema=nada', null)).toBe('escuro');
 });
 
 test.each(Object.keys(THEMES) as ThemeId[])('tema %s: contorno e interface legíveis', (id) => {

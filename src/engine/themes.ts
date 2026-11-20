@@ -93,7 +93,8 @@ export const THEMES: Record<ThemeId, Theme> = {
   },
 };
 
-export const DEFAULT_THEME: ThemeId = 'claro';
+/** Tema de quem chega pela primeira vez: o escuro, escolhido pelo dono (o clarão da abertura se abre sobre ele). */
+export const DEFAULT_THEME: ThemeId = 'escuro';
 export const THEME_STORAGE_KEY = 'atlas.tema';
 
 const isTheme = (v: string | null): v is ThemeId => v === 'claro' || v === 'escuro';

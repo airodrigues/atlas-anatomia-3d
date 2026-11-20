@@ -15,8 +15,8 @@ export default defineConfig({
     viewport: { width: 1600, height: 900 },
     channel: 'msedge',
     actionTimeout: 10_000,
-    // os testes começam com o aviso geral já lido e a abertura desligada; tests/e2e/aviso.spec.ts e intro-atlas.spec.ts simulam a primeira visita
-    storageState: { cookies: [], origins: [{ origin: origem, localStorage: [{ name: 'atlas.aviso', value: '1' }, { name: 'atlas.abertura', value: 'desligada' }] }] },
+    // os testes começam com o aviso geral já lido, a abertura desligada e o tema claro (o padrão de quem chega é o escuro); tests/e2e/aviso.spec.ts e intro-atlas.spec.ts simulam a primeira visita
+    storageState: { cookies: [], origins: [{ origin: origem, localStorage: [{ name: 'atlas.aviso', value: '1' }, { name: 'atlas.abertura', value: 'desligada' }, { name: 'atlas.tema', value: 'claro' }] }] },
   },
   webServer: { command: `npx vite --port ${porta} --strictPort`, url: origem, reuseExistingServer: true, timeout: 60_000 },
   projects: [
