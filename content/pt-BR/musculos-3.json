@@ -1,0 +1,408 @@
+[
+  {
+    "key": "muscles-of-upper-limb", "nome": "Músculos do ombro, do braço e do antebraço", "alvoDoMouse": false,
+    "funcao": "Movem o ombro, o cotovelo, o punho e os dedos.",
+    "oQueFaz": "Os do ombro posicionam o braço no espaço; os do braço dobram e esticam o cotovelo; os do antebraço movem o punho e dão força aos dedos por meio de tendões compridos.",
+    "problemas": [
+      { "nome": "Tendinite por esforço repetido", "sintomas": ["Dor perto de uma articulação ao repetir o movimento", "Dor ao apertar o local", "Piora no fim do dia"] },
+      { "nome": "Distensão muscular (estiramento)", "sintomas": ["Dor súbita durante um esforço", "Inchaço ou mancha roxa", "Fraqueza ao usar o músculo"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "rotator-cuff-muscles", "nome": "Manguito rotador", "alvoDoMouse": false,
+    "funcao": "Mantém a cabeça do úmero centrada no encaixe do ombro e gira o braço.",
+    "oQueFaz": "São quatro músculos que saem da escápula e abraçam a articulação do ombro com seus tendões: supraespinal, infraespinal, redondo menor e subescapular.",
+    "problemas": [
+      { "nome": "Tendinite do manguito rotador", "sintomas": ["Dor no ombro ao levantar o braço", "Dor à noite ao deitar sobre o ombro", "Dificuldade para pentear o cabelo ou vestir a camisa"] },
+      { "nome": "Ruptura do manguito rotador", "sintomas": ["Fraqueza para levantar o braço", "Dor persistente no ombro", "Estalos ao mover o braço"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "supraspinatus-muscle", "nome": "Músculo supraespinal", "alvoDoMouse": false,
+    "funcao": "Inicia o movimento de levantar o braço para o lado.",
+    "oQueFaz": "Fica em cima da escápula. Seu tendão passa por um espaço apertado sob o osso do alto do ombro, onde pode ser comprimido e se desgastar.",
+    "problemas": [
+      { "nome": "Síndrome do impacto do ombro", "sintomas": ["Dor ao levantar o braço entre a altura do ombro e da cabeça", "Dor à noite", "Perda de força ao elevar o braço"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "subacromial-bursa", "nome": "Bolsa subacromial", "alvoDoMouse": false,
+    "funcao": "Faz os tendões do ombro deslizarem sem atrito sob o osso do alto do ombro.",
+    "oQueFaz": "É uma bolsinha achatada com um pouco de líquido lubrificante, entre o manguito rotador e o acrômio.",
+    "problemas": [
+      { "nome": "Bursite do ombro", "sintomas": ["Dor no ombro ao levantar o braço", "Dor ao deitar sobre o ombro", "Ombro sensível ao toque"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "anterior-compartment-of-forearm", "nome": "Músculos flexores do antebraço", "alvoDoMouse": false,
+    "funcao": "Dobram o punho e os dedos e viram a palma da mão para baixo.",
+    "oQueFaz": "Ficam na frente do antebraço. A maioria nasce de um tendão comum no lado de dentro do cotovelo e segue até a mão por tendões que passam pelo túnel do carpo.",
+    "problemas": [
+      { "nome": "Epicondilite medial (cotovelo de golfista)", "sintomas": ["Dor no lado de dentro do cotovelo", "Piora ao fechar a mão com força ou dobrar o punho", "Dor ao apertar o osso do cotovelo"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "posterior-compartment-of-forearm", "nome": "Músculos extensores do antebraço", "alvoDoMouse": false,
+    "funcao": "Esticam o punho e os dedos e viram a palma da mão para cima.",
+    "oQueFaz": "Ficam atrás do antebraço. Vários nascem de um tendão comum no lado de fora do cotovelo.",
+    "problemas": [
+      { "nome": "Epicondilite lateral (cotovelo de tenista)", "sintomas": ["Dor no lado de fora do cotovelo", "Piora ao segurar objetos ou torcer um pano", "Dor ao esticar o punho contra resistência"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "tendon-sheaths-of-upper-limb", "nome": "Bainhas dos tendões da mão e do punho", "alvoDoMouse": false,
+    "funcao": "Envolvem os tendões e os fazem deslizar sem atrito ao passar pelo punho e pelos dedos.",
+    "oQueFaz": "São tubos finos com líquido lubrificante por dentro. Ficam nos pontos em que os tendões mudam de direção ou passam por túneis apertados.",
+    "problemas": [
+      { "nome": "Tenossinovite de De Quervain", "sintomas": ["Dor no punho, do lado do polegar", "Piora ao segurar um bebê ou torcer a mão", "Inchaço perto da base do polegar"] },
+      { "nome": "Dedo em gatilho", "sintomas": ["Dedo que trava dobrado e solta com um estalo", "Dor na base do dedo", "Pior pela manhã"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "flexor-retinaculum-of-wrist", "nome": "Retináculo dos flexores (teto do túnel do carpo)", "alvoDoMouse": false,
+    "funcao": "Segura os tendões dos dedos junto ao punho e fecha o túnel do carpo.",
+    "oQueFaz": "É uma faixa fibrosa firme que atravessa a base da palma. Por baixo dela passam nove tendões e o nervo mediano.",
+    "problemas": [
+      { "nome": "Síndrome do túnel do carpo", "sintomas": ["Formigamento no polegar, no indicador e no dedo médio", "Piora à noite e ao acordar", "Mão sem força e objetos caindo"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "palmar-aponeurosis", "nome": "Aponeurose palmar", "alvoDoMouse": false,
+    "funcao": "Protege os tendões e os vasos da palma e mantém a pele firme para segurar objetos.",
+    "oQueFaz": "É uma lâmina fibrosa em forma de leque, logo abaixo da pele da palma, que envia faixas para a base dos dedos.",
+    "problemas": [
+      { "nome": "Contratura de Dupuytren", "sintomas": ["Nódulos e cordões endurecidos na palma", "Dedos anular e mínimo que vão se dobrando", "Dificuldade para espalmar a mão"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "muscles-of-neck", "nome": "Músculos do pescoço", "alvoDoMouse": false,
+    "funcao": "Movem e sustentam a cabeça e participam da deglutição e da respiração forçada.",
+    "oQueFaz": "Os da frente e dos lados inclinam e giram a cabeça; os que se prendem ao osso hioide sobem e descem a laringe ao engolir; os de trás mantêm a cabeça erguida.",
+    "problemas": [
+      { "nome": "Torcicolo", "sintomas": ["Dor ao virar a cabeça", "Pescoço travado, inclinado para um lado", "Músculo duro e dolorido ao toque"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "levator-scapulae", "nome": "Músculo levantador da escápula", "alvoDoMouse": false,
+    "funcao": "Levanta a escápula, como ao encolher os ombros, e inclina o pescoço.",
+    "oQueFaz": "Vai das primeiras vértebras do pescoço ao canto de cima da escápula. Fica tenso em quem passa muito tempo com os ombros elevados ou o pescoço projetado para a frente.",
+    "problemas": [
+      { "nome": "Tensão e dor no pescoço e no ombro", "sintomas": ["Dor no canto de cima da escápula", "Pescoço duro ao olhar para o lado", "Nó dolorido ao apertar o músculo"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "suboccipital-muscles", "nome": "Músculos suboccipitais (da nuca)", "alvoDoMouse": false,
+    "funcao": "Fazem os movimentos finos da cabeça sobre o pescoço.",
+    "oQueFaz": "São quatro pares de músculos pequenos e profundos, entre o crânio e as duas primeiras vértebras. Ajustam a posição da cabeça para manter o olhar estável.",
+    "problemas": [
+      { "nome": "Dor de cabeça que começa na nuca", "sintomas": ["Dor ou pressão na base do crânio", "Dor que sobe para trás da cabeça", "Piora depois de muito tempo olhando para telas"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "laryngeal-muscles", "nome": "Músculos da laringe", "alvoDoMouse": false,
+    "funcao": "Abrem e fecham as pregas vocais e ajustam sua tensão para produzir a voz.",
+    "oQueFaz": "São músculos minúsculos presos às cartilagens da laringe. Afastam as pregas vocais para respirar, aproximam para falar e as esticam para os sons agudos.",
+    "problemas": [
+      { "nome": "Rouquidão por uso excessivo da voz", "sintomas": ["Voz rouca ou falhando", "Cansaço ao falar", "Garganta dolorida no fim do dia"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "facial-muscles", "nome": "Músculos da face (da expressão)", "alvoDoMouse": false,
+    "funcao": "Movem a pele do rosto para sorrir, franzir a testa, piscar e fechar os lábios.",
+    "oQueFaz": "Diferentemente dos outros músculos, prendem-se na pele e não em ossos dos dois lados. Todos são comandados pelo nervo facial.",
+    "problemas": [
+      { "nome": "Paralisia facial", "sintomas": ["Um lado do rosto caído", "Dificuldade para fechar o olho desse lado", "Boca torta ao sorrir"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "masticatory-muscles", "nome": "Músculos da mastigação", "alvoDoMouse": false,
+    "funcao": "Fecham a boca com força e movem a mandíbula para triturar os alimentos.",
+    "oQueFaz": "São quatro de cada lado. O masseter, na bochecha, e o temporal, na têmpora, fecham a mandíbula; os pterigóideos, mais profundos, a movem para os lados e para a frente.",
+    "problemas": [
+      { "nome": "Bruxismo (apertar ou ranger os dentes)", "sintomas": ["Dor na mandíbula ao acordar", "Dentes desgastados ou sensíveis", "Dor de cabeça nas têmporas"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "temporalis-muscle", "nome": "Músculo temporal", "alvoDoMouse": false,
+    "funcao": "Fecha a mandíbula e a puxa para trás.",
+    "oQueFaz": "Tem a forma de um leque na lateral da cabeça. Sente-se sua contração ao apertar os dentes com os dedos nas têmporas.",
+    "problemas": [
+      { "nome": "Dor de cabeça do tipo tensional", "sintomas": ["Pressão ou aperto nas têmporas", "Dor dos dois lados da cabeça", "Piora com estresse e cansaço"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "extra-ocular-muscles", "nome": "Músculos que movem o olho", "alvoDoMouse": false,
+    "funcao": "Giram o olho em todas as direções e mantêm os dois olhos apontados para o mesmo ponto.",
+    "oQueFaz": "São seis em cada olho: quatro retos e dois oblíquos. Trabalham em pares coordenados; um sétimo músculo levanta a pálpebra de cima.",
+    "problemas": [
+      { "nome": "Estrabismo", "sintomas": ["Um olho desviado para dentro, para fora, para cima ou para baixo", "Visão dupla nos adultos", "Fechar um olho para enxergar melhor"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "external-intercostal-muscles", "nome": "Músculos intercostais externos", "alvoDoMouse": false,
+    "funcao": "Levantam as costelas para o ar entrar nos pulmões.",
+    "oQueFaz": "Preenchem os espaços entre as costelas, com fibras inclinadas para a frente e para baixo. Ajudam o diafragma na inspiração.",
+    "problemas": [
+      { "nome": "Distensão dos músculos entre as costelas", "sintomas": ["Dor na lateral do tórax ao respirar fundo", "Dor ao tossir, espirrar ou torcer o tronco", "Ponto dolorido entre duas costelas"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "muscles-of-abdomen", "nome": "Músculos do abdome", "alvoDoMouse": false,
+    "funcao": "Protegem os órgãos da barriga, movem o tronco e ajudam a tossir, evacuar e respirar com força.",
+    "oQueFaz": "Na frente fica o reto do abdome; nos lados, três camadas sobrepostas, os oblíquos externo e interno e o transverso, que funcionam como uma cinta.",
+    "problemas": [
+      { "nome": "Hérnia da parede abdominal", "sintomas": ["Caroço que aparece ao tossir ou fazer força", "Desconforto ou peso no local", "O caroço diminui ao deitar"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "linea-alba", "nome": "Linha alba", "alvoDoMouse": false,
+    "funcao": "Une os músculos dos dois lados do abdome na linha do meio.",
+    "oQueFaz": "É uma faixa fibrosa que vai do esterno ao púbis, passando pelo umbigo. Na gravidez ela se alarga para dar espaço ao útero.",
+    "problemas": [
+      { "nome": "Diástase dos retos (afastamento dos músculos, frequente depois da gravidez)", "sintomas": ["Abaulamento no meio da barriga ao fazer força", "Barriga flácida que não volta", "Dor lombar"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "erector-spinae", "nome": "Músculos eretores da espinha", "alvoDoMouse": false,
+    "funcao": "Mantêm a coluna ereta e a estendem ao levantar o tronco.",
+    "oQueFaz": "Formam duas colunas de músculo ao longo das costas, do sacro ao crânio. Trabalham o tempo todo para nos manter em pé e sentados.",
+    "problemas": [
+      { "nome": "Contratura lombar (coluna travada)", "sintomas": ["Dor forte e súbita nas costas ao se abaixar ou levantar peso", "Músculo duro ao lado da coluna", "Dificuldade para endireitar o tronco"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "quadratus-lumborum-muscle", "nome": "Músculo quadrado do lombo", "alvoDoMouse": false,
+    "funcao": "Inclina o tronco para o lado e estabiliza a última costela e a coluna lombar.",
+    "oQueFaz": "Fica no fundo das costas, entre a última costela e o osso da bacia, de cada lado da coluna.",
+    "problemas": [
+      { "nome": "Dor lombar de um lado", "sintomas": ["Dor profunda entre a costela e a bacia", "Piora ao inclinar o tronco ou virar na cama", "Dor ao ficar muito tempo em pé"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "pelvic-diaphragm", "nome": "Assoalho pélvico", "alvoDoMouse": false,
+    "funcao": "Sustenta a bexiga, o útero e o reto e ajuda a segurar a urina e as fezes.",
+    "oQueFaz": "É uma rede de músculos que fecha a bacia por baixo. Relaxa para urinar e evacuar e se contrai nos esforços, como tossir e levantar peso.",
+    "problemas": [
+      { "nome": "Incontinência urinária de esforço", "sintomas": ["Perda de urina ao tossir, espirrar ou rir", "Perda ao pular ou levantar peso", "Frequente depois de partos"] },
+      { "nome": "Prolapso (queda da bexiga ou do útero)", "sintomas": ["Sensação de peso ou de bola na vagina", "Dificuldade para esvaziar a bexiga", "Piora no fim do dia"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "muscles-of-lower-limb", "nome": "Músculos do quadril, da coxa e da perna", "alvoDoMouse": false,
+    "funcao": "Sustentam o corpo em pé e movem o quadril, o joelho, o tornozelo e os dedos do pé.",
+    "oQueFaz": "Os glúteos estendem e estabilizam o quadril; os da coxa dobram e esticam o joelho; os da perna movem o pé. São os músculos mais fortes do corpo.",
+    "problemas": [
+      { "nome": "Distensão muscular (estiramento)", "sintomas": ["Dor súbita durante uma corrida ou chute", "Inchaço ou mancha roxa", "Dor ao alongar ou contrair o músculo"] },
+      { "nome": "Cãibra", "sintomas": ["Contração dolorosa e involuntária", "Músculo endurecido", "Passa em alguns minutos"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "iliopsoas-muscle", "nome": "Iliopsoas (flexor do quadril)", "alvoDoMouse": false,
+    "funcao": "Levanta a coxa em direção ao tronco, como ao subir um degrau.",
+    "oQueFaz": "É a união de dois músculos: o psoas, que vem da coluna lombar, e o ilíaco, que forra a bacia por dentro. Passam pela virilha e se prendem no fêmur.",
+    "problemas": [
+      { "nome": "Tendinite ou encurtamento do iliopsoas", "sintomas": ["Dor na virilha ao levantar o joelho", "Estalo na frente do quadril", "Dor lombar em quem passa muito tempo sentado"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "gluteus-medius-muscle", "nome": "Músculo glúteo médio", "alvoDoMouse": false,
+    "funcao": "Afasta a coxa para o lado e mantém a bacia nivelada quando apoiamos em uma perna só.",
+    "oQueFaz": "Fica na lateral do quadril, em parte coberto pelo glúteo máximo. Trabalha a cada passo, na perna que está apoiada.",
+    "problemas": [
+      { "nome": "Dor na lateral do quadril (tendinopatia dos glúteos)", "sintomas": ["Dor no lado de fora do quadril", "Piora ao deitar sobre esse lado", "Dor ao subir escadas ou ficar em uma perna só"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "trochanteric-bursa-of-gluteus-maximus-muscle", "nome": "Bolsa trocantérica", "alvoDoMouse": false,
+    "funcao": "Reduz o atrito entre o glúteo máximo e a saliência lateral do fêmur.",
+    "oQueFaz": "É uma bolsinha com líquido lubrificante sobre o osso que se sente na lateral do quadril.",
+    "problemas": [
+      { "nome": "Bursite trocantérica", "sintomas": ["Dor na lateral do quadril", "Dor ao deitar sobre esse lado", "Dor ao levantar depois de muito tempo sentado"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "piriformis-muscle", "nome": "Músculo piriforme", "alvoDoMouse": false,
+    "funcao": "Gira a coxa para fora e ajuda a estabilizar o quadril.",
+    "oQueFaz": "É um músculo pequeno e profundo da nádega, que vai do sacro ao fêmur. O nervo ciático passa logo abaixo dele.",
+    "problemas": [
+      { "nome": "Síndrome do piriforme", "sintomas": ["Dor profunda na nádega", "Dor ou formigamento que desce por trás da coxa", "Piora ao ficar muito tempo sentado"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "anterior-compartment-of-thigh", "nome": "Músculos da frente da coxa (quadríceps)", "alvoDoMouse": false,
+    "funcao": "Esticam o joelho; são essenciais para levantar da cadeira, subir escadas e chutar.",
+    "oQueFaz": "O quadríceps tem quatro partes que se juntam em um tendão, envolvem a patela e se prendem na tíbia. Nesse grupo também está o sartório, o músculo mais comprido do corpo.",
+    "problemas": [
+      { "nome": "Dor na frente do joelho (síndrome patelofemoral)", "sintomas": ["Dor em volta ou atrás da patela", "Piora ao subir e descer escadas ou agachar", "Dor depois de muito tempo sentado com os joelhos dobrados"] },
+      { "nome": "Distensão do quadríceps", "sintomas": ["Dor súbita na frente da coxa ao chutar ou arrancar", "Inchaço ou mancha roxa", "Dor ao esticar o joelho"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "posterior-compartment-of-thigh", "nome": "Músculos de trás da coxa (isquiotibiais)", "alvoDoMouse": false,
+    "funcao": "Dobram o joelho e puxam a coxa para trás.",
+    "oQueFaz": "São três: o bíceps femoral, o semitendíneo e o semimembranáceo. Nascem do osso em que sentamos e descem até abaixo do joelho.",
+    "problemas": [
+      { "nome": "Estiramento dos isquiotibiais", "sintomas": ["Dor súbita atrás da coxa durante uma corrida", "Sensação de fisgada ou pedrada", "Mancha roxa nos dias seguintes"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "medial-compartment-of-thigh", "nome": "Músculos adutores da coxa", "alvoDoMouse": false,
+    "funcao": "Aproximam uma coxa da outra e estabilizam a bacia ao andar.",
+    "oQueFaz": "Ficam na parte de dentro da coxa. Nascem do púbis e se prendem ao longo do fêmur.",
+    "problemas": [
+      { "nome": "Distensão da virilha", "sintomas": ["Dor na parte de dentro da coxa ao chutar ou mudar de direção", "Dor ao fechar as pernas contra resistência", "Inchaço ou mancha roxa"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "iliotibial-tract", "nome": "Trato iliotibial (banda iliotibial)", "alvoDoMouse": false,
+    "funcao": "Estabiliza o quadril e o joelho pelo lado de fora.",
+    "oQueFaz": "É uma faixa fibrosa grossa na lateral da coxa, do osso da bacia até abaixo do joelho. Recebe a força do glúteo máximo e do tensor da fáscia lata.",
+    "problemas": [
+      { "nome": "Síndrome da banda iliotibial (joelho do corredor)", "sintomas": ["Dor no lado de fora do joelho ao correr", "Piora nas descidas", "Dor ao apertar a lateral do joelho"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "subcutaneous-prepatellar-bursa", "nome": "Bolsa pré-patelar", "alvoDoMouse": false,
+    "funcao": "Deixa a pele deslizar sobre a patela quando dobramos o joelho.",
+    "oQueFaz": "É uma bolsinha com líquido lubrificante logo abaixo da pele, na frente do joelho.",
+    "problemas": [
+      { "nome": "Bursite pré-patelar (de quem trabalha ajoelhado)", "sintomas": ["Inchaço mole na frente do joelho", "Dor ao ajoelhar", "Pele quente e vermelha quando há infecção"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "bursae-of-lower-limb", "nome": "Bolsas sinoviais do quadril, do joelho e do pé", "alvoDoMouse": false,
+    "funcao": "Reduzem o atrito onde tendões, músculos ou a pele deslizam sobre os ossos.",
+    "oQueFaz": "São bolsinhas achatadas com um pouco de líquido lubrificante. Ficam nos pontos de maior atrito: na lateral do quadril, em volta do joelho e atrás do calcanhar.",
+    "problemas": [
+      { "nome": "Bursite", "sintomas": ["Dor localizada que piora com o movimento ou a pressão", "Inchaço", "Calor e vermelhidão quando há infecção"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "posterior-compartment-of-leg", "nome": "Músculos da panturrilha", "alvoDoMouse": false,
+    "funcao": "Empurram o pé para baixo: dão o impulso para andar, correr, pular e ficar na ponta dos pés.",
+    "oQueFaz": "Os de fora, gastrocnêmio e sóleo, se juntam no tendão de Aquiles. Os mais profundos dobram os dedos e sustentam o arco do pé. Ao se contrair, ajudam a empurrar o sangue das veias de volta ao coração.",
+    "problemas": [
+      { "nome": "Cãibra na panturrilha", "sintomas": ["Contração dolorosa e involuntária, muitas vezes à noite", "Músculo endurecido", "Dor que fica por algumas horas"] },
+      { "nome": "Distensão da panturrilha (síndrome da pedrada)", "sintomas": ["Dor súbita, como uma pedrada, ao arrancar", "Dificuldade para ficar na ponta do pé", "Inchaço e mancha roxa"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "anterior-compartment-of-leg", "nome": "Músculos da frente da perna", "alvoDoMouse": false,
+    "funcao": "Levantam o pé e os dedos, evitando que a ponta do pé arraste ao andar.",
+    "oQueFaz": "Ficam ao lado da canela. O maior é o tibial anterior. Estão em um espaço fechado por uma membrana pouco elástica.",
+    "problemas": [
+      { "nome": "Canelite (dor na canela de quem corre)", "sintomas": ["Dor ao longo da canela durante ou depois da corrida", "Dor ao apertar a borda do osso", "Melhora com o repouso"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "lateral-compartment-of-leg", "nome": "Músculos fibulares", "alvoDoMouse": false,
+    "funcao": "Viram a sola do pé para fora e protegem o tornozelo contra torções.",
+    "oQueFaz": "São dois músculos no lado de fora da perna. Seus tendões passam atrás do osso de fora do tornozelo.",
+    "problemas": [
+      { "nome": "Tendinite dos fibulares", "sintomas": ["Dor atrás do osso de fora do tornozelo", "Piora ao andar em terreno irregular", "Sensação de tornozelo frouxo depois de entorses"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "muscles-of-foot", "nome": "Músculos do pé", "alvoDoMouse": false,
+    "funcao": "Sustentam os arcos do pé e ajustam os dedos ao chão a cada passo.",
+    "oQueFaz": "São músculos pequenos, quase todos na sola, em quatro camadas. Trabalham junto com os músculos da perna, cujos tendões chegam aos dedos.",
+    "problemas": [
+      { "nome": "Cãibra nos dedos ou na sola do pé", "sintomas": ["Dedos que se dobram sozinhos", "Dor na sola", "Passa ao alongar o pé"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "plantar-aponeurosis", "nome": "Fáscia plantar", "alvoDoMouse": false,
+    "funcao": "Sustenta o arco do pé e ajuda a absorver o impacto da pisada.",
+    "oQueFaz": "É uma faixa fibrosa resistente na sola, do calcanhar à base dos dedos. Estica a cada passo, como a corda de um arco.",
+    "problemas": [
+      { "nome": "Fascite plantar", "sintomas": ["Dor na sola do calcanhar nos primeiros passos da manhã", "Melhora depois de andar um pouco", "Volta depois de muito tempo em pé"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "fasciae", "nome": "Fáscias", "alvoDoMouse": false,
+    "funcao": "Envolvem e separam os músculos, mantêm os tendões no lugar e transmitem força.",
+    "oQueFaz": "São lâminas de tecido fibroso. Algumas formam faixas grossas, os retináculos, que seguram os tendões junto aos ossos no punho e no tornozelo.",
+    "problemas": [
+      { "nome": "Dor miofascial (pontos-gatilho)", "sintomas": ["Nó dolorido no músculo", "Dor que se espalha ao apertar o ponto", "Rigidez e limitação do movimento"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "umbilicus", "nome": "Umbigo", "alvoDoMouse": false,
+    "funcao": "É a cicatriz do cordão umbilical, que ligava o bebê à placenta.",
+    "oQueFaz": "Fica sobre um ponto naturalmente mais fraco da parede da barriga, por onde passavam os vasos do cordão.",
+    "problemas": [
+      { "nome": "Hérnia umbilical", "sintomas": ["Caroço no umbigo que aumenta ao tossir ou chorar", "Desconforto no local", "O caroço volta para dentro ao ser pressionado"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "nail-plate", "nome": "Unha da mão", "alvoDoMouse": false,
+    "funcao": "Protege a ponta do dedo e dá apoio para pegar objetos pequenos e coçar.",
+    "oQueFaz": "É uma lâmina dura de queratina que cresce a partir da raiz, escondida sob a pele da base. A parte rosada é o leito, cheio de vasos.",
+    "problemas": [
+      { "nome": "Micose de unha", "sintomas": ["Unha grossa e amarelada", "Unha que esfarela ou descola", "Costuma não doer"] },
+      { "nome": "Inflamação da pele em volta da unha", "sintomas": ["Pele vermelha e inchada ao lado da unha", "Dor latejante", "Às vezes forma pus"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "nail-plate-foot", "nome": "Unha do pé", "alvoDoMouse": false,
+    "funcao": "Protege a ponta do dedo do pé contra pancadas e pressão do calçado.",
+    "oQueFaz": "Cresce mais devagar que a unha da mão. A do dedão é a mais grossa e a que mais sofre com sapatos apertados.",
+    "problemas": [
+      { "nome": "Unha encravada", "sintomas": ["Dor no canto da unha do dedão", "Pele vermelha e inchada", "Pus quando infecciona"] },
+      { "nome": "Micose de unha", "sintomas": ["Unha grossa e amarelada", "Unha que esfarela ou descola", "Costuma não doer"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "hairs-of-head", "nome": "Cabelos", "alvoDoMouse": false,
+    "funcao": "Protegem o couro cabeludo do sol e das pancadas e ajudam a conservar o calor.",
+    "oQueFaz": "Cada fio nasce de um folículo na pele, cresce por alguns anos, cai e é substituído. A cor vem do pigmento produzido na raiz.",
+    "problemas": [
+      { "nome": "Calvície (queda de padrão hereditário)", "sintomas": ["Entradas que aumentam aos poucos", "Fios mais finos no alto da cabeça", "Couro cabeludo mais visível"] },
+      { "nome": "Queda de cabelo depois de estresse, doença ou parto", "sintomas": ["Muitos fios no travesseiro e no ralo", "Queda em toda a cabeça", "Costuma se recuperar em alguns meses"] }
+    ],
+    "revisado": false
+  }
+]

@@ -61,7 +61,7 @@
   {
     "key": "submandibular-gland", "nome": "Glândula submandibular", "alvoDoMouse": false,
     "funcao": "Produz boa parte da saliva que fica na boca fora das refeições.",
-    "oQueFaz": "Fica embaixo da mandíbula, uma de cada lado. O canal dela sobe e se abre sob a língua, perto do freio. Por ser um canal comprido e que sobe, é onde mais se formam pedras de saliva.",
+    "oQueFaz": "Fica embaixo da mandíbula, uma de cada lado. O canal dela sobe e se abre sob a língua, perto do freio. Por ser um canal comprido e que sobe, é um lugar onde pedras de saliva se formam com facilidade.",
     "problemas": [
       { "nome": "Pedra no canal da glândula (cálculo salivar)", "sintomas": ["Inchaço dolorido sob a mandíbula na hora de comer", "Dor que alivia depois da refeição", "Caroço palpável sob a língua"] }
     ],
@@ -99,7 +99,7 @@
   {
     "key": "colon", "nome": "Cólon", "alvoDoMouse": false,
     "funcao": "Absorve água e sais do que sobrou da digestão e forma as fezes.",
-    "oQueFaz": "É a maior parte do intestino grosso. Sobe pelo lado direito da barriga, atravessa por cima e desce pelo lado esquerdo até o reto. Abriga bilhões de bactérias que ajudam a aproveitar fibras.",
+    "oQueFaz": "É a maior parte do intestino grosso. Sobe pelo lado direito da barriga, atravessa por cima e desce pelo lado esquerdo até o reto. Abriga uma enorme quantidade de bactérias, que ajudam a aproveitar as fibras.",
     "problemas": [
       { "nome": "Síndrome do intestino irritável", "sintomas": ["Cólicas que aliviam ao evacuar", "Diarreia, prisão de ventre ou as duas alternadas", "Barriga estufada e gases"] },
       { "nome": "Diverticulite", "sintomas": ["Dor na parte de baixo da barriga, mais à esquerda", "Febre", "Mudança no ritmo do intestino"] },
