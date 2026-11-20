@@ -1,0 +1,51 @@
+# Abertura cósmica — medições
+
+Máquina do dono (RTX 5080 Laptop), Edge instalado. Tempos em milissegundos por quadro; o teto da tela é 240 Hz (4,17 ms).
+
+## Tarefa 1 — provas técnicas (20/11/2026)
+
+Feitas com o teste descartável (`spike/abertura/`, 600 mil partículas, superamostragem com teto de 6 milhões de pixels), a 2560 × 1440. Script: `spike/abertura/provas.cjs`.
+
+### Linha de base da área de trabalho
+
+- `npm run check`: 663 arquivos, 0 erros, 0 avisos.
+- `npm test`: 164 testes passam, 4 pulados (dependem de arquivos gerados que não existem na área separada).
+
+### Decisões
+
+| Decisão | Valor | Por quê |
+|---|---|---|
+| `TROCA` | **`par`** | Reenviar 600 mil pontos com a figura parada não custa nada mensurável: pior quadro 4,4 ms em WebGPU e 6,7 ms em WebGL2 (20 trocas cada). |
+| `WEBGL2` | **`ok`** | Os três trechos desenham igual ao WebGPU. Ver a observação sobre o amanhecer. |
+| `DOIS_DESENHISTAS` | **`aquecer-cedo`**, na forma mais estrita | O atlas carregando e compilando trava a abertura por 0,4 a 2,3 s de cada vez. Nenhum momento da animação disfarça isso. |
+
+### WebGL2 (`?webgl`), tocando
+
+| Trecho | Média | Pior quadro |
+|---|---|---|
+| Nuvem → estrela | 4,2 a 14,6 | 22 |
+| Figuras | 4,2 a 6,0 | 8 |
+| Amanhecer | 4,2 a 17,9 | 1651 (um único quadro) |
+
+Observação: no amanhecer em WebGL2 houve um quadro de 1,65 s. Em WebGPU o mesmo trecho teve pior quadro de 17 ms. A causa não foi investigada; a suspeita é a primeira exibição da captura do atlas usada como fundo no teste, que não existe no produto. O aquecimento do produto (Tarefa 6) desenha um quadro de cada ato antes de começar, e a Tarefa 6 mede de novo.
+
+### Abertura por cima, atlas de verdade carregando por baixo
+
+A abertura numa moldura, o atlas (porta 5173) em outra, na mesma página. O atlas começa a carregar 1,5 s depois da abertura. Média / pior quadro da abertura, segundo a segundo:
+
+- Nuvem → estrela: `18/368 29/594 29/594 57/1815 37/1815 13/42 13/30 14/31 14/40 15/41 15/44 16/44 16/35 16/43 13/30 6/13 5/13 5/11 5/11 5/11 5/13 5/11`
+- Figuras: `9/338 15/654 15/654 31/2330 8/18 7/13 6/12 5/12 5/11 5/12 6/18 6/14 6/18 5/12 6/15 8/17 8/18 8/19 6/13 5/10 6/13 7/19`
+
+Leitura:
+
+- Nos primeiros 5 s (o atlas baixando, montando as peças e compilando os programas de GPU) a abertura sofre travadas de 0,3 a 2,3 s.
+- Depois disso, com o atlas desenhando por baixo sem ser visto, a nuvem fica em 13 a 16 ms com picos de 44 ms. O atlas desenhando escondido custa caro.
+
+### O que isso muda no produto
+
+1. **A preparação do atlas acontece inteira na pré-tela**, que é feita em CSS e não depende dos quadros da abertura. A animação só começa quando o atlas terminou de carregar e de aquecer. Na máquina do dono isso deve dar cerca de 5 s de pré-tela na primeira visita (a medir na fase 2), e não "1 s ou menos" como o design estimava.
+2. **O atlas fica sem desenhar durante toda a animação** e só volta a desenhar atrás do clarão final.
+3. **Teto de espera:** se o atlas não ficar pronto em 8 s (conexão lenta), a animação começa assim mesmo. Nesse caso podem ocorrer travadas quando os arquivos chegarem. Resolver isso direito exige separar "baixar" de "processar" no motor do atlas; fica registrado como pendência para antes de uma publicação na internet.
+4. Vale também para quem volta: a pré-tela pulsa enquanto o atlas se prepara, e depois vem o trecho final.
+
+Isso muda o design (§6.1 e §7.2) e será mostrado ao dono na Tarefa 10.
