@@ -295,11 +295,11 @@ Toda chave decidida · chave desconhecida, repetida ou que já tem ficha · term
 - **Efeito conhecido do zoom no cursor:** o centro do giro acompanha o ponto aproximado e pode sair do eixo do corpo (por exemplo, depois de aproximar uma mão). É o esperado ao olhar de perto; "Recentrar" desfaz.
 - Testes: 173 de lógica/pipeline, 62 de navegador (5 novos da câmera: zoom no crânio e nos pés, controle lateral, arrasto preservado, voltar à vista escolhida, botão direito e posição do controle em 1024×768), build.
 
-## Aviso geral do site (2026-11-20) — texto aguardando aprovação do dono
+## Aviso geral do site (2026-11-20) — texto aprovado pelo dono em 2026-11-20
 
 - **Onde aparece:** na primeira visita, por cima de tudo, e depois pelo link "Ler o aviso" no rodapé. Na primeira visita só o botão "Entendi" fecha (clicar fora não); reaberto pelo rodapé, clicar fora também fecha. O registro de leitura fica no navegador (`atlas.aviso`); mudar `AVISO_VERSION` em `src/ui/names.ts` faz o aviso reaparecer para todos. O texto está em `src/ui/Disclaimer.svelte`.
 - **Texto (rascunho meu, para leigos, crianças e adolescentes):** "Antes de explorar" — o atlas é para aprender; as informações são gerais e resumidas; não serve para descobrir se alguém está doente nem para decidir o que fazer (para isso, médico ou outro profissional de saúde); "É uma emergência" é para procurar ajuda na hora, e a falta da frase não quer dizer que não seja urgente; textos e nomes ainda não revisados por profissional de saúde; em caso de mal-estar, avisar um adulto e ligar para o SAMU, 192.
-- **Decisões minhas a confirmar:** citar o telefone do SAMU (192); dizer com todas as letras que o conteúdo não foi revisado; o título "Antes de explorar" e o botão "Entendi".
+- **Aprovado pelo dono ("Aprovo o texto"):** o texto como está, incluindo o telefone do SAMU (192), a frase de que o conteúdo não foi revisado, o título "Antes de explorar" e o botão "Entendi".
 - **Testes:** os testes de navegador começam com o aviso já lido (configuração do Playwright); `tests/e2e/aviso.spec.ts` simula a primeira visita (aparece, diz o essencial, cabe na tela, não volta depois de "Entendi", reabre pelo rodapé).
 - **Correção de teste:** um teste da câmera conferia a posição antes de o voo começar e falhava de vez em quando; a espera foi corrigida (4 rodadas seguidas sem falha).
 - Testes: 173 de lógica/pipeline, 65 de navegador, benchmark nas duas resoluções, build.
@@ -328,7 +328,7 @@ Toda chave decidida · chave desconhecida, repetida ou que já tem ficha · term
 
 ### Motor e interface
 - `engine.setBody`: as peças do outro corpo ficam num conjunto de escondidas separado do conjunto do foco, e por isso sair de uma parte nunca as reexibe. Elas ficam fora do mouse, do destaque, do enquadramento, das subpartes e do botão "relacionado". Quem está dentro de uma parte que não existe no outro corpo volta ao corpo inteiro.
-- Seletor "Corpo: Masculino | Feminino" no topo do painel, lembrado no navegador; `?corpo=feminino` no endereço ganha da lembrança. **Padrão: masculino** (decisão minha, a confirmar com o dono).
+- Seletor "Corpo: Masculino | Feminino" no topo do painel, lembrado no navegador; `?corpo=feminino` no endereço ganha da lembrança. **Padrão: masculino** (decisão minha; apresentada ao dono, sem objeção).
 - No feminino, uma nota fica sempre à vista: os órgãos vêm de outro modelo, posição, tamanho e formato são aproximados, não há vulva e da vagina só aparece a parte de cima.
 - **Janela de corte no foco (novo, vale para os dois corpos):** o útero ficava invisível atrás do intestino e da bexiga, e não há como desligar só o intestino. Agora, dentro de uma parte de até 13 cm de raio, o que está fora do foco e na frente dela (entre a câmera e o centro da parte) não é desenhado nem pego pelo mouse. O mesmo vale para próstata, pâncreas e rins. Partes maiores (um sistema inteiro) não abrem janela. Custo e como foi contornado: com o corte em todos os materiais o tempo todo, o giro com tudo ligado passava de 6,5 ms para 9 ms; recompilar os materiais ao entrar e sair do foco travava a imagem (um teste da câmera pegou). Ficou assim: cada material tem duas versões, sem e com corte, e os lotes trocam de versão sem recompilar. A versão com corte é mostrada uma vez logo depois de cada carga, com raio zero, para ser compilada ali (medido: sem isso a primeira entrada numa parte travava cerca de 1,3 s no meio do voo da câmera; com isso, 40 ms). A página só se considera pronta nos testes depois dessa preparação. Trocar de modo ou de opacidade refaz os materiais e dispara a preparação de novo (medido: entrada em foco depois de Atlas → Realista, 152 ms sem isso e 5 ms com isso).
   - **Custo que sobrou:** a preparação não some, muda de lugar. Medido em 1600×900: os blocos terminam de carregar entre 1,1 e 3,2 s e a placa de vídeo termina a preparação perto dos 5 s, ou seja, cerca de 1,5 s a mais em que a imagem pode ficar parada logo depois de aparecer. Trocar de corpo ou ligar uma camada paga uma versão menor disso.
@@ -349,8 +349,9 @@ Toda chave decidida · chave desconhecida, repetida ou que já tem ficha · term
 - Nomes e fichas novos não foram revisados por profissional de saúde.
 - Tempo de detecção do mouse no benchmark: 8 a 14 ms nas rodadas desta entrega (limite 16; rodadas anteriores, 5 a 6 ms). O giro voltou ao valor anterior. Não isolei a causa: havia outra página 3D aberta no painel durante as medições, e com duas abertas o tempo passou de 48 ms.
 
-### Decisões minhas a confirmar com o dono
-Corpo padrão masculino; texto da nota do corpo feminino; os nomes "Vagina (parte de cima)" e "Região da vulva"; a redução da espessura das mamas; a janela de corte no foco.
+### Resposta do dono (2026-11-20)
+- Sobre a falta de vulva e do canal da vagina na fonte e o fechamento liso da pele genital: "Se não tem feminino tudo bem, então deixe assim". Fica como está.
+- As outras escolhas minhas foram apresentadas na mesma mensagem e não receberam objeção: corpo padrão masculino; texto da nota do corpo feminino; os nomes "Vagina (parte de cima)" e "Região da vulva"; a espessura das mamas em 60%; a janela de corte no foco. Seguem valendo; nenhuma foi confirmada item a item.
 
 - Testes: 208 de lógica/pipeline, 73 de navegador (7 novos do corpo, 1 novo de travada na entrada em foco), benchmark nas duas resoluções, build. Capturas em `docs/visual/plano8-*.png`.
 - O teste de travada usa um limite folgado (400 ms): pega a travada grande (1,3 s), não a pequena de 152 ms, que foi conferida por medição.
