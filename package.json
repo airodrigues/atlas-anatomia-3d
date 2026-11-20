@@ -12,6 +12,7 @@
     "test:e2e": "playwright test --project=e2e",
     "bench": "playwright test --project=perf",
     "assets": "tsx tools/pipeline/run.ts",
+    "content": "tsx tools/content/build.ts",
     "check": "svelte-check --tsconfig ./tsconfig.json && tsc --noEmit -p tsconfig.node.json"
   },
   "devDependencies": {

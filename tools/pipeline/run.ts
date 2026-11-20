@@ -14,6 +14,7 @@ import { assignChunks } from './chunks.ts';
 import { optimizeAll } from './optimize.ts';
 import { buildManifest, renderReport, validate, warnings } from './report.ts';
 import { parseName, slugify } from './names.ts';
+import { runContentBuild } from '../content/build.ts';
 import type { SystemNodes } from './types.ts';
 
 const args = new Set(process.argv.slice(2));
@@ -69,6 +70,8 @@ async function main(): Promise<number> {
   const warns = warnings(manifest);
   writeFileSync(join(ROOT, 'assets-report.md'), renderReport(structures, manifest, errors, warns));
 
+  const content = runContentBuild();
+  console.log(`  conteúdo: ${Object.keys(content.entries).length} fichas · por via ${JSON.stringify(content.stats)}`);
   console.log(`  LOD0 ${(manifest.lod0Bytes / 1e6).toFixed(1)} MB · todos os LODs ${(manifest.totalBytes / 1e6).toFixed(1)} MB`);
   for (const w of warns) console.log(`  ⚠️ ${w}`);
   for (const e of errors) console.log(`  ❌ ${e}`);

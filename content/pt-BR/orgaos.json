@@ -1,0 +1,57 @@
+[
+  {
+    "key": "liver",
+    "nome": "Fígado",
+    "nomeTecnico": "Hepar",
+    "funcao": "Filtra o sangue, produz a bile que ajuda a digerir gorduras e guarda energia.",
+    "oQueFaz": "O fígado é a maior glândula do corpo. Transforma os nutrientes que chegam do intestino, neutraliza álcool e outras substâncias, fabrica proteínas do sangue e armazena açúcar na forma de glicogênio para liberar quando o corpo precisa.",
+    "problemas": [
+      { "nome": "Gordura no fígado (esteatose hepática)", "sintomas": ["Costuma não dar sintomas no início", "Cansaço", "Desconforto no lado direito da barriga"] },
+      { "nome": "Hepatite (inflamação do fígado)", "sintomas": ["Pele e olhos amarelados", "Urina escura", "Enjoo e cansaço"] },
+      { "nome": "Cirrose (cicatrizes que endurecem o fígado)", "sintomas": ["Barriga inchada", "Pele amarelada", "Manchas roxas com facilidade"] }
+    ],
+    "curiosidade": "O fígado consegue se regenerar: mesmo depois de perder uma parte, ele volta a crescer.",
+    "revisado": false
+  },
+  {
+    "key": "lungs",
+    "nome": "Pulmões",
+    "nomeTecnico": "Pulmones",
+    "funcao": "Levam oxigênio do ar para o sangue e retiram o gás carbônico.",
+    "oQueFaz": "O ar entra pela traqueia e se espalha pelos brônquios até milhões de saquinhos minúsculos, os alvéolos. Ali o oxigênio passa para o sangue e o gás carbônico faz o caminho contrário, saindo quando expiramos.",
+    "problemas": [
+      { "nome": "Asma", "sintomas": ["Chiado no peito", "Falta de ar", "Tosse, principalmente à noite"] },
+      { "nome": "Pneumonia (infecção do pulmão)", "sintomas": ["Febre", "Tosse com catarro", "Dor no peito ao respirar"] },
+      { "nome": "Doença pulmonar obstrutiva crônica (DPOC)", "sintomas": ["Falta de ar aos esforços", "Tosse persistente", "Catarro frequente"] }
+    ],
+    "curiosidade": "O pulmão direito tem três lobos e o esquerdo só dois, para dar espaço ao coração.",
+    "revisado": false
+  },
+  {
+    "key": "stomach",
+    "nome": "Estômago",
+    "nomeTecnico": "Gaster",
+    "funcao": "Recebe a comida, mistura com suco gástrico e começa a digestão das proteínas.",
+    "oQueFaz": "O estômago é uma bolsa muscular. Suas paredes amassam o alimento e soltam ácido e enzimas, formando uma pasta que segue aos poucos para o intestino. Uma camada de muco protege o próprio estômago do ácido.",
+    "problemas": [
+      { "nome": "Gastrite (inflamação do estômago)", "sintomas": ["Dor ou queimação na boca do estômago", "Enjoo", "Sensação de estômago cheio"] },
+      { "nome": "Refluxo", "sintomas": ["Azia", "Gosto azedo subindo para a boca", "Queimação no peito depois de comer"] },
+      { "nome": "Úlcera", "sintomas": ["Dor em queimação, que pode melhorar ou piorar ao comer", "Enjoo", "Fezes escuras em casos de sangramento"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "kidney",
+    "nome": "Rim",
+    "nomeTecnico": "Ren",
+    "funcao": "Filtra o sangue e produz a urina, eliminando resíduos e o excesso de água.",
+    "oQueFaz": "Cada rim tem cerca de um milhão de pequenos filtros. Além de limpar o sangue, os rins controlam a quantidade de água e sais do corpo, ajudam a regular a pressão e produzem um hormônio que estimula a fabricação de glóbulos vermelhos.",
+    "problemas": [
+      { "nome": "Pedra nos rins (cálculo renal)", "sintomas": ["Dor forte nas costas ou na lateral da barriga", "Sangue na urina", "Enjoo"] },
+      { "nome": "Infecção urinária que chega ao rim", "sintomas": ["Febre e calafrios", "Dor nas costas", "Ardor ao urinar"] },
+      { "nome": "Doença renal crônica", "sintomas": ["Costuma não dar sintomas no início", "Inchaço nas pernas", "Cansaço"] }
+    ],
+    "curiosidade": "Os rins filtram todo o sangue do corpo dezenas de vezes por dia.",
+    "revisado": false
+  }
+]

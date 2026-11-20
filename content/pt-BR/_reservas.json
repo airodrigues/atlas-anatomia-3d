@@ -1,0 +1,159 @@
+[
+  {
+    "key": "@skeleton",
+    "nome": "Ossos",
+    "funcao": "Sustentam o corpo, protegem os órgãos e servem de apoio para os músculos moverem o corpo.",
+    "oQueFaz": "Os ossos formam a estrutura que dá forma ao corpo. Também guardam cálcio e, por dentro, abrigam a medula óssea, onde o sangue é produzido.",
+    "problemas": [
+      { "nome": "Fratura (osso quebrado)", "sintomas": ["Dor forte no local", "Inchaço e mancha roxa", "Dificuldade para mexer ou apoiar"] },
+      { "nome": "Osteoporose (osso enfraquecido)", "sintomas": ["Costuma não dar sintomas no início", "Fraturas com pancadas leves", "Perda de altura com o tempo"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "@muscles",
+    "nome": "Músculos",
+    "funcao": "Contraem e relaxam para mover o corpo e manter a postura.",
+    "oQueFaz": "Os músculos se prendem aos ossos por tendões. Quando encurtam, puxam o osso e geram movimento; também produzem boa parte do calor do corpo.",
+    "problemas": [
+      { "nome": "Distensão muscular (estiramento)", "sintomas": ["Dor súbita durante um esforço", "Inchaço ou mancha roxa", "Fraqueza ao usar o músculo"] },
+      { "nome": "Cãibra", "sintomas": ["Contração dolorosa e involuntária", "Músculo endurecido", "Passa em alguns minutos"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "@fasciae",
+    "nome": "Fáscias",
+    "funcao": "Envolvem e separam os músculos, mantendo cada um no lugar.",
+    "oQueFaz": "As fáscias são lâminas de tecido firme, parecidas com uma embalagem. Elas agrupam os músculos, ajudam a transmitir força e deixam as camadas deslizarem umas sobre as outras.",
+    "problemas": [
+      { "nome": "Fascite (inflamação da fáscia)", "sintomas": ["Dor no local, pior ao começar a se mover", "Rigidez", "Sensibilidade ao toque"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "@membranes",
+    "nome": "Membranas de revestimento",
+    "funcao": "Revestem órgãos e cavidades, protegendo e permitindo que deslizem sem atrito.",
+    "oQueFaz": "São películas finas e úmidas, como a pleura em volta dos pulmões, o peritônio no abdome e as meninges em volta do sistema nervoso.",
+    "problemas": [
+      { "nome": "Inflamação da membrana (como pleurite, peritonite ou meningite)", "sintomas": ["Dor na região afetada", "Febre", "Mal-estar; os sinais variam conforme a membrana"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "@joints",
+    "nome": "Articulações e ligamentos",
+    "funcao": "Unem os ossos e permitem o movimento com estabilidade.",
+    "oQueFaz": "Nas articulações, os ossos se encontram cobertos por cartilagem lisa. Os ligamentos são faixas resistentes que seguram um osso ao outro e limitam movimentos exagerados.",
+    "problemas": [
+      { "nome": "Entorse (ligamento esticado ou rompido)", "sintomas": ["Dor ao movimentar", "Inchaço", "Às vezes mancha roxa"] },
+      { "nome": "Artrose (desgaste da cartilagem)", "sintomas": ["Dor que piora com o uso", "Rigidez ao acordar", "Estalos ao mexer"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "@organs",
+    "nome": "Órgãos",
+    "funcao": "Cada órgão cumpre uma tarefa própria para manter o corpo funcionando.",
+    "oQueFaz": "Os órgãos trabalham em conjunto, em sistemas: digestão, respiração, eliminação de resíduos, reprodução e produção de hormônios, entre outros.",
+    "problemas": [
+      { "nome": "Inflamação ou infecção do órgão", "sintomas": ["Dor na região", "Febre", "Mal-estar ou alteração na função do órgão"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "@arteries",
+    "nome": "Artérias",
+    "funcao": "Levam o sangue rico em oxigênio do coração para todo o corpo.",
+    "oQueFaz": "As artérias têm paredes grossas e elásticas, que aguentam a pressão de cada batida do coração. Vão se ramificando até virar vasos muito finos dentro dos tecidos.",
+    "problemas": [
+      { "nome": "Aterosclerose (placas de gordura na parede da artéria)", "sintomas": ["Pode passar anos sem dar sintomas", "Dor ao esforço na região que recebe menos sangue", "Em casos graves, falta súbita de sangue no órgão"] },
+      { "nome": "Aneurisma (dilatação da parede)", "sintomas": ["Costuma não dar sintomas", "Às vezes dor ou pulsação no local", "A ruptura é uma emergência"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "@veins",
+    "nome": "Veias",
+    "funcao": "Trazem o sangue de volta dos tecidos para o coração.",
+    "oQueFaz": "As veias têm paredes mais finas que as artérias e, em muitas delas, pequenas válvulas que impedem o sangue de voltar para trás, principalmente nas pernas.",
+    "problemas": [
+      { "nome": "Varizes", "sintomas": ["Veias dilatadas e tortuosas", "Sensação de peso", "Inchaço no fim do dia"] },
+      { "nome": "Trombose venosa (coágulo dentro da veia)", "sintomas": ["Inchaço de um lado só", "Dor", "Pele quente e avermelhada"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "@heart",
+    "nome": "Coração",
+    "funcao": "Bombeia o sangue para todo o corpo.",
+    "oQueFaz": "O coração é um músculo oco com quatro câmaras. A cada batida, manda sangue para os pulmões buscar oxigênio e para o resto do corpo levá-lo aos tecidos.",
+    "problemas": [
+      { "nome": "Doença das coronárias (artérias do coração entupidas)", "sintomas": ["Dor ou aperto no peito ao esforço", "Falta de ar", "Cansaço"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "@brain",
+    "nome": "Sistema nervoso central",
+    "funcao": "Recebe as informações do corpo, decide o que fazer e envia os comandos.",
+    "oQueFaz": "É formado pelo encéfalo, dentro do crânio, e pela medula espinhal, dentro da coluna. Controla movimentos, sentidos, memória, emoções e funções automáticas como a respiração.",
+    "problemas": [
+      { "nome": "AVC (derrame)", "sintomas": ["Fraqueza ou dormência de um lado do corpo", "Fala enrolada ou dificuldade para entender", "Boca torta"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "@nerves",
+    "nome": "Nervos",
+    "funcao": "Levam comandos do sistema nervoso central para o corpo e trazem as sensações de volta.",
+    "oQueFaz": "Os nervos são como cabos feitos de milhares de fibras. Uns mandam os músculos se moverem, outros trazem informações de toque, dor, temperatura e posição.",
+    "problemas": [
+      { "nome": "Compressão de nervo (nervo \"pinçado\")", "sintomas": ["Formigamento", "Dormência", "Dor que se espalha pelo trajeto do nervo"] },
+      { "nome": "Neuropatia periférica (nervos danificados)", "sintomas": ["Formigamento em pés e mãos", "Queimação", "Perda de sensibilidade"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "@lymph",
+    "nome": "Sistema linfático",
+    "funcao": "Filtra o líquido dos tecidos e ajuda o corpo a se defender de infecções.",
+    "oQueFaz": "Os linfonodos são pequenos filtros espalhados pelo corpo, cheios de células de defesa. A linfa passa por eles antes de voltar para o sangue.",
+    "problemas": [
+      { "nome": "Linfonodos inchados (ínguas)", "sintomas": ["Caroço dolorido sob a pele", "Costuma aparecer junto com infecções", "Às vezes febre"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "@skin",
+    "nome": "Pele",
+    "funcao": "Protege o corpo, regula a temperatura e sente o toque.",
+    "oQueFaz": "A pele é o maior órgão do corpo. Funciona como barreira contra germes e contra a perda de água, e tem terminações nervosas que percebem pressão, dor, calor e frio.",
+    "problemas": [
+      { "nome": "Dermatite (inflamação da pele)", "sintomas": ["Vermelhidão", "Coceira", "Descamação"] },
+      { "nome": "Câncer de pele", "sintomas": ["Pinta que muda de cor, forma ou tamanho", "Ferida que não cicatriza", "Mancha que sangra com facilidade"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "@hair",
+    "nome": "Cabelo e pelos",
+    "funcao": "Protegem a pele e ajudam a manter a temperatura.",
+    "oQueFaz": "Os fios crescem a partir de folículos na pele. O cabelo protege o couro cabeludo do sol; cílios e sobrancelhas protegem os olhos de suor e poeira.",
+    "problemas": [
+      { "nome": "Queda de cabelo (alopecia)", "sintomas": ["Fios mais finos", "Falhas no couro cabeludo", "Mais cabelo no travesseiro ou no ralo"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "@attachments",
+    "nome": "Áreas de fixação dos músculos",
+    "funcao": "São os pontos do osso onde os músculos e tendões se prendem.",
+    "oQueFaz": "É por essas áreas que a força do músculo chega ao osso. Quando o músculo contrai, ele puxa o osso por esses pontos e produz o movimento.",
+    "problemas": [
+      { "nome": "Tendinite ou entesite (inflamação no ponto de fixação)", "sintomas": ["Dor onde o músculo se prende ao osso", "Piora ao usar o músculo", "Sensibilidade ao toque"] }
+    ],
+    "revisado": false
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "key": "femur",
+    "nome": "Fêmur",
+    "nomeTecnico": "Femur",
+    "funcao": "Sustenta o peso do corpo e liga o quadril ao joelho.",
+    "oQueFaz": "O fêmur é o osso da coxa, o mais longo e um dos mais resistentes do corpo. A cabeça arredondada, em cima, encaixa no quadril; embaixo, ele forma o joelho com a tíbia e a patela. Nele se prendem os grandes músculos que fazem andar, correr e levantar.",
+    "problemas": [
+      { "nome": "Fratura do colo do fêmur", "sintomas": ["Dor forte no quadril ou na virilha depois de uma queda", "Não consegue apoiar a perna", "Perna mais curta ou virada para fora"] },
+      { "nome": "Osteoporose", "sintomas": ["Costuma não dar sintomas", "Fratura com queda leve", "Mais comum com o avanço da idade"] }
+    ],
+    "curiosidade": "O fêmur responde por cerca de um quarto da altura de uma pessoa.",
+    "revisado": false
+  },
+  {
+    "key": "patella",
+    "nome": "Patela",
+    "nomeTecnico": "Patella",
+    "funcao": "Protege a frente do joelho e aumenta a força do músculo da coxa para esticar a perna.",
+    "oQueFaz": "A patela, antes chamada de rótula, é um osso pequeno e arredondado dentro do tendão do quadríceps. Ela desliza num sulco do fêmur e funciona como uma polia, melhorando a alavanca do músculo.",
+    "problemas": [
+      { "nome": "Dor na frente do joelho (síndrome patelofemoral)", "sintomas": ["Dor ao subir e descer escadas", "Dor ao ficar muito tempo sentado", "Estalos no joelho"] },
+      { "nome": "Luxação da patela (sai do lugar)", "sintomas": ["Dor súbita", "Joelho deformado", "Inchaço"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "knee-joint",
+    "nome": "Joelho",
+    "nomeTecnico": "Articulatio genus",
+    "funcao": "Dobra e estica a perna, suportando o peso do corpo.",
+    "oQueFaz": "O joelho é a maior articulação do corpo. Une o fêmur, a tíbia e a patela. Dois meniscos funcionam como amortecedores, e ligamentos por dentro e pelos lados mantêm tudo firme.",
+    "problemas": [
+      { "nome": "Lesão de menisco", "sintomas": ["Dor ao girar ou agachar", "Inchaço", "Sensação de joelho travando"] },
+      { "nome": "Ruptura do ligamento cruzado anterior", "sintomas": ["Estalo no momento da torção", "Inchaço rápido", "Joelho instável, \"falseando\""] },
+      { "nome": "Artrose do joelho", "sintomas": ["Dor que piora ao andar", "Rigidez ao acordar", "Estalos"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "biceps-brachii-muscle",
+    "nome": "Bíceps",
+    "nomeTecnico": "Musculus biceps brachii",
+    "funcao": "Dobra o cotovelo e gira o antebraço, como ao usar uma chave de fenda.",
+    "oQueFaz": "O bíceps fica na frente do braço e tem duas \"cabeças\" que nascem na escápula e se juntam num tendão preso ao antebraço. É ele que salta quando se dobra o braço com força.",
+    "problemas": [
+      { "nome": "Tendinite do bíceps", "sintomas": ["Dor na frente do ombro", "Piora ao levantar o braço ou carregar peso", "Sensibilidade ao toque"] },
+      { "nome": "Ruptura do tendão do bíceps", "sintomas": ["Estalo e dor súbita", "Mancha roxa no braço", "Músculo \"embolado\" formando um caroço"] }
+    ],
+    "revisado": false
+  }
+]
