@@ -38,6 +38,7 @@ export interface SystemNodes {
 
 export type Layer =
   | 'skin'
+  | 'hair'
   | 'muscles'
   | 'fasciae'
   | 'membranes'
@@ -54,7 +55,7 @@ export type Layer =
   | 'references';
 
 export const ALL_LAYERS: readonly Layer[] = [
-  'skin', 'muscles', 'fasciae', 'membranes', 'skeleton', 'joints', 'organs', 'arteries', 'veins', 'heart', 'brain', 'nerves', 'lymph', 'attachments', 'references',
+  'skin', 'hair', 'muscles', 'fasciae', 'membranes', 'skeleton', 'joints', 'organs', 'arteries', 'veins', 'heart', 'brain', 'nerves', 'lymph', 'attachments', 'references',
 ];
 
 export const ALL_TISSUES = [

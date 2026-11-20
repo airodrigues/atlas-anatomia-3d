@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { atlas, ready } from '../tests/e2e/helpers';
 
-const LAYERS = ['skin', 'muscles', 'fasciae', 'membranes', 'skeleton', 'joints', 'organs', 'arteries', 'veins', 'heart', 'brain', 'nerves', 'lymph', 'attachments', 'references'];
+const LAYERS = ['skin', 'hair', 'muscles', 'fasciae', 'membranes', 'skeleton', 'joints', 'organs', 'arteries', 'veins', 'heart', 'brain', 'nerves', 'lymph', 'attachments', 'references'];
 const MIN_FPS = 60;
 const MAX_REGRESSION = 0.1;
 

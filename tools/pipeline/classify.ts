@@ -87,7 +87,7 @@ export function classify(
       return { layer: 'joints', tissue: refine(base, ancestry, JOINT_RULES, 'ligament') };
     case 'regions': {
       const hair = /hair|eyelash/i.test(base) || hasAncestor(ancestry, /^hairs$/i);
-      return { layer: 'skin', tissue: hair ? 'hair' : 'skin' };
+      return hair ? { layer: 'hair', tissue: 'hair' } : { layer: 'skin', tissue: 'skin' };
     }
     case 'lymphoid':
       return { layer: 'lymph', tissue: /spleen/i.test(base) ? 'spleen' : 'lymph' };

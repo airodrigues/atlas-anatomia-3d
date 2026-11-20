@@ -39,6 +39,7 @@ export function tissueColor(t: Tissue): number {
 /** Camadas ligadas na vista inicial (design §5.3). */
 export const DEFAULT_LAYER_STATE: Record<Layer, boolean> = {
   skin: true,
+  hair: false,
   muscles: false,
   fasciae: false,
   membranes: false,
@@ -57,6 +58,7 @@ export const DEFAULT_LAYER_STATE: Record<Layer, boolean> = {
 
 export const LAYER_LABELS: Record<Layer, string> = {
   skin: 'Pele',
+  hair: 'Cabelo e pelos',
   muscles: 'Músculos',
   fasciae: 'Fáscias',
   membranes: 'Membranas (pleura, peritônio, meninges)',

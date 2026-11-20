@@ -102,3 +102,20 @@ Formato: data · decisão · motivo.
 - Com o mouse parado, o motor detecta de novo quando a câmera se move ou um bloco termina de carregar.
 - O hover destaca a **malha apontada**; conjuntos (`engine.highlight(ids)`) já funcionam e serão usados pelos níveis de navegação do Plano 4.
 - Nomes exibidos ainda em inglês (tradução é do Plano 4).
+
+## 2026-11-20 — Plano 3 (visual, temas e modos)
+
+### Pedido do dono
+"Acho que o fundo preto não vai ficar muito bom, eu pensei em algo mais claro." → o ambiente vira **temas trocáveis**: `claro` (padrão) e `escuro` (holográfico), com todas as cores em fichas (`src/engine/themes.ts`).
+
+### Spike visual (descartável) — Edge, RTX 5080 Laptop, 3840×2160, 3.921 estruturas
+- Ambiente PMREM procedural + sombra 4096 + GTAO (meia resolução) + relevo por ruído + contorno/bloom/FXAA: **7,1 ms/quadro** (≈ 140 FPS). Com superamostragem 1,5× por cima (5760×3240): 9,3 ms.
+- Detecção correta com o GTAO dentro da cadeia de pós (o alvo `id` continua ativo porque o contorno o usa).
+- Close-up conferido: intestino com brilho úmido e osso com textura porosa legíveis.
+- Achados: cabelo/pelos são malhas grosseiras; fundo quase branco "lava" os tecidos; pele de vidro some no claro; o brilho aditivo do hover quase não aparece no claro.
+
+### Decisões
+- **Camada própria "Cabelo e pelos"** (6 objetos), desligada por padrão.
+- **Ambiente de estúdio procedural** no lugar do HDRI do Poly Haven; **relevo procedural no shader** no lugar de texturas KTX2/triplanar; **superamostragem + FXAA** no lugar de TAA. SSR, névoa volumétrica e DOF ficam para depois (ver tabela no plano 3).
+- Contraste mínimo nas fichas de tema: contorno × fundo ≥ 3:1; texto × painel e × faixa do rodapé ≥ 4,5:1 (testado).
+- Resolução de renderização: até 1,5× o `devicePixelRatio`, com teto de 12 MP por quadro.

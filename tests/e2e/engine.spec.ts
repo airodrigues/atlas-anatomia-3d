@@ -36,6 +36,8 @@ test('o mouse atravessa a pele de vidro e acerta as estruturas', async ({ page }
   await page.goto('/');
   await ready(page);
   const pickId = (id: string) => atlas<string | null>(page, `a.pickAt(...a.screenOf('${id}'))`);
+  await atlas(page, `a.setLayer('hair', true)`);
+  await atlas(page, 'a.whenIdle()');
   expect(await pickId('body-of-sternum')).toBe('body-of-sternum'); // através da pele do tórax
   expect(await atlas(page, `a.pickAt(...a.screenOf('hairs-of-head', 0.93))`)).toBe('hairs-of-head'); // cabelo é opaco (topo da cabeça)
   expect(await atlas(page, 'a.pickAt(40, 450)')).toBeNull(); // fundo
@@ -132,6 +134,8 @@ test('reserva WebGL2 (?webgl) renderiza e detecta', async ({ page }) => {
   await page.goto('/?webgl');
   await ready(page);
   expect(await atlas(page, 'a.backend')).toBe('webgl2');
+  await atlas(page, `a.setLayer('hair', true)`);
+  await atlas(page, 'a.whenIdle()');
   expect(await atlas(page, `a.pickAt(...a.screenOf('hairs-of-head', 0.93))`)).toBe('hairs-of-head');
   expect(await atlas(page, `a.pickAt(...a.screenOf('body-of-sternum'))`)).toBe('body-of-sternum');
   expect(await atlas(page, 'a.errors')).toEqual([]);

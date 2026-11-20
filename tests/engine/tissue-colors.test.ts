@@ -20,6 +20,7 @@ test('estado inicial das camadas segue o design (músculos, articulações, linf
   expect(DEFAULT_LAYER_STATE.skin).toBe(true);
   expect(DEFAULT_LAYER_STATE.muscles).toBe(false);
   expect(DEFAULT_LAYER_STATE.fasciae).toBe(false);
+  expect(DEFAULT_LAYER_STATE.hair).toBe(false);
   expect(DEFAULT_LAYER_STATE.membranes).toBe(false);
   expect(DEFAULT_LAYER_STATE.joints).toBe(false);
   expect(DEFAULT_LAYER_STATE.lymph).toBe(false);
