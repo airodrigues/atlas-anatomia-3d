@@ -8,10 +8,16 @@ const MB = (b: number) => `${(b / 1e6).toFixed(1)} MB`;
 
 export function buildManifest(structures: Structure[], report: ChunkReport[]): Manifest {
   const layerOf = new Map(structures.filter((s) => s.chunk).map((s) => [s.chunk, s.layer]));
+  /** Chunk em que todas as peças são do mesmo corpo. */
+  const sexOfChunk = (name: string) => {
+    const sexes = new Set(structures.filter((s) => s.chunk === name).map((s) => s.sex));
+    return sexes.size === 1 ? [...sexes][0] : undefined;
+  };
   const names = [...new Set(report.map((r) => r.chunk))].sort();
   const chunks = names.map((name) => ({
     name,
     layer: layerOf.get(name)!,
+    ...(sexOfChunk(name) ? { sex: sexOfChunk(name)! } : {}),
     lods: report.filter((r) => r.chunk === name).map(({ chunk: _c, ...rest }) => rest).sort((a, b) => a.lod - b.lod),
   }));
   return {
@@ -56,10 +62,10 @@ export function warnings(manifest: Manifest): string[] {
   return w;
 }
 
-export function renderReport(structures: Structure[], manifest: Manifest, errors: string[], warns: string[]): string {
+export function renderReport(structures: Structure[], manifest: Manifest, errors: string[], warns: string[], expected = EXPECTED_STRUCTURES): string {
   const real = structures.filter((s) => !s.isGroup);
   const lines: string[] = ['# Relatório de assets', '', `Gerado em ${new Date().toISOString()}`, ''];
-  lines.push(`- Estruturas: **${real.length}** (esperado ${EXPECTED_STRUCTURES}) · grupos: ${structures.length - real.length}`);
+  lines.push(`- Estruturas: **${real.length}** (esperado ${expected}; ${real.filter((s) => s.sex === 'f').length} só do corpo feminino, ${real.filter((s) => s.sex === 'm').length} só do masculino) · grupos: ${structures.length - real.length}`);
   lines.push(`- Triângulos (LOD0): ${real.reduce((a, s) => a + (s.lods[0] ?? s.tris), 0).toLocaleString('pt-BR')}`);
   lines.push(`- Download LOD0: **${MB(manifest.lod0Bytes)}** · todos os LODs: ${MB(manifest.totalBytes)}`);
   lines.push(`- Estruturas não comerciais: ${real.filter((s) => s.nonCommercial).map((s) => s.id).join(', ') || 'nenhuma'}`);
@@ -69,6 +75,7 @@ export function renderReport(structures: Structure[], manifest: Manifest, errors
   lines.push('## Avisos', '', ...(warns.length ? warns.map((e) => `- ⚠️ ${e}`) : ['- nenhum']), '');
 
   lines.push('## Chunks', '', '| Chunk | Camada | LOD | Arquivo | Tamanho | Triângulos | % do LOD0 |', '|---|---|---|---|---|---|---|');
+  // o LOD0 somado acima inclui os chunks femininos, que só são baixados no corpo feminino
   for (const c of manifest.chunks)
     for (const l of c.lods)
       lines.push(`| ${c.name} | ${c.layer} | ${l.lod} | ${l.file} | ${MB(l.bytes)} | ${l.tris.toLocaleString('pt-BR')} | ${(l.ratio * 100).toFixed(0)}% |`);

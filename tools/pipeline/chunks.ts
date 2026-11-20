@@ -16,7 +16,9 @@ export function regionOf([x, y]: readonly number[]): Region {
   return 'trunk';
 }
 
-export function chunkFor(s: Pick<Structure, 'layer' | 'center'>): string {
+export function chunkFor(s: Pick<Structure, 'layer' | 'center'> & { sex?: Structure['sex'] }): string {
+  // peças só do corpo feminino vão em chunks próprios: quem vê o masculino não os baixa
+  if (s.sex === 'f') return `${s.layer}-female`;
   if (!REGION_SPLIT.has(s.layer) || !s.center) return s.layer;
   return `${s.layer}-${regionOf(s.center)}`;
 }

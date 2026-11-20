@@ -4,7 +4,8 @@ export const ready = (page: Page) =>
   page.waitForFunction(
     () => {
       const a = (window as any).__atlas;
-      return a && a.totalChunks > 0 && a.loadedChunks === a.totalChunks;
+      // carregou tudo e os materiais com a janela de corte já foram preparados (senão a primeira entrada numa parte trava a imagem)
+      return a && a.totalChunks > 0 && a.loadedChunks === a.totalChunks && a.warm;
     },
     null,
     { timeout: 120_000 },

@@ -83,7 +83,7 @@
     "oQueFaz": "É uma lâmina de cartilagem em forma de folha, atrás da língua. Fica levantada enquanto respiramos e se dobra para trás quando engolimos, desviando o alimento para o esôfago.",
     "problemas": [
       { "nome": "Engasgo", "sintomas": ["Tosse forte e repentina durante a refeição", "Dificuldade para respirar ou falar", "Rosto vermelho ou arroxeado"], "bomSaber": ["É uma emergência"] },
-      { "nome": "Epiglotite (inflamação da epiglote)", "sintomas": ["Dor de garganta intensa e febre", "Dificuldade para engolir, com baba", "Respiração ruidosa e difícil"] }
+      { "nome": "Epiglotite (inflamação da epiglote)", "sintomas": ["Dor de garganta intensa e febre", "Dificuldade para engolir, com baba", "Respiração ruidosa e difícil"], "bomSaber": ["É uma emergência"] }
     ],
     "revisado": false
   },
@@ -317,7 +317,7 @@
     "funcao": "Transforma a luz em sinais nervosos, que seguem pelo nervo óptico até o cérebro.",
     "oQueFaz": "Forra o fundo do olho por dentro. Tem células para a visão em pouca luz e células para as cores e os detalhes, concentradas no centro, na mácula.",
     "problemas": [
-      { "nome": "Descolamento de retina", "sintomas": ["Flashes de luz", "Muitos pontos escuros flutuando de repente", "Sombra ou cortina cobrindo parte da visão"] },
+      { "nome": "Descolamento de retina", "sintomas": ["Flashes de luz", "Muitos pontos escuros flutuando de repente", "Sombra ou cortina cobrindo parte da visão"], "bomSaber": ["É uma emergência"] },
       { "nome": "Retinopatia diabética", "sintomas": ["Visão embaçada ou com manchas", "Perda de visão aos poucos"], "bomSaber": ["No início não dá sintomas"] },
       { "nome": "Degeneração macular", "sintomas": ["Mancha no centro da visão", "Linhas retas que parecem tortas", "Dificuldade para ler e reconhecer rostos"] }
     ],

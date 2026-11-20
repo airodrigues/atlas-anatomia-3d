@@ -8,20 +8,32 @@
   import DetailPanel from './ui/DetailPanel.svelte';
   import Breadcrumb from './ui/Breadcrumb.svelte';
   import Credits from './ui/Credits.svelte';
+  import Disclaimer from './ui/Disclaimer.svelte';
   import { AVISO } from './ui/names';
   import DebugOverlay from './ui/DebugOverlay.svelte';
   import ThemeToggle from './ui/ThemeToggle.svelte';
   import ModeSelect from './ui/ModeSelect.svelte';
+  import BodySelect from './ui/BodySelect.svelte';
+  import { BODY_STORAGE_KEY, resolveBody } from './engine/body';
+  import HeightControl from './ui/HeightControl.svelte';
 
   let canvas: HTMLCanvasElement;
   let engine: Engine | null = $state(null);
   let error = $state('');
 
-  const stored = (): string | null => {
+  const read = (key: string): string | null => {
     try {
-      return localStorage.getItem(THEME_STORAGE_KEY);
+      return localStorage.getItem(key);
     } catch {
       return null;
+    }
+  };
+  /** Sem armazenamento (janela privada), a escolha só não é lembrada. */
+  const remember = (key: string, value: string): void => {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      // nada a fazer
     }
   };
 
@@ -39,25 +51,23 @@
     root.style.setProperty('--fundo', cssColor(THEMES[id].background.bottom));
   }
 
-  const initialTheme = resolveTheme(location.search, stored());
+  const initialTheme = resolveTheme(location.search, read(THEME_STORAGE_KEY));
+  const initialBody = resolveBody(location.search, read(BODY_STORAGE_KEY));
   applyUiTheme(initialTheme);
 
   onMount(() => {
     let disposed = false;
     // o motor (Three.js) é carregado à parte, para a página abrir antes dele
     import('./engine/engine')
-      .then(({ createEngine }) => createEngine(canvas, { forceWebGL: new URLSearchParams(location.search).has('webgl'), theme: initialTheme }))
+      .then(({ createEngine }) => createEngine(canvas, { forceWebGL: new URLSearchParams(location.search).has('webgl'), theme: initialTheme, body: initialBody }))
       .then(
       (e) => {
         if (disposed) return e.dispose();
         e.onTheme((id) => {
           applyUiTheme(id);
-          try {
-            localStorage.setItem(THEME_STORAGE_KEY, id);
-          } catch {
-            // sem armazenamento (janela privada): o tema só não é lembrado
-          }
+          remember(THEME_STORAGE_KEY, id);
         });
+        e.onBody((b) => remember(BODY_STORAGE_KEY, b));
         engine = e;
       },
       (e) => (error = (e as Error).message),
@@ -78,6 +88,7 @@
   {:else if !engine}
     <p>Iniciando…</p>
   {:else}
+    <BodySelect {engine} />
     <LayerPanel {engine} />
     <ModeSelect {engine} />
     <ThemeToggle {engine} />
@@ -86,14 +97,15 @@
 
 {#if engine}
   <Breadcrumb {engine} />
+  <HeightControl {engine} />
   <DetailPanel {engine} />
   <InfoCard {engine} />
   <DebugOverlay {engine} />
 {/if}
 
 <footer>
-  <span>{AVISO}</span>
-  <span>Modelos: BodyParts3D (CC BY-SA 2.1 JP) · Z-Anatomy (CC BY-SA 4.0) · Textos: Wikipédia (CC BY-SA) · <Credits /></span>
+  <span>{AVISO} <Disclaimer /></span>
+  <span>Modelos: BodyParts3D (CC BY-SA 2.1 JP) · Z-Anatomy (CC BY-SA 4.0) · HRA/HuBMAP (CC BY 4.0) · Textos: Wikipédia (CC BY-SA) · <Credits /></span>
 </footer>
 
 <style>

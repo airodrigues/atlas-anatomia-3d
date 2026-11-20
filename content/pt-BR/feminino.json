@@ -1,0 +1,103 @@
+[
+  {
+    "key": "female-genital-system", "nome": "Sistema genital feminino", "alvoDoMouse": false,
+    "funcao": "Produz os óvulos e os hormônios femininos, abriga a gravidez e permite o parto.",
+    "oQueFaz": "Todo mês um ovário libera um óvulo, que segue pela tuba uterina até o útero. Se não há gravidez, a camada interna do útero descama e sai pela vagina: é a menstruação, que começa na puberdade e para na menopausa. A parte de fora, a vulva, também faz parte do sistema.",
+    "problemas": [
+      { "nome": "Infecções sexualmente transmissíveis", "sintomas": ["Corrimento diferente do habitual", "Feridas ou verrugas na região genital", "Dor na parte baixa da barriga"], "bomSaber": ["Muitas vezes sem sintomas"] },
+      { "nome": "Tensão pré-menstrual (TPM)", "sintomas": ["Irritação ou tristeza antes da menstruação", "Inchaço", "Dor nas mamas"] },
+      { "nome": "Infertilidade feminina", "sintomas": ["Dificuldade do casal para engravidar"], "bomSaber": ["Costuma não dar outros sintomas"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "uterus", "nome": "Útero",
+    "funcao": "É onde o bebê se desenvolve na gravidez. Sem gravidez, a sua camada interna descama todo mês: é a menstruação.",
+    "oQueFaz": "O útero é um órgão oco, de parede muscular grossa, que fica entre a bexiga e o reto. A parte de baixo, mais estreita, é o colo do útero, que se abre na vagina. Na gravidez ele cresce muito; no parto, a sua musculatura se contrai para o bebê nascer.",
+    "problemas": [
+      { "nome": "Mioma (nódulo benigno no útero)", "sintomas": ["Menstruação forte ou demorada", "Cólica ou peso na parte baixa da barriga", "Vontade de urinar toda hora"], "bomSaber": ["Muitas vezes sem sintomas"] },
+      { "nome": "Endometriose", "sintomas": ["Cólica menstrual muito forte", "Dor na relação sexual", "Dificuldade para engravidar"] },
+      { "nome": "Câncer do corpo do útero", "sintomas": ["Sangramento depois da menopausa", "Sangramento entre as menstruações", "Dor na parte baixa da barriga"] }
+    ],
+    "curiosidade": "Fora da gravidez o útero tem o tamanho de uma pera pequena; no fim da gravidez, ocupa boa parte da barriga.",
+    "revisado": false
+  },
+  {
+    "key": "cervix-of-uterus", "nome": "Colo do útero", "alvoDoMouse": false,
+    "funcao": "É a passagem entre o útero e a vagina.",
+    "oQueFaz": "O colo é a parte de baixo e mais estreita do útero. Por ele entram os espermatozoides e sai a menstruação; na gravidez fica fechado e, no parto, se abre para o bebê passar. É dele que se colhe o material do exame preventivo (Papanicolau).",
+    "problemas": [
+      { "nome": "Câncer do colo do útero", "sintomas": ["Sangramento depois da relação sexual", "Corrimento com sangue ou cheiro forte", "Dor na parte baixa da barriga"], "bomSaber": ["No começo não dá sintomas: por isso existe o exame preventivo", "Quase sempre ligado ao vírus HPV, que tem vacina"] },
+      { "nome": "Infecção pelo HPV", "sintomas": ["Verrugas na região genital"], "bomSaber": ["Muitas vezes sem sintomas"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "vaginal-fornix", "nome": "Vagina (parte de cima)", "nomeTecnico": "Fórnice da vagina",
+    "funcao": "Canal que liga o colo do útero ao lado de fora do corpo: por ele sai a menstruação e nasce o bebê.",
+    "oQueFaz": "A vagina é um canal elástico, de parede muscular. Neste modelo só aparece a parte de cima dela, a que envolve o colo do útero; o resto do canal e a vulva não estão desenhados. Bactérias protetoras deixam a vagina levemente ácida e ajudam a evitar infecções.",
+    "problemas": [
+      { "nome": "Candidíase", "sintomas": ["Coceira e ardor", "Corrimento branco e grosso", "Vermelhidão"] },
+      { "nome": "Vaginose bacteriana", "sintomas": ["Corrimento acinzentado", "Cheiro forte, que piora depois da relação"] },
+      { "nome": "Infecções sexualmente transmissíveis", "sintomas": ["Corrimento diferente do habitual", "Feridas ou verrugas", "Dor na relação sexual"], "bomSaber": ["Muitas vezes sem sintomas"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "ovary", "nome": "Ovário",
+    "funcao": "Guarda e libera os óvulos e produz os hormônios femininos.",
+    "oQueFaz": "São dois, um de cada lado do útero, do tamanho de uma amêndoa. A cada ciclo menstrual um deles amadurece e libera um óvulo, que é captado pela tuba uterina. Os hormônios que produzem, o estrogênio e a progesterona, comandam o ciclo menstrual e as mudanças da puberdade.",
+    "problemas": [
+      { "nome": "Cisto no ovário", "sintomas": ["Dor de um lado da parte baixa da barriga", "Inchaço na barriga"], "bomSaber": ["Muitas vezes sem sintomas"] },
+      { "nome": "Síndrome dos ovários policísticos", "sintomas": ["Menstruação irregular", "Acne e aumento de pelos", "Dificuldade para engravidar"] },
+      { "nome": "Torção do ovário", "sintomas": ["Dor súbita e forte de um lado da barriga", "Enjoo e vômito"], "bomSaber": ["É uma emergência"] },
+      { "nome": "Câncer de ovário", "sintomas": ["Barriga inchada por semanas", "Sensação de estar cheia depois de comer pouco", "Dor na parte baixa da barriga"], "bomSaber": ["No começo costuma não dar sintomas"] }
+    ],
+    "curiosidade": "A menina já nasce com todos os óvulos que vai ter na vida.",
+    "revisado": false
+  },
+  {
+    "key": "uterine-tube", "nome": "Tuba uterina (trompa)",
+    "funcao": "Leva o óvulo do ovário até o útero; é nela que o óvulo costuma encontrar o espermatozoide.",
+    "oQueFaz": "São dois canais finos que saem do alto do útero, um de cada lado. A ponta, perto do ovário, tem franjas (as fímbrias) que captam o óvulo. O óvulo fecundado leva alguns dias para percorrer a tuba e chegar ao útero.",
+    "problemas": [
+      { "nome": "Gravidez ectópica (fora do útero)", "sintomas": ["Dor forte de um lado da parte baixa da barriga", "Sangramento pela vagina", "Tontura ou desmaio"], "bomSaber": ["É uma emergência"] },
+      { "nome": "Infecção das tubas (doença inflamatória pélvica)", "sintomas": ["Dor na parte baixa da barriga", "Corrimento com cheiro forte", "Febre"] },
+      { "nome": "Tuba obstruída", "sintomas": ["Dificuldade para engravidar"], "bomSaber": ["Costuma não dar outros sintomas"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "breast", "nome": "Mama",
+    "funcao": "Produz o leite que alimenta o bebê.",
+    "oQueFaz": "A mama é feita de glândulas que produzem o leite, de canais que o levam até o mamilo e de gordura, que dá o formato. Os hormônios a fazem mudar na puberdade, no ciclo menstrual, na gravidez e na amamentação. Os homens também têm tecido mamário, em pouca quantidade.",
+    "problemas": [
+      { "nome": "Câncer de mama", "sintomas": ["Caroço endurecido na mama ou na axila", "Pele repuxada ou com aspecto de casca de laranja", "Saída de líquido pelo mamilo"], "bomSaber": ["No começo pode não dar sintomas", "Homens também podem ter"] },
+      { "nome": "Nódulo benigno ou cisto", "sintomas": ["Caroço que se move ao toque", "Dor que muda com o ciclo menstrual"] },
+      { "nome": "Mastite (inflamação na amamentação)", "sintomas": ["Mama vermelha, quente e dolorida", "Febre", "Uma área endurecida"] },
+      { "nome": "Dor nas mamas ligada ao ciclo", "sintomas": ["Dor e inchaço antes da menstruação", "Sensibilidade ao toque"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "female-urethra", "nome": "Uretra", "nomeTecnico": "Uretra feminina", "alvoDoMouse": false,
+    "funcao": "É o canal por onde a urina sai da bexiga.",
+    "oQueFaz": "Na mulher a uretra é curta e se abre à frente da vagina. Por ser curta e ficar perto do ânus, as bactérias chegam à bexiga com mais facilidade: por isso a infecção urinária acontece mais em mulheres. Músculos em volta dela controlam a saída da urina.",
+    "problemas": [
+      { "nome": "Infecção urinária (cistite)", "sintomas": ["Ardor ao urinar", "Vontade de urinar toda hora", "Urina turva ou com cheiro forte"] },
+      { "nome": "Uretrite (inflamação da uretra)", "sintomas": ["Ardor ao urinar", "Secreção pela uretra", "Coceira no canal"] },
+      { "nome": "Incontinência urinária", "sintomas": ["Perda de urina ao tossir, rir ou fazer esforço", "Vontade súbita e difícil de segurar", "Necessidade de usar absorvente"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "female-urogenital-region", "nome": "Região da vulva", "nomeTecnico": "Região urogenital feminina",
+    "funcao": "A vulva é a parte de fora do genital feminino: protege as aberturas da uretra e da vagina.",
+    "oQueFaz": "Fazem parte da vulva os lábios maiores e menores, o clitóris e as aberturas da uretra e da vagina. Neste modelo ela não está desenhada: a pele aqui é só um fechamento liso, no lugar onde a vulva fica.",
+    "problemas": [
+      { "nome": "Vulvovaginite (irritação ou infecção)", "sintomas": ["Coceira", "Vermelhidão e inchaço", "Ardor ao urinar"] },
+      { "nome": "Cisto ou inflamação da glândula de Bartholin", "sintomas": ["Caroço dolorido de um lado da entrada da vagina", "Dor ao sentar ou andar"] }
+    ],
+    "revisado": false
+  }
+]

@@ -1,6 +1,7 @@
 import type { SystemId } from './config.ts';
 import type { CollectionRef } from './layers-csv.ts';
 import type { Attachment, Layer, Tissue } from './types.ts';
+import { FEMALE_CLASS } from './female/table.ts';
 
 export interface Classification {
   layer: Layer;
@@ -93,5 +94,12 @@ export function classify(
       return { layer: 'lymph', tissue: /spleen/i.test(base) ? 'spleen' : 'lymph' };
     case 'references':
       return { layer: 'references', tissue: 'reference' };
+    case 'female': {
+      // peças escolhidas à mão: a tabela diz a camada e o tecido; os grupos seguem os órgãos
+      const own = FEMALE_CLASS.get(base);
+      if (own) return { ...own };
+      if (/^(Female genital system|Uterus|Uterine tube)$/.test(base)) return { layer: 'organs', tissue: 'organ' };
+      throw new Error(`Peça feminina fora da tabela: ${base}`);
+    }
   }
 }

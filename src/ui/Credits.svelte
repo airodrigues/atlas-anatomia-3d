@@ -14,8 +14,12 @@
     <ul>
       <li>BodyParts3D, The Database Center for Life Science — CC BY-SA 2.1 Japan</li>
       <li>Z-Anatomy, The open source atlas of anatomy — CC BY-SA 4.0</li>
+      <li>
+        Órgãos do corpo feminino (útero, ovários, tubas uterinas e mamas): HRA 3D Reference Object Library, HuBMAP Consortium, a partir do Visible
+        Human Female — CC BY 4.0. Alterados para este atlas: encaixados no corpo-base, simplificados e, nas mamas, remodelados para assentar no tórax.
+      </li>
     </ul>
-    <p>Os modelos convertidos são distribuídos sob a mesma licença. A orelha interna vem de "Anatomy of the Inner Ear" (University of Dundee, CC BY-NC-SA 4.0, uso não comercial).</p>
+    <p>No corpo feminino, a pele da região genital e a uretra foram geradas para este atlas (formas aproximadas). Os modelos convertidos são distribuídos sob a mesma licença. A orelha interna vem de "Anatomy of the Inner Ear" (University of Dundee, CC BY-NC-SA 4.0, uso não comercial).</p>
     <h3>Textos</h3>
     <ul>
       <li>Fichas (função, problemas comuns e sintomas): escritas para este atlas, ainda não revisadas por profissional de saúde.</li>

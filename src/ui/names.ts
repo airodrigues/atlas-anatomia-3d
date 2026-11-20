@@ -29,7 +29,19 @@ export function displayName(engine: Engine, id: string): DisplayName {
   return { text: withSide(n.text, n.side), ingles: n.origem === 'ingles', tecnico: n.origem === 'traduzido' ? n.tecnico : null };
 }
 
+/**
+ * Rótulo do item um nível acima. Num grupo (sistema, região) a parte "faz parte" dele; quando o item de cima
+ * é outra peça (o tronco de um vaso ou nervo, o osso de uma área de fixação), dizemos só que está ligado a ela.
+ */
+export const rotuloAcima = (isGroup: boolean): string => (isGroup ? 'Faz parte de' : 'Ligado a');
+export const VER_ORGAOS_FEMININOS = 'Ver útero, ovários e tubas';
 export const TAG_INGLES = 'nome técnico em inglês';
 export const ROTULO_INGLES = 'Em inglês';
 export const ROTULO_BOM_SABER = 'Bom saber';
 export const AVISO = 'Conteúdo educativo. Não substitui avaliação médica.';
+/** Limites do corpo feminino, sempre à vista quando ele está escolhido. */
+export const NOTA_FEMININO =
+  'Os órgãos femininos vêm de outro modelo e foram encaixados neste corpo, que é masculino: posição, tamanho e formato são aproximados. Não há vulva, e da vagina só aparece a parte de cima.';
+/** Registro de que o aviso geral foi lido; mudar a versão faz o aviso reaparecer para todos. */
+export const AVISO_KEY = 'atlas.aviso';
+export const AVISO_VERSION = '1';

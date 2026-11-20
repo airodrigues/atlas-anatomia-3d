@@ -4,7 +4,7 @@
     "funcao": "Planeja e decide, controla os movimentos voluntários e participa da fala e do comportamento.",
     "oQueFaz": "É a parte da frente do cérebro, atrás da testa. A região mais anterior cuida de planejamento, atenção e controle dos impulsos; a faixa de trás comanda os músculos do lado oposto do corpo.",
     "problemas": [
-      { "nome": "Lesão por AVC ou traumatismo", "sintomas": ["Fraqueza no lado oposto do corpo", "Mudança de personalidade e de comportamento", "Dificuldade para planejar e se organizar"] },
+      { "nome": "Lesão por AVC ou traumatismo", "sintomas": ["Fraqueza no lado oposto do corpo", "Mudança de personalidade e de comportamento", "Dificuldade para planejar e se organizar"], "bomSaber": ["É uma emergência"] },
       { "nome": "Demência frontotemporal", "sintomas": ["Perda da noção de comportamento adequado", "Apatia ou impulsividade", "Dificuldade progressiva com a linguagem"] }
     ],
     "revisado": false
@@ -14,7 +14,7 @@
     "funcao": "Dá a ordem final para os movimentos voluntários do lado oposto do corpo.",
     "oQueFaz": "É uma faixa do lobo frontal, logo à frente do sulco central. Cada trecho comanda uma parte do corpo; mãos, rosto e língua ocupam mais espaço porque exigem movimentos finos.",
     "problemas": [
-      { "nome": "AVC na área motora", "sintomas": ["Fraqueza súbita de um lado do corpo", "Boca torta", "Dificuldade para mover a mão ou a perna"] }
+      { "nome": "AVC na área motora", "sintomas": ["Fraqueza súbita de um lado do corpo", "Boca torta", "Dificuldade para mover a mão ou a perna"], "bomSaber": ["É uma emergência"] }
     ],
     "revisado": false
   },
@@ -23,7 +23,7 @@
     "funcao": "Recebe o tato, a dor e a posição do corpo e ajuda a nos localizar no espaço.",
     "oQueFaz": "Fica no alto e atrás do lobo frontal. Junta as informações do tato com as da visão para sabermos onde estão as coisas e o próprio corpo. Também participa da leitura, da escrita e do cálculo.",
     "problemas": [
-      { "nome": "Lesão por AVC", "sintomas": ["Perda de sensibilidade no lado oposto do corpo", "Ignorar um lado do corpo ou do ambiente", "Dificuldade para escrever, calcular ou se vestir"] }
+      { "nome": "Lesão por AVC", "sintomas": ["Perda de sensibilidade no lado oposto do corpo", "Ignorar um lado do corpo ou do ambiente", "Dificuldade para escrever, calcular ou se vestir"], "bomSaber": ["É uma emergência"] }
     ],
     "revisado": false
   },
@@ -32,7 +32,7 @@
     "funcao": "Recebe as sensações de tato, dor, temperatura e posição do lado oposto do corpo.",
     "oQueFaz": "É uma faixa do lobo parietal, logo atrás do sulco central. Como na área motora, cada trecho corresponde a uma parte do corpo; lábios e pontas dos dedos têm a maior representação.",
     "problemas": [
-      { "nome": "AVC na área da sensibilidade", "sintomas": ["Dormência de um lado do corpo", "Dificuldade para reconhecer objetos pelo tato", "Formigamento no rosto, no braço ou na perna"] }
+      { "nome": "AVC na área da sensibilidade", "sintomas": ["Dormência de um lado do corpo", "Dificuldade para reconhecer objetos pelo tato", "Formigamento no rosto, no braço ou na perna"], "bomSaber": ["É uma emergência"] }
     ],
     "revisado": false
   },
@@ -42,7 +42,7 @@
     "oQueFaz": "Fica na lateral do cérebro, na altura das orelhas. Na parte de cima chega a audição; na parte de dentro ficam o hipocampo e a amígdala, ligados à memória e às emoções.",
     "problemas": [
       { "nome": "Epilepsia do lobo temporal", "sintomas": ["Crises com olhar parado e movimentos automáticos", "Sensação estranha antes da crise, como um cheiro ou um já-vi", "Confusão por alguns minutos depois"] },
-      { "nome": "Lesão por AVC", "sintomas": ["Dificuldade para entender o que os outros falam", "Fala fluente, mas sem sentido", "Problemas de memória"] }
+      { "nome": "Lesão por AVC", "sintomas": ["Dificuldade para entender o que os outros falam", "Fala fluente, mas sem sentido", "Problemas de memória"], "bomSaber": ["É uma emergência"] }
     ],
     "revisado": false
   },
@@ -51,7 +51,7 @@
     "funcao": "Recebe e interpreta as imagens que vêm dos olhos.",
     "oQueFaz": "É a parte de trás do cérebro. Cada lado recebe a metade oposta do campo de visão dos dois olhos e monta formas, cores e movimento.",
     "problemas": [
-      { "nome": "Lesão por AVC", "sintomas": ["Perda de metade do campo de visão", "Esbarrar em objetos de um lado", "Dificuldade para reconhecer o que vê"] },
+      { "nome": "Lesão por AVC", "sintomas": ["Perda de metade do campo de visão", "Esbarrar em objetos de um lado", "Dificuldade para reconhecer o que vê"], "bomSaber": ["É uma emergência"] },
       { "nome": "Aura visual da enxaqueca", "sintomas": ["Luzes em zigue-zague", "Pontos brilhantes ou manchas na visão"], "bomSaber": ["Dura minutos e some sozinha"] }
     ],
     "revisado": false
@@ -88,7 +88,7 @@
     "funcao": "É a estação de passagem de quase todas as sensações antes de chegarem ao córtex.",
     "oQueFaz": "Fica no centro do cérebro, um de cada lado. Tato, dor, visão e audição fazem escala nele. Também participa do estado de alerta e do sono.",
     "problemas": [
-      { "nome": "AVC do tálamo", "sintomas": ["Perda de sensibilidade em um lado do corpo", "Dor ou queimação persistente nesse lado", "Sonolência e confusão"] }
+      { "nome": "AVC do tálamo", "sintomas": ["Perda de sensibilidade em um lado do corpo", "Dor ou queimação persistente nesse lado", "Sonolência e confusão"], "bomSaber": ["É uma emergência"] }
     ],
     "revisado": false
   },
@@ -133,7 +133,7 @@
     "funcao": "Liga o cérebro ao cerebelo e abriga núcleos de nervos do rosto, da audição e do equilíbrio.",
     "oQueFaz": "É a parte do meio do tronco encefálico, saliente para a frente. Por ela passam as vias que descem para os movimentos e as que sobem com as sensações.",
     "problemas": [
-      { "nome": "AVC na ponte", "sintomas": ["Fraqueza nos dois lados do corpo", "Visão dupla", "Dificuldade para falar e engolir"] }
+      { "nome": "AVC na ponte", "sintomas": ["Fraqueza nos dois lados do corpo", "Visão dupla", "Dificuldade para falar e engolir"], "bomSaber": ["É uma emergência"] }
     ],
     "revisado": false
   },
@@ -142,7 +142,7 @@
     "funcao": "Controla funções automáticas vitais, como a respiração, os batimentos do coração e a pressão.",
     "oQueFaz": "É a parte de baixo do tronco encefálico e continua com a medula espinhal. Também comanda os reflexos de engolir, tossir e vomitar. Nele, a maior parte das vias do movimento cruza para o outro lado.",
     "problemas": [
-      { "nome": "AVC do bulbo", "sintomas": ["Tontura forte e desequilíbrio", "Dificuldade para engolir e rouquidão", "Perda de sensibilidade em um lado do rosto e no lado oposto do corpo"] }
+      { "nome": "AVC do bulbo", "sintomas": ["Tontura forte e desequilíbrio", "Dificuldade para engolir e rouquidão", "Perda de sensibilidade em um lado do rosto e no lado oposto do corpo"], "bomSaber": ["É uma emergência"] }
     ],
     "revisado": false
   },
@@ -170,7 +170,7 @@
     "funcao": "São as três membranas que envolvem e protegem o cérebro e a medula espinhal.",
     "oQueFaz": "De fora para dentro: a dura-máter, grossa e resistente; a aracnoide, fina como teia; e a pia-máter, colada ao tecido nervoso. Entre as duas últimas circula o líquido que amortece impactos.",
     "problemas": [
-      { "nome": "Meningite", "sintomas": ["Febre alta e dor de cabeça forte", "Nuca dura", "Vômitos e incômodo com a luz"] }
+      { "nome": "Meningite", "sintomas": ["Febre alta e dor de cabeça forte", "Nuca dura", "Vômitos e incômodo com a luz"], "bomSaber": ["É uma emergência"] }
     ],
     "revisado": false
   },
@@ -179,7 +179,7 @@
     "funcao": "É a membrana mais externa e resistente que protege o cérebro e a medula.",
     "oQueFaz": "Forra o crânio por dentro e forma dobras que separam partes do cérebro, como a foice, entre os dois hemisférios. Dentro dela correm os canais que recolhem o sangue do cérebro.",
     "problemas": [
-      { "nome": "Hematoma subdural (sangue sob a dura-máter depois de uma pancada)", "sintomas": ["Dor de cabeça que piora", "Sonolência e confusão", "Fraqueza de um lado do corpo"] }
+      { "nome": "Hematoma subdural (sangue sob a dura-máter depois de uma pancada)", "sintomas": ["Dor de cabeça que piora", "Sonolência e confusão", "Fraqueza de um lado do corpo"], "bomSaber": ["É uma emergência"] }
     ],
     "revisado": false
   },
@@ -262,7 +262,7 @@
     "funcao": "É o feixe de raízes nervosas que desce dentro da coluna depois que a medula termina.",
     "oQueFaz": "A medula acaba na altura das primeiras vértebras lombares. Daí para baixo, as raízes dos nervos das pernas, da bexiga e do intestino seguem juntas, lembrando um rabo de cavalo.",
     "problemas": [
-      { "nome": "Síndrome da cauda equina (compressão das raízes)", "sintomas": ["Dormência entre as pernas e nas nádegas", "Dificuldade para urinar ou perda de urina e fezes", "Fraqueza nas duas pernas"] }
+      { "nome": "Síndrome da cauda equina (compressão das raízes)", "sintomas": ["Dormência entre as pernas e nas nádegas", "Dificuldade para urinar ou perda de urina e fezes", "Fraqueza nas duas pernas"], "bomSaber": ["É uma emergência"] }
     ],
     "revisado": false
   },

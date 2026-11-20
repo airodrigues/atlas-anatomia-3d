@@ -101,6 +101,8 @@ test('créditos citam os modelos e a Wikipédia', async ({ page }) => {
   await open(page);
   await page.getByRole('button', { name: 'Créditos' }).click();
   const dialog = page.getByTestId('creditos');
+  await expect(dialog).toContainText('HRA 3D Reference Object Library');
+  await expect(dialog).toContainText('CC BY 4.0');
   for (const name of ['BodyParts3D', 'Z-Anatomy', 'Wikipédia', 'CC BY-SA']) await expect(dialog).toContainText(name);
   await dialog.getByRole('button', { name: 'Fechar' }).click();
   await expect(dialog).toHaveCount(0);
@@ -282,5 +284,21 @@ test('o cartão cabe na tela mesmo perto da borda de baixo, com nome longo e "bo
     const box = (await card.boundingBox())!;
     expect(box.y + box.height).toBeLessThanOrEqual(height - 30); // inteiro, e acima da faixa do rodapé
     expect(box.y).toBeGreaterThanOrEqual(0);
+  }
+});
+
+test('alerta de emergência aparece nas condições urgentes, no cartão e no painel', async ({ page }) => {
+  await open(page);
+  const panel = page.getByTestId('detail-panel');
+  for (const [id, problema] of [['meninges', 'Meningite'], ['retina-l', 'Descolamento de retina'], ['femoral-vein-l', 'Trombose venosa profunda'], ['cerebrum', 'AVC']] as const) {
+    await atlas(page, `(a.home(), a.focus('${id}'))`);
+    await expect(panel.getByTestId('problema').filter({ hasText: problema }).first().getByTestId('bom-saber')).toContainText('É uma emergência');
+  }
+  // no cartão: o cérebro mostra o alerta do primeiro problema quando ele é o AVC
+  const first = await atlas<any>(page, `a.info('cerebrum').own.problemas[0]`);
+  const [x, y, piece] = await pointWhere(page, 'cerebrum', `a.info(id).landmark === 'cerebrum'`, 0.5).catch(() => [0, 0, ''] as [number, number, string]);
+  if (piece && /AVC/.test(first.nome)) {
+    await moveTo(page, x, y, piece);
+    await expect(page.getByTestId('info-card').getByTestId('bom-saber')).toContainText('É uma emergência');
   }
 });

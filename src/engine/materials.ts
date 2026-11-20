@@ -28,6 +28,11 @@ export interface MaterialNodes {
   focusTexture: THREE.DataTexture;
   /** 1 quando há foco (o que está fora dele escurece), 0 sem foco. */
   focusK: UniformFloat & object;
+  /**
+   * Janela de corte: o que está fora do foco, entre `eye` (a câmera) e `center` e a menos de `radius` do eixo,
+   * não é desenhado. `eye` é um uniforme à parte para a passada de sombra (outra câmera) cortar igual.
+   */
+  cut: { eye: object; center: object; radius: UniformFloat & object };
 }
 
 /** Altura do relevo procedural (≈ −1…1), em espaço de mundo: não depende de UV. `scale` em ciclos por metro. */
@@ -77,13 +82,17 @@ export class MaterialFactory {
 
   constructor(private readonly nodes: MaterialNodes) {}
 
-  get(layer: Layer, tissue: Tissue): THREE.MeshPhysicalNodeMaterial {
-    const key = `${layer}|${tissue}`;
+  /**
+   * `cut`: a versão com a janela de corte. É um material à parte porque o descarte por pixel encarece todos os quadros:
+   * a versão comum não o tem, e trocar de versão não recompila nada depois da primeira vez.
+   */
+  get(layer: Layer, tissue: Tissue, cut = false): THREE.MeshPhysicalNodeMaterial {
+    const key = `${layer}|${tissue}${cut ? '|cut' : ''}`;
     let mat = this.cache.get(key);
     if (!mat) {
       mat = new THREE.MeshPhysicalNodeMaterial();
       mat.name = key;
-      this.configure(mat, layer, tissue);
+      this.configure(mat, layer, tissue, cut);
       this.cache.set(key, mat);
     }
     return mat;
@@ -119,9 +128,9 @@ export class MaterialFactory {
   /** Reconfigura os materiais existentes (todos, ou os que passam no filtro). */
   reconfigure(filter: (layer: Layer, tissue: Tissue) => boolean = () => true): void {
     for (const [key, mat] of this.cache) {
-      const [l, t] = key.split('|') as [Layer, Tissue];
+      const [l, t, variant] = key.split('|') as [Layer, Tissue, string | undefined];
       if (!filter(l, t)) continue;
-      this.configure(mat, l, t);
+      this.configure(mat, l, t, variant === 'cut');
       mat.needsUpdate = true;
     }
   }
@@ -152,7 +161,7 @@ export class MaterialFactory {
     return layer === 'skin' && tissue === 'skin' && !this.opacity.has(layer);
   }
 
-  private configure(mat: THREE.MeshPhysicalNodeMaterial, layer: Layer, tissue: Tissue): void {
+  private configure(mat: THREE.MeshPhysicalNodeMaterial, layer: Layer, tissue: Tissue, withCut = false): void {
     const U = this.nodes.theme;
     const P = TISSUE_PRESETS[tissue];
     const PU = this.uniformsFor(tissue);
@@ -181,6 +190,18 @@ export class MaterialFactory {
     const inFocus = textureLoad(this.nodes.focusTexture, cell).r;
     const outOfFocus = mix(float(1), float(OUT_OF_FOCUS), float(this.nodes.focusK as never).mul(inFocus.oneMinus()));
     const dimmed = mix(float(1), U.neighborDim, float(dim).mul(amount.oneMinus())).mul(outOfFocus);
+
+    // janela de corte: some o que está fora do foco e na frente da parte em foco
+    const cut = this.nodes.cut as unknown as { eye: ReturnType<typeof vec3>; center: ReturnType<typeof vec3>; radius: FloatNode };
+    const toFocus = cut.center.sub(cut.eye);
+    const depth = toFocus.length();
+    const axis = toFocus.div(depth.max(1e-6));
+    const rel = positionWorld.sub(cut.eye);
+    const along = rel.dot(axis);
+    const off = rel.sub(axis.mul(along)).length();
+    mat.maskNode = withCut
+      ? (cut.radius.lessThanEqual(0).or(inFocus.greaterThan(0.5)).or(along.greaterThanEqual(depth)).or(off.greaterThanEqual(cut.radius)) as never)
+      : null;
 
     // 0 de frente, 1 na silhueta
     const facing = normalView.dot(positionViewDirection).abs().clamp(0, 1);

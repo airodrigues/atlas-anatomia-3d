@@ -15,7 +15,7 @@
     "oQueFaz": "As coronárias nascem no começo da aorta e contornam o coração. Como o coração trabalha sem parar, depende delas o tempo todo.",
     "problemas": [
       { "nome": "Doença coronariana (placas de gordura)", "sintomas": ["Dor ou aperto no peito ao esforço (angina)", "Falta de ar", "Cansaço fácil"] },
-      { "nome": "Infarto (artéria entupida de repente)", "sintomas": ["Dor forte no peito que não passa", "Dor no braço, no queixo ou nas costas", "Suor frio e enjoo"], "bomSaber": ["É uma emergência"] }
+      { "nome": "Infarto (artéria entupida de repente)", "sintomas": ["Dor forte no peito que não passa", "Dor no braço, no queixo ou nas costas", "Suor frio e enjoo"], "bomSaber": ["É uma emergência", "Em mulheres pode vir sem dor forte no peito: cansaço, falta de ar, enjoo, dor nas costas"] }
     ],
     "revisado": false
   },
@@ -35,7 +35,7 @@
     "oQueFaz": "É uma veia larga e curta, no alto do tórax, que deságua no lado direito do coração.",
     "problemas": [
       { "nome": "Compressão da veia cava superior", "sintomas": ["Inchaço do rosto e do pescoço", "Veias saltadas no peito", "Falta de ar"] },
-      { "nome": "Trombose (coágulo), às vezes ligada a cateteres", "sintomas": ["Inchaço de um braço", "Dor", "Sensação de peso"] }
+      { "nome": "Trombose (coágulo), às vezes ligada a cateteres", "sintomas": ["Inchaço de um braço", "Dor", "Sensação de peso"], "bomSaber": ["É uma emergência"] }
     ],
     "revisado": false
   },
@@ -65,7 +65,7 @@
     "funcao": "Traz o sangue do cérebro, do rosto e do pescoço de volta em direção ao coração.",
     "oQueFaz": "Desce pelo pescoço ao lado da artéria carótida e se junta à veia do braço para formar as grandes veias do tórax.",
     "problemas": [
-      { "nome": "Trombose da jugular (coágulo)", "sintomas": ["Dor e inchaço no pescoço", "Febre em alguns casos"], "bomSaber": ["Às vezes ligada a cateter"] },
+      { "nome": "Trombose da jugular (coágulo)", "sintomas": ["Dor e inchaço no pescoço", "Febre em alguns casos"], "bomSaber": ["Às vezes ligada a cateter", "É uma emergência"] },
       { "nome": "Jugular saltada (sinal de pressão alta no lado direito do coração)", "sintomas": ["Veia do pescoço visível mesmo sentado", "Falta de ar", "Inchaço nas pernas"] }
     ],
     "revisado": false

@@ -46,7 +46,7 @@
     "oQueFaz": "São doze pares de ossos curvos presos à coluna. A maioria se liga ao esterno por cartilagem, formando uma grade flexível que sobe e desce ao respirar.",
     "problemas": [
       { "nome": "Fratura de costela", "sintomas": ["Dor forte ao respirar fundo ou tossir", "Dor ao toque no local", "Às vezes mancha roxa"] },
-      { "nome": "Costocondrite (inflamação da cartilagem)", "sintomas": ["Dor na frente do peito", "Piora ao apertar o local", "Piora ao respirar fundo"] }
+      { "nome": "Costocondrite (inflamação da cartilagem)", "sintomas": ["Dor na frente do peito", "Piora ao apertar o local", "Piora ao respirar fundo"], "bomSaber": ["Dor no peito com falta de ar ou suor frio é outro quadro e é uma emergência"] }
     ],
     "revisado": false
   },
@@ -56,7 +56,7 @@
     "oQueFaz": "É o osso chato no meio do peito. As clavículas e as cartilagens das costelas se prendem nele.",
     "problemas": [
       { "nome": "Fratura do esterno (pancada no peito)", "sintomas": ["Dor no meio do peito", "Piora ao respirar ou tossir", "Inchaço local"] },
-      { "nome": "Costocondrite", "sintomas": ["Dor ao lado do esterno", "Piora ao apertar", "Piora com movimento"] }
+      { "nome": "Costocondrite", "sintomas": ["Dor ao lado do esterno", "Piora ao apertar", "Piora com movimento"], "bomSaber": ["Dor no peito com falta de ar ou suor frio é outro quadro e é uma emergência"] }
     ],
     "revisado": false
   },
