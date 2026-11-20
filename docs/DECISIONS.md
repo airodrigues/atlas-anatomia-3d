@@ -249,5 +249,11 @@ Toda chave decidida · chave desconhecida, repetida ou que já tem ficha · term
 - Alguns itens na lista de sintomas continuam sendo avisos ("Costuma não dar sintomas", "Melhora sozinha em alguns dias"); a decisão de separá-los num campo próprio segue com o dono.
 - A pele continua quase toda na ficha genérica (regiões do corpo não têm doença própria que valha uma ficha).
 
+### Abrir a ficha de onde a peça herda
+- Uma peça que herda de uma ficha de conjunto e não pertence a nenhuma parte reconhecível (o sóleo, um ligamento da mão) abria como "Corpo › peça", sem caminho para o conjunto: o texto completo de cerca de 50 fichas ficava inalcançável pelo mouse. No painel, **"Esta peça está relacionada a: X" virou um botão** que entra na estrutura dona da ficha (o ancestral; na regra de órgão e nas áreas de fixação, a estrutura com essa ficha, do mesmo lado quando há).
+- Rótulos: "Um problema comum (músculos da frente da coxa)" — sem o parêntese de apoio e sem forçar minúsculas em nomes próprios ("polígono de Willis"). O nome técnico do dicionário não aparece quando só repetiria o nome ("Osso frontal" sob "Osso frontal (testa)").
+- `npm run alvos` compara os alvos do mouse com o retrato; `npm run alvos -- gravar` regrava (só em mudança deliberada).
+
 ### Números (Edge, WebGPU)
-- Testes: 163 de lógica/pipeline, 53 de navegador, build (página 59,5 kB + motor 1,0 MB). Desempenho sem mudança (só dados).
+- Testes: 166 de lógica/pipeline, 54 de navegador, build (página 59,6 kB + motor 1,0 MB). Desempenho sem mudança (só dados e texto).
+- Numa das rodadas completas dois testes de navegador falharam (destaque da parte inteira; varredura na coxa); passaram isolados e na rodada completa seguinte. A máquina estava dividida com outra sessão; trato como instabilidade de tempo, não confirmada como tal.

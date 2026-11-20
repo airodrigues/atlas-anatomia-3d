@@ -55,7 +55,8 @@ export class ContentIndex {
     const own = ownKey ? (this.json.entries[ownKey] ?? null) : null;
     const key = this.baseKeyOf(id);
     const dict = key ? this.json.names?.[key] : undefined;
-    const tecnico = own ? (own.nomeTecnico ?? (dict && dict.toLowerCase() !== own.nome.toLowerCase() ? dict : null)) : null;
+    // o nome do dicionário só aparece se acrescentar algo: "Apêndice vermiforme" sob "Apêndice", mas não "Osso frontal" sob "Osso frontal (testa)"
+    const tecnico = own ? (own.nomeTecnico ?? (dict && !own.nome.toLowerCase().includes(dict.toLowerCase()) ? dict : null)) : null;
     return {
       own,
       tecnico,
@@ -68,6 +69,22 @@ export class ContentIndex {
 
   landmarkOf(id: string): string | null {
     return this.json.ids[id]?.[3] ?? null;
+  }
+
+  private owners: Map<string, string[]> | null = null;
+
+  /** Estruturas que têm a ficha `key` como própria (para abrir a ficha de onde uma peça herda o conteúdo). */
+  ownersOf(key: string): string[] {
+    if (!this.owners) {
+      this.owners = new Map();
+      for (const [id, row] of Object.entries(this.json.ids)) {
+        if (!row[0]) continue;
+        const list = this.owners.get(row[0]);
+        if (list) list.push(id);
+        else this.owners.set(row[0], [id]);
+      }
+    }
+    return this.owners.get(key) ?? [];
   }
 
   /**

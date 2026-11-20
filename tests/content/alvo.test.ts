@@ -108,7 +108,7 @@ test.skipIf(!existsSync(STRUCTURES))('dados reais: os alvos do mouse só mudam d
     const l = r.get(s.id)!.landmark;
     if (l) now[l] = (now[l] ?? 0) + 1;
   }
-  // parte reconhecível → nº de estruturas que apontam para ela; regrave com `npx tsx build/tmp/alvos-snapshot.ts gravar`
+  // parte reconhecível → nº de estruturas que apontam para ela; regrave com `npm run alvos -- gravar`
   const expected = JSON.parse(readFileSync(join(ROOT, 'tests', 'content', 'alvos.json'), 'utf8'));
   expect(now).toEqual(expected);
 });

@@ -57,6 +57,8 @@ export interface Engine {
   highlight(ids: string[]): void;
   /** Conteúdo de uma estrutura: ficha própria, ficha herdada e parte reconhecível. */
   info(id: string): Info;
+  /** Estrutura dona da ficha de que esta peça herda o conteúdo (para abrir essa ficha); `null` se herda da reserva da camada. */
+  relatedOwner(id: string): string | null;
   /** Nome a exibir, de onde ele vem e o nome técnico em inglês da fonte. */
   nameOf(id: string): { text: string; origem: NameOrigin; side: 'l' | 'r' | null; tecnico: string };
   /** Subpartes diretas (sem áreas de fixação). */
@@ -585,6 +587,16 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     highlight: (ids) => highlight.setTarget(ids.flatMap((id) => registry.meshGidsOf(id))),
     stats,
     info: (id) => content.info(id),
+    relatedOwner: (id) => {
+      const info = content.info(id);
+      const key = info.inherited?.key;
+      if (!key || key.startsWith('@')) return null;
+      // primeiro o ancestral que tem a ficha; senão (regra de órgão, área de fixação) a estrutura com essa ficha, de preferência do mesmo lado
+      for (let p = registry.byId(id)?.parent; p; p = registry.byId(p)?.parent) if (content.info(p).own?.key === key) return p;
+      const owners = content.ownersOf(key);
+      const side = registry.byId(id)?.side ?? null;
+      return owners.find((o) => registry.byId(o)?.side === side) ?? owners[0] ?? null;
+    },
     nameOf: (id) => {
       const s = registry.byId(id);
       const tecnico = s?.display ?? id;

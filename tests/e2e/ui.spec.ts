@@ -204,3 +204,31 @@ test('parte interna com ficha: fora do foco acende o órgão inteiro; dentro del
   await expect(panel.locator('h2')).toHaveText('Apêndice');
   await expect(panel.getByTestId('nome-tecnico')).toHaveText('Apêndice vermiforme');
 });
+
+test('peça que herda de uma ficha de conjunto: o painel diz de onde vem e abre essa ficha', async ({ page }) => {
+  const logs = watchConsole(page);
+  await open(page);
+  await atlas(page, `a.focus('soleus-muscle-l')`);
+  const panel = page.getByTestId('detail-panel');
+  await expect(panel.locator('h2')).toHaveText('Músculo sóleo (lado esquerdo)');
+  // rótulo legível: sem o parêntese de apoio e sem minúsculas forçadas
+  await expect(panel).toContainText('Problemas comuns (músculos da panturrilha)');
+  const related = panel.getByTestId('relacionado');
+  await expect(related).toHaveText('Músculos da panturrilha');
+  await related.click();
+  // a ficha do conjunto abre inteira, com o texto que só ela tem
+  await expect(panel.locator('h2')).toHaveText('Músculos da panturrilha');
+  await expect(panel).toContainText('tendão de Aquiles');
+  expect(await panel.getByTestId('subparte').count()).toBeGreaterThan(0);
+  expect((await atlas<string[]>(page, 'a.focusPath')).length).toBe(1);
+
+  // regra de órgão: a artéria hepática leva ao fígado
+  await atlas(page, `(a.home(), a.focus('common-hepatic-artery'))`);
+  await panel.getByTestId('relacionado').click();
+  await expect(panel.locator('h2')).toHaveText('Fígado');
+  // reserva da camada não tem dono para abrir
+  await atlas(page, `(a.home(), a.focus('hyoid-bone'))`);
+  await expect(panel).toContainText('Esta peça está relacionada a');
+  await expect(panel.getByTestId('relacionado')).toHaveCount(0);
+  expect(logs).toEqual([]);
+});

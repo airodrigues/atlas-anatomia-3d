@@ -51,3 +51,44 @@ test('lado: sufixo neutro, e nada de sufixo quando o nome já diz o lado', () =>
   expect(withSide('Artéria testicular direita', 'r')).toBe('Artéria testicular direita');
   expect(withSide('Lobo superior do pulmão esquerdo', 'l')).toBe('Lobo superior do pulmão esquerdo');
 });
+
+import { inlineName } from '../../src/ui/names.ts';
+
+test('nome técnico: o do dicionário aparece sob o nome popular, mas não quando só repetiria o que o nome já diz', () => {
+  const j: ContentJson = {
+    entries: { a: entry('a', 'Apêndice'), b: entry('b', 'Osso frontal (testa)'), c: entry('c', 'Colédoco'), d: { ...entry('d', 'Coração'), nomeTecnico: 'Cor' } },
+    ids: { a: ['a', 'a', 'propria', null], b: ['b', 'b', 'propria', null], c: ['c', 'c', 'propria', null], d: ['d', 'd', 'propria', null] },
+    descriptions: {},
+    names: { a: 'Apêndice vermiforme', b: 'Osso frontal', c: 'Colédoco', d: 'Coração' },
+  };
+  const ix = new ContentIndex(j, (id) => id);
+  expect(ix.info('a').tecnico).toBe('Apêndice vermiforme'); // acrescenta informação
+  expect(ix.info('b').tecnico).toBeNull(); // "Osso frontal" já está dentro de "Osso frontal (testa)"
+  expect(ix.info('c').tecnico).toBeNull(); // igual
+  expect(ix.info('d').tecnico).toBe('Cor'); // o da ficha tem prioridade
+});
+
+test('de onde vem o conteúdo herdado: estruturas que têm a ficha, para poder abri-la', () => {
+  const j: ContentJson = {
+    entries: { calf: entry('calf', 'Músculos da panturrilha'), liver: entry('liver', 'Fígado') },
+    ids: {
+      'calf-g': ['calf', 'calf', 'propria', null],
+      'soleus-l': [null, 'calf', 'ancestral', null],
+      liver: ['liver', 'liver', 'propria', 'liver'],
+      'hepatic-artery': [null, 'liver', 'orgao', null],
+    },
+    descriptions: {},
+  };
+  const ix = new ContentIndex(j, (id) => id);
+  expect(ix.ownersOf('calf')).toEqual(['calf-g']);
+  expect(ix.ownersOf('liver')).toEqual(['liver']);
+  expect(ix.ownersOf('nada')).toEqual([]);
+});
+
+test('nome no meio da frase: minúscula só na inicial e sem o parêntese de apoio', () => {
+  expect(inlineName('Músculos da frente da coxa (quadríceps)')).toBe('músculos da frente da coxa');
+  expect(inlineName('Polígono de Willis (círculo arterial do cérebro)')).toBe('polígono de Willis');
+  expect(inlineName('Tendão de Aquiles')).toBe('tendão de Aquiles');
+  expect(inlineName('Fígado')).toBe('fígado');
+  expect(inlineName('Íris')).toBe('íris');
+});

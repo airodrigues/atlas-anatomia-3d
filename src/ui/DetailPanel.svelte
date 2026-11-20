@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import type { Engine } from '../engine/engine';
-  import { AVISO, displayName, ROTULO_INGLES, TAG_INGLES } from './names';
+  import { AVISO, displayName, inlineName, ROTULO_INGLES, TAG_INGLES } from './names';
 
   // Painel do foco: conteúdo completo da estrutura em que o usuário entrou.
   let { engine }: { engine: Engine } = $props();
@@ -42,12 +42,17 @@
         </section>
       {/if}
       {#if info.inherited}
-        <p>Esta peça está relacionada a: <strong>{info.inherited.nome}</strong>. {info.inherited.funcao}</p>
+        {@const owner = engine.relatedOwner(id)}
+        <p>
+          Esta peça está relacionada a:
+          {#if owner}<button type="button" class="related" data-testid="relacionado" title="Abrir a ficha" onclick={() => engine.focus(owner)}>{info.inherited.nome}</button>{:else}<strong>{info.inherited.nome}</strong>{/if}.
+          {info.inherited.funcao}
+        </p>
       {/if}
     {/if}
 
     {#if entry}
-      <h3>Problemas comuns{info.own ? '' : ` (${entry.nome.toLowerCase()})`}</h3>
+      <h3>Problemas comuns{info.own ? '' : ` (${inlineName(entry.nome)})`}</h3>
       {#each entry.problemas as p (p.nome)}
         <div class="problem" data-testid="problema">
           <strong>{p.nome}</strong>
@@ -169,5 +174,11 @@
   }
   button:hover {
     border-color: var(--destaque);
+  }
+  .related {
+    font-size: inherit;
+    font-weight: 600;
+    color: var(--destaque);
+    padding: 0 6px;
   }
 </style>

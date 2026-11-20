@@ -4,7 +4,7 @@
   import type { Info } from '../engine/content-index';
   import type { Structure } from '../../tools/pipeline/types';
   import { LAYER_LABELS } from '../engine/tissue-colors';
-  import { displayName, ROTULO_INGLES, TAG_INGLES } from './names';
+  import { displayName, inlineName, ROTULO_INGLES, TAG_INGLES } from './names';
 
   // Cartão do hover: nome, para que serve e um problema comum. Nunca mostra texto automático.
   let { engine }: { engine: Engine } = $props();
@@ -53,7 +53,7 @@
       {/if}
     {/if}
     {#if entry && entry.problemas[0]}
-      <p class="label">Um problema comum{info.own ? '' : ` (${entry.nome.toLowerCase()})`}</p>
+      <p class="label">Um problema comum{info.own ? '' : ` (${inlineName(entry.nome)})`}</p>
       <p class="problem">{entry.problemas[0].nome}</p>
       <ul>
         {#each entry.problemas[0].sintomas as s (s)}<li data-testid="sintoma">{s}</li>{/each}

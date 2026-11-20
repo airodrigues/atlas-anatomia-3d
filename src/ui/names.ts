@@ -9,6 +9,12 @@ export function withSide(text: string, side: 'l' | 'r' | null): string {
   return text + SIDE[side];
 }
 
+/** Nome de ficha para usar no meio de uma frase: sem o parêntese de apoio e com minúscula só na inicial. */
+export function inlineName(nome: string): string {
+  const base = nome.replace(/\s*\([^)]*\)\s*$/, '');
+  return base.charAt(0).toLowerCase() + base.slice(1);
+}
+
 export interface DisplayName {
   text: string;
   /** Sem nome em português: mostra o nome técnico em inglês, marcado. */
