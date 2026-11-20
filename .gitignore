@@ -1,0 +1,10 @@
+node_modules/
+vendor/
+build/
+public/models/
+public/data/
+dist/
+test-results/
+playwright-report/
+.superpowers/
+assets-report.md
