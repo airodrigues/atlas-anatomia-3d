@@ -18,3 +18,30 @@ Formato: data · decisão · motivo.
 ## 2026-11-19 — Plano 1
 - `svelte-check` 4.7 no Windows não resolve `.svelte` importado de `.ts` (drive em minúscula); contornado com `src/svelte-shims.d.ts`.
 - TypeScript fixado em ~5.9 (compatibilidade com svelte-check; o TS 7 nativo ainda não é suportado).
+
+### Exportação Blender (Task 4) — números reais
+| Sistema | Estruturas | Grupos | Rótulos removidos | Triângulos | GLB bruto |
+|---|---|---|---|---|---|
+| skeletal | 982 | 31 | 966 | 1.633.483 | 26,2 MB |
+| muscular | 683 | 95 | 0 | 2.323.575 | 41,5 MB |
+| cardiovascular | 676 | 27 | 38 | 1.575.424 | 26,1 MB |
+| nervous | 582 | 81 | 120 | 2.406.786 | 39,7 MB |
+| joints | 413 | 62 | 0 | 358.055 | 6,7 MB |
+| regions | 256 | 34 | 42 | 135.204 | 3,0 MB |
+| lymphoid | 164 | 44 | 56 | 127.850 | 1,9 MB |
+| visceral | 118 | 31 | 178 | 704.555 | 12,7 MB |
+| references | 47 | 2 | 0 | 7.958 | 0,2 MB |
+| **Total** | **3.921** | | | **9.272.890** | 158 MB |
+
+- Total 3.921 vs 3.933 esperado (−0,3%, dentro de ±1%).
+- Alinhamento: todos os sistemas em Y 0–1,75 m e X ±0,34 m (visceral 0,73–1,62 m, coerente com tronco). Corpo com ~1,75 m.
+
+### Grupos que decidem camada/tecido (Task 4, Passo 6)
+- cardiovascular: `Heart.g` → coração; `Venous system.g` → veias (inclui `Cardiac veins.g`, `Pulmonary veins.g`); `Arterial system.g` → artérias (inclui `Arteries of heart.g` — coronárias são artéria, não coração).
+- nervous: `Central nervous system.g` (`Brain.g`, `Spinal cord.g`, `Meninges.g`) → camada encéfalo; `Peripheral nervous system.g` → nervos; `Sense organs.g` (`Eye.g`, `Ear.g`) → camada órgãos (olho/orelha).
+- visceral: `Liver` é MESH com os 8 segmentos como filhos; `Lungs.g`, `Bronchi.g`, `Digestive canal.g`, `Salivary glands.g`, `Endocrine glands.g`, `Urinary system.g` (`Kidney.l/.r`).
+- regions: `Hairs.g` → cabelo/pelos.
+- skeletal: `Teeth.g` → dente; `Laryngeal cartilages.g`, `Nasal cartilages.g`, `Costal cartilages.g` → cartilagem.
+- muscular: `Fasciae.g` → fáscia; `Bursae of * limb.g` e `Tendon sheaths of * limb.g` → bainha/bursa (tecido joint-capsule / tendon).
+- lymphoid: `Spleen` → baço (camada linfático).
+- Armadilhas confirmadas: "Sinus of frontal bone" (osso, não veia); "Intrarenal arteries of left kidney" (artéria, não rim); "Circumflex artery of heart" (artéria).
