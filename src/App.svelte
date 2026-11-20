@@ -117,7 +117,7 @@
   function replayIntro(): void {
     if (!engine || intro) return;
     engine.snapHome();
-    engine.setRendering(false);
+    // quem pausa o atlas é a própria abertura, depois de conferir que ele está preparado (como na primeira visita)
     startIntro('completa', Promise.resolve(engine), engine.body);
   }
 

@@ -1,7 +1,8 @@
 // Mede a abertura dentro do atlas de verdade: tempo de pré-tela, fluidez por ato e travadas na entrega.
-// Uso: node tools/intro/medir-atlas.cjs [largura] [altura] [modo]   (servidor do atlas no ar na porta 5175)
+// Uso: node tools/intro/medir-atlas.cjs [largura] [altura] [modo]   (servidor do atlas no ar na porta 5173, ou na de ATLAS_PORT)
 //   modo: completa (padrão) ou curta. O cache do navegador começa vazio (perfil novo a cada execução).
 const { chromium } = require('@playwright/test');
+const ORIGEM = `http://localhost:${process.env.ATLAS_PORT ?? 5173}`;
 
 (async () => {
   const [w = '2560', h = '1440', modo = 'completa'] = process.argv.slice(2);
@@ -25,7 +26,7 @@ const { chromium } = require('@playwright/test');
     requestAnimationFrame(passo);
   }, modo);
   const t0 = Date.now();
-  await page.goto('http://localhost:5175/');
+  await page.goto(`${ORIGEM}/`);
   await page.waitForFunction(() => window.__intro && window.__intro.state() !== 'pre-tela', null, { timeout: 120000 });
   const preTela = Date.now() - t0;
   const porAto = new Map();

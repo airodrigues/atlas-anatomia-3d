@@ -1,11 +1,12 @@
 // Gera uma tira de capturas da abertura (Edge, WebGPU) para conferir o visual de cada ato.
-// Uso: node tools/intro/capturas.cjs <saida.png> <t1> <t2> ...   (servidor no ar na porta 5175)
-//   variáveis: URL_BASE (padrão http://localhost:5175/src/intro/dev/) · CONSULTA (ex.: "webgl")
+// Uso: node tools/intro/capturas.cjs <saida.png> <t1> <t2> ...   (servidor no ar na porta 5173, ou na de ATLAS_PORT)
+//   variáveis: URL_BASE (padrão: /src/intro/dev/ no servidor do atlas) · CONSULTA (ex.: "webgl")
 const { chromium } = require('@playwright/test');
+const ORIGEM = `http://localhost:${process.env.ATLAS_PORT ?? 5173}`;
 
 (async () => {
   const [out, ...tempos] = process.argv.slice(2);
-  const base = process.env.URL_BASE ?? 'http://localhost:5175/src/intro/dev/';
+  const base = process.env.URL_BASE ?? `${ORIGEM}/src/intro/dev/`;
   const browser = await chromium.launch({ channel: 'msedge', args: ['--enable-unsafe-webgpu', '--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=d3d11'] });
   const page = await browser.newPage({ viewport: { width: 1600, height: 900 } });
   const erros = [];

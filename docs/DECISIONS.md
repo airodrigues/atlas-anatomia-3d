@@ -383,7 +383,7 @@ Abertura do site: uma sequência de cerca de 70 s em partículas de luz, da nuve
 - **Ganchos novos do motor:** `whenLoaded()`, `warmUp()`, `setRendering(on)`/`rendering` e `snapHome()` (sai do foco e põe a câmera na vista inicial sem animação; `resetView()` continua sendo o voo animado do "Recentrar").
 - **Os testes de navegador começam com a abertura desligada** (`playwright.config.ts`). Teste que simula primeira visita precisa dizer o que há guardado; ver `tests/e2e/intro-atlas.spec.ts` e `aviso.spec.ts`.
 - **Depois de gerar os modelos de novo (`npm run assets`), rodar `npm run intro`**: a figura humana da abertura é derivada da pele do atlas. Os arquivos de `public/intro/` não são versionados.
-- A porta do servidor nos testes vem de `ATLAS_PORT` (padrão 5173).
+- A porta do servidor nos testes e nas ferramentas de `tools/intro/` vem de `ATLAS_PORT` (padrão 5173). A página de desenvolvimento da abertura continua em `/src/intro/dev/` (parâmetros no topo de `src/intro/dev/main.ts`).
 
 ### Medido (Edge, WebGPU, máquina do dono)
 - 2560 × 1440: 600 mil partículas do começo ao fim; 100% dos quadros da animação em até 16,7 ms; entrega sem engasgo (pior quadro 29 ms). 3840 × 2160: 300 mil partículas, 99,8%.

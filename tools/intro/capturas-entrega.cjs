@@ -1,7 +1,8 @@
 // Captura a entrega da abertura para o atlas de verdade: a figura humana, o clarão e o atlas aparecendo.
-// Uso: node tools/intro/capturas-entrega.cjs <saida.png> [consulta]   (servidor do atlas no ar na porta 5175)
+// Uso: node tools/intro/capturas-entrega.cjs <saida.png> [consulta]   (servidor do atlas no ar na porta 5173, ou na de ATLAS_PORT)
 //   consulta: parâmetros do endereço, ex.: "tema=escuro" ou "corpo=feminino"
 const { chromium } = require('@playwright/test');
+const ORIGEM = `http://localhost:${process.env.ATLAS_PORT ?? 5173}`;
 (async () => {
   const [out, consulta = ''] = process.argv.slice(2);
   const browser = await chromium.launch({ channel: 'msedge', args: ['--enable-unsafe-webgpu', '--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=d3d11'] });
@@ -12,7 +13,7 @@ const { chromium } = require('@playwright/test');
   page.on('console', (m) => m.type() === 'error' && erros.push(m.text()));
   page.on('pageerror', (e) => erros.push(e.message));
   const t0 = Date.now();
-  await page.goto(`http://localhost:5175/?abertura${consulta ? '&' + consulta : ''}`);
+  await page.goto(`${ORIGEM}/?abertura${consulta ? '&' + consulta : ''}`);
   await page.waitForFunction(() => window.__intro && window.__intro.state() === 'tocando', null, { timeout: 120000 });
   const preTela = Date.now() - t0;
   // salta para pouco antes do fim e deixa tocar

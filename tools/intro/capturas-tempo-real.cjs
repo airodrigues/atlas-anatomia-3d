@@ -1,11 +1,12 @@
 // Captura a abertura completa TOCANDO (sem seek), nos instantes de relógio pedidos, contados a partir do fim da pré-tela.
-// Uso: node tools/intro/capturas-tempo-real.cjs <saida.png> <t1> <t2> ...   (servidor no ar na porta 5175)
+// Uso: node tools/intro/capturas-tempo-real.cjs <saida.png> <t1> <t2> ...   (servidor no ar na porta 5173, ou na de ATLAS_PORT)
 const { chromium } = require('@playwright/test');
+const ORIGEM = `http://localhost:${process.env.ATLAS_PORT ?? 5173}`;
 (async () => {
   const [out, ...tempos] = process.argv.slice(2);
   const browser = await chromium.launch({ channel: 'msedge', args: ['--enable-unsafe-webgpu', '--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=d3d11'] });
   const page = await browser.newPage({ viewport: { width: 1600, height: 900 } });
-  await page.goto(process.env.URL_FLUXO ?? 'http://localhost:5175/src/intro/dev/?modo=completa&atlas=600');
+  await page.goto(process.env.URL_FLUXO ?? `${ORIGEM}/src/intro/dev/?modo=completa&atlas=600`);
   await page.waitForFunction(() => window.__intro && window.__intro.state() !== 'pre-tela', null, { timeout: 60000 });
   const quadros = [];
   for (const alvo of tempos.map(Number).sort((a, b) => a - b)) {

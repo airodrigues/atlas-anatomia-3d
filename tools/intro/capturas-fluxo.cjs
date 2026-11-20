@@ -1,11 +1,12 @@
 // Captura o fluxo da versão curta em tempo real: pré-tela, figura se formando, clarão e entrega.
-// Uso: node tools/intro/capturas-fluxo.cjs <saida.png>   (servidor no ar na porta 5175)
+// Uso: node tools/intro/capturas-fluxo.cjs <saida.png>   (servidor no ar na porta 5173, ou na de ATLAS_PORT)
 const { chromium } = require('@playwright/test');
+const ORIGEM = `http://localhost:${process.env.ATLAS_PORT ?? 5173}`;
 (async () => {
   const out = process.argv[2];
   const browser = await chromium.launch({ channel: 'msedge', args: ['--enable-unsafe-webgpu', '--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=d3d11'] });
   const page = await browser.newPage({ viewport: { width: 1600, height: 900 } });
-  await page.goto(process.env.URL_FLUXO ?? 'http://localhost:5175/src/intro/dev/?modo=curta&atlas=1500');
+  await page.goto(process.env.URL_FLUXO ?? `${ORIGEM}/src/intro/dev/?modo=curta&atlas=1500`);
   const estado = () => page.evaluate(() => (window.__intro ? window.__intro.state() : 'sem-gancho'));
   const quadros = [];
   const foto = async (nome) => quadros.push({ nome, png: (await page.screenshot()).toString('base64') });

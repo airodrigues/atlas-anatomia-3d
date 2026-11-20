@@ -2,7 +2,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
 const abrir = async (page: Page, consulta = '') => {
-  await page.goto('/src/intro/dev/' + consulta); // baseURL de playwright.intro.config.ts: porta 5175
+  await page.goto('/src/intro/dev/' + consulta); // página de desenvolvimento da abertura, servida pelo mesmo servidor do atlas
   await page.waitForFunction(() => (window as any).__intro?.ready, null, { timeout: 60_000 });
 };
 /** Fração de pixels claros (luminância > 40) num recorte central da tela. */

@@ -1,10 +1,11 @@
 // Mede a fluidez da abertura tocando do começo ao fim (Edge, 2560 × 1440) e resume por ato.
-// Uso: node tools/intro/medir.cjs   (servidor no ar na porta 5175)
+// Uso: node tools/intro/medir.cjs   (servidor no ar na porta 5173, ou na de ATLAS_PORT)
 //   variáveis: URL_MEDIR (endereço completo, sem "pausa") · CONSULTA (ex.: "webgl")
 const { chromium } = require('@playwright/test');
+const ORIGEM = `http://localhost:${process.env.ATLAS_PORT ?? 5173}`;
 
 (async () => {
-  const url = process.env.URL_MEDIR ?? `http://localhost:5175/src/intro/dev/${process.env.CONSULTA ? '?' + process.env.CONSULTA : ''}`;
+  const url = process.env.URL_MEDIR ?? `${ORIGEM}/src/intro/dev/${process.env.CONSULTA ? '?' + process.env.CONSULTA : ''}`;
   const browser = await chromium.launch({ channel: 'msedge', args: ['--enable-unsafe-webgpu', '--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=d3d11'] });
   const page = await browser.newPage({ viewport: { width: 2560, height: 1440 } });
   await page.goto(url);

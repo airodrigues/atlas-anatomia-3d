@@ -6,7 +6,7 @@ import { atlas, ready } from './helpers';
 const origem = `http://localhost:${process.env.ATLAS_PORT ?? '5173'}`;
 test.use({ storageState: { cookies: [], origins: [{ origin: origem, localStorage: [{ name: 'atlas.abertura', value: 'desligada' }] }] } });
 
-test('primeira visita: o aviso aparece antes de tudo, diz o essencial e some depois de "Entendi"', async ({ page }) => {
+test('primeira visita (com a abertura desligada): o aviso aparece, diz o essencial e some depois de "Entendi"', async ({ page }) => {
   await page.goto('/');
   const aviso = page.getByTestId('aviso-geral');
   await expect(aviso).toBeVisible();

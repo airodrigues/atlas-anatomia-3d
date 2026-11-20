@@ -20,4 +20,4 @@ As formas da nuvem, da estrela, do que sobra da explosão, do disco e da Terra s
 ## Pendências antes de uma publicação
 
 - Confirmar os termos de uso das imagens geradas (ChatGPT) e da música (Gemini) para uso em site público.
-- Decidir o texto do crédito da música, se ela ficar.
+- Decidir o texto do crédito da música, se ela ficar, e acrescentá-lo em `src/ui/Credits.svelte` (hoje a janela de créditos não cita a música, porque o arquivo não está no repositório).
