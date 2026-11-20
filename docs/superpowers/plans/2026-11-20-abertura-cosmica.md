@@ -67,7 +67,7 @@ Situações que o design não descreve e que vão acontecer com quem usa. Cada u
 
 # Fase 1 — isolada
 
-### Tarefa 0: Área de trabalho separada
+### Task 0: Área de trabalho separada
 
 **Arquivos:**
 - Criar: a área `D:\IA\projetos\Medicine-abertura` (ramo `abertura`), `playwright.intro.config.ts`
@@ -88,7 +88,7 @@ git add arte/abertura docs/superpowers/plans/2026-11-20-abertura-cosmica.md docs
 git commit -m "chore(abertura): área de trabalho, imagens das figuras, plano e design atualizado"
 ```
 
-### Tarefa 1: Provas técnicas do que o teste de aparência não provou
+### Task 1: Provas técnicas do que o teste de aparência não provou
 
 Mede, com o código descartável, as quatro dúvidas de §12.4 do design. Nenhum código do produto é escrito aqui. O teste descartável (`spike/abertura/`) continua na pasta do atlas, fora do git, com o servidor dele na porta 5174; só o arquivo de medições é escrito na área nova.
 
@@ -115,7 +115,7 @@ git add docs/abertura/MEDICOES.md
 git commit -m "docs(abertura): medições das provas técnicas (WebGL2, troca de forma, dois desenhistas)"
 ```
 
-### Tarefa 2: Linha do tempo e contador
+### Task 2: Linha do tempo e contador
 
 **Arquivos:**
 - Criar: `src/intro/timeline.ts`, `src/intro/counter-format.ts`
@@ -270,7 +270,7 @@ git add src/intro/timeline.ts src/intro/counter-format.ts tests/engine/intro
 git commit -m "feat(abertura): linha do tempo e contador de anos"
 ```
 
-### Tarefa 3: Modo da abertura
+### Task 3: Modo da abertura
 
 **Arquivos:**
 - Criar: `src/intro/intro-state.ts`
@@ -320,7 +320,7 @@ test('o lembrete não apaga o desligamento', () => {
 - [ ] **Etapa 4: Rodar e ver passar.**
 - [ ] **Etapa 5: Commit.** `git add src/intro/intro-state.ts tests/engine/intro/intro-state.test.ts` · `git commit -m "feat(abertura): modo completa, curta ou desligada"`
 
-### Tarefa 4: Conversão de imagem em pontos e formas por código
+### Task 4: Conversão de imagem em pontos e formas por código
 
 **Arquivos:**
 - Criar: `src/intro/random.ts`, `src/intro/sampling.ts`, `src/intro/shapes-procedural.ts`
@@ -462,7 +462,7 @@ test('remanescente é bem maior que a estrela; disco é achatado; terra separa c
 - [ ] **Etapa 4: Rodar e ver passar.** `npx vitest run tests/engine/intro` · `npm run check`
 - [ ] **Etapa 5: Commit.** `git add src/intro/random.ts src/intro/sampling.ts src/intro/shapes-procedural.ts tests/engine/intro` · `git commit -m "feat(abertura): conversão de imagem em pontos e formas por código"`
 
-### Tarefa 5: Arquivos leves e carregamento fora do fio principal
+### Task 5: Arquivos leves e carregamento fora do fio principal
 
 **Arquivos:**
 - Criar: `tools/intro/png.ts`, `tools/intro/build.ts`, `src/intro/shapes.worker.ts`, `src/intro/shape-store.ts`
@@ -560,7 +560,7 @@ git add tools/intro src/intro/shapes.worker.ts src/intro/shape-store.ts tests/en
 git commit -m "feat(abertura): arquivos leves das figuras e carregamento em worker"
 ```
 
-### Tarefa 6: Desenhista de partículas e página de desenvolvimento
+### Task 6: Desenhista de partículas e página de desenvolvimento
 
 **Arquivos:**
 - Criar: `src/intro/palette.ts`, `src/intro/looks.ts`, `src/intro/quality.ts`, `src/intro/particles.ts`, `src/intro/dev/index.html`, `src/intro/dev/main.ts`
@@ -757,7 +757,7 @@ test('a tela acompanha a mudança de tamanho da janela', async ({ page }) => {
 - [ ] **Etapa 5: Medir.** Tocar a sequência inteira a 2560 × 1440 e anotar média e pior quadro por ato em `docs/abertura/MEDICOES.md`. Esperado: dentro da meta de fluidez; se um ato estourar, baixar o preenchimento dele (menos gás, partículas menores) antes de seguir.
 - [ ] **Etapa 6: Commit.** `git add src/intro/palette.ts src/intro/looks.ts src/intro/quality.ts src/intro/particles.ts src/intro/dev tests/engine/intro tests/e2e/intro.spec.ts docs/abertura/MEDICOES.md` · `git commit -m "feat(abertura): desenhista de partículas e página de desenvolvimento"`
 
-### Tarefa 7: Explosão, Sol e Terra
+### Task 7: Explosão, Sol e Terra
 
 Os atos que o teste de aparência não tinha.
 
@@ -812,7 +812,7 @@ test('a explosão espalha a luz; a Terra nasce quente e termina azul', async ({ 
 - [ ] **Etapa 5: Olhar.** Capturar 20, 21, 23, 27, 31, 33, 36, 39, 42 e 43,5 s numa tira e conferir se ficou bonito. Ajustar até ficar; a tira vai para o dono na Tarefa 10.
 - [ ] **Etapa 6: Commit.** `git add src/intro tests/e2e/intro.spec.ts` · `git commit -m "feat(abertura): explosão, Sol e Terra"`
 
-### Tarefa 8: Escada da vida contínua e ato final
+### Task 8: Escada da vida contínua e ato final
 
 **Arquivos:**
 - Modificar: `src/intro/looks.ts`
@@ -866,7 +866,7 @@ test('ato final: figura humana em pé, no centro, com a cabeça perto do topo', 
 - [ ] **Etapa 5: Olhar.** Tira com 45, 46,8, 48,4, 50,6, 52, 54,2, 55,6, 57,8, 59,2, 61,4, 62,8 e 67 s.
 - [ ] **Etapa 6: Commit.** `git add src/intro/looks.ts tests/e2e/intro.spec.ts` · `git commit -m "feat(abertura): escada da vida contínua e figura humana final"`
 
-### Tarefa 9: Componente da abertura
+### Task 9: Componente da abertura
 
 **Arquivos:**
 - Criar: `src/intro/Intro.svelte`
@@ -981,7 +981,7 @@ test('abertura completa: textos do começo e contador no fim', async ({ page }) 
 - [ ] **Etapa 4: Rodar e ver passar** toda a `tests/e2e/intro.spec.ts`, `npx vitest run tests/engine/intro` e `npm run check`.
 - [ ] **Etapa 5: Commit.** `git add src/intro tests/e2e/intro.spec.ts` · `git commit -m "feat(abertura): componente com pré-tela, textos, Pular e entrega"`
 
-### Tarefa 10: Aprovação visual do dono (portão)
+### Task 10: Aprovação visual do dono (portão)
 
 **Arquivos:**
 - Criar: `docs/abertura/capturas/*.png`, `docs/abertura/abertura.webm`
@@ -1005,7 +1005,7 @@ Antes de começar, na área separada:
 3. Reler `src/App.svelte`, `src/engine/engine.ts`, `playwright.config.ts`, `package.json` e `.gitignore`: o outro chat pode tê-los mudado desde que este plano foi escrito.
 4. Na fase 2 os testes de navegador rodam contra a área separada. Em `playwright.config.ts` do ramo, a porta passa a vir de `process.env.ATLAS_PORT ?? 5173`, e os comandos desta fase usam `ATLAS_PORT=5175`.
 
-### Tarefa 11: Ganchos no motor do atlas
+### Task 11: Ganchos no motor do atlas
 
 **Arquivos:**
 - Modificar: `src/engine/engine.ts`, `src/App.svelte` (só a leitura de `?pausado`), `src/intro/looks.ts`, `playwright.config.ts` (porta por `ATLAS_PORT`)
@@ -1084,7 +1084,7 @@ Os ids `liver` e `body-of-sternum` são os usados em `tests/e2e/navigation.spec.
 - [ ] **Etapa 4: Rodar e ver passar** o arquivo novo **e a suíte inteira** (`npm run test:e2e`, `npm test`, `npm run check`). Esperado: nenhum teste antigo muda de resultado.
 - [ ] **Etapa 5: Commit.** `git add src/engine/engine.ts src/App.svelte src/intro/looks.ts playwright.config.ts tests/e2e/intro-atlas.spec.ts` · `git commit -m "feat(motor): pausa do desenho, aquecimento, sinal de carregado e vista inicial exportada"`
 
-### Tarefa 12: A abertura dentro do atlas
+### Task 12: A abertura dentro do atlas
 
 **Arquivos:**
 - Modificar: `src/App.svelte`, `playwright.config.ts`, `package.json`, `.gitignore`
@@ -1188,7 +1188,7 @@ git add src/App.svelte src/ui/ReplayIntro.svelte playwright.config.ts package.js
 git commit -m "feat(abertura): abertura no atlas, versão curta para quem volta e botão de rever"
 ```
 
-### Tarefa 13: Medições finais, registros e limpeza
+### Task 13: Medições finais, registros e limpeza
 
 **Arquivos:**
 - Modificar: `docs/DECISIONS.md`, `src/ui/Credits.svelte`, `docs/superpowers/specs/2026-11-20-abertura-cosmica-design.md`
