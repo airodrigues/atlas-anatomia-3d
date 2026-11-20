@@ -31,3 +31,18 @@ test('ligar "Músculos" carrega a camada sob demanda', async ({ page }) => {
   await page.getByLabel('Músculos').uncheck();
   expect(await atlas<number>(page, 'a.structureCount')).toBe(before + muscles);
 });
+
+test('o mouse atravessa a pele de vidro e acerta as estruturas', async ({ page }) => {
+  await page.goto('/');
+  await ready(page);
+  const pickId = (id: string) => atlas<string | null>(page, `a.pickAt(...a.screenOf('${id}'))`);
+  expect(await pickId('body-of-sternum')).toBe('body-of-sternum'); // através da pele do tórax
+  expect(await atlas(page, `a.pickAt(...a.screenOf('hairs-of-head', 0.93))`)).toBe('hairs-of-head'); // cabelo é opaco (topo da cabeça)
+  expect(await atlas(page, 'a.pickAt(40, 450)')).toBeNull(); // fundo
+  expect(await pickId('patella-l')).toBe('patella-l');
+  // com a pele opaca, quem responde é a pele
+  await atlas(page, `a.setLayerOpacity('skin', 1)`);
+  await page.waitForTimeout(300);
+  const skin = await pickId('body-of-sternum');
+  expect(await atlas(page, `a.layerOf('${skin}')`)).toBe('skin');
+});

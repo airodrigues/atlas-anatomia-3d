@@ -5,6 +5,8 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { ALL_LAYERS, type Layer, type Manifest, type Structure } from '../../tools/pipeline/types.ts';
 import { BatchStore } from './batches.ts';
+import { decodeGid } from './ids.ts';
+import { Picker } from './picking.ts';
 import { LayerState } from './layers.ts';
 import { ChunkLoader, type LayerProgress } from './loader.ts';
 import { MaterialFactory, STATE_WIDTH } from './materials.ts';
@@ -20,6 +22,10 @@ export interface Engine {
   layerProgress(layer: Layer): LayerProgress;
   /** Avisa quando o progresso de carga muda. Devolve a função para cancelar. */
   onProgress(cb: () => void): () => void;
+  /** Opacidade de uma camada (abaixo de 0,5 o mouse a atravessa). */
+  setLayerOpacity(layer: Layer, opacity: number): void;
+  /** Avisa quando a estrutura sob o cursor muda (null = nenhuma). */
+  onHover(cb: (s: Structure | null) => void): () => void;
   dispose(): void;
 }
 
@@ -29,7 +35,15 @@ export interface AtlasTestHook {
   loadedChunks: number;
   totalChunks: number;
   errors: string[];
+  /** id da estrutura em hover, ou null. */
+  hovered: string | null;
   whenIdle(): Promise<void>;
+  /** Detecta em coordenadas CSS da janela (espera o próximo quadro). */
+  pickAt(cssX: number, cssY: number): Promise<string | null>;
+  /** Projeção em CSS de um ponto da bbox da estrutura (fy: 0 = base, 1 = topo). */
+  screenOf(id: string, fy?: number): [number, number];
+  layerOf(id: string): Layer | null;
+  setLayerOpacity(layer: Layer, opacity: number): void;
 }
 
 declare global {
@@ -94,6 +108,45 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
   for (const layer of ALL_LAYERS) store.setLayerVisible(layer, layers.isOn(layer));
   layers.onChange((layer, on) => store.setLayerVisible(layer, on));
 
+  // ── Detecção sob o cursor ─────────────────────────────────────────────
+  const rt = ctx.scenePass.renderTarget as THREE.RenderTarget;
+  const readGid = async (px: number, py: number): Promise<number> => {
+    if (px < 0 || py < 0 || px >= rt.width || py >= rt.height) return 0;
+    const y = ctx.backend === 'webgl2' ? rt.height - 1 - py : py; // WebGL lê de baixo para cima
+    const d = (await renderer.readRenderTargetPixelsAsync(rt, px, y, 1, 1, rt.textures.indexOf(ctx.idTexture))) as ArrayLike<number>;
+    const k = d instanceof Uint8Array ? 1 : 255;
+    return decodeGid(d[0]! * k, d[1]! * k);
+  };
+  /** CSS da janela → pixel do alvo de id. */
+  const toTarget = (cssX: number, cssY: number): [number, number] => {
+    const r = canvas.getBoundingClientRect();
+    return [Math.floor(((cssX - r.left) / r.width) * rt.width), Math.floor(((cssY - r.top) / r.height) * rt.height)];
+  };
+
+  const picker = new Picker(readGid);
+  const hoverListeners = new Set<(s: Structure | null) => void>();
+  let hoveredGid = 0;
+  const setHovered = (gid: number) => {
+    const s = registry.get(gid);
+    const next = s && layers.isOn(s.layer) ? gid : 0;
+    if (next === hoveredGid) return;
+    hoveredGid = next;
+    for (const cb of [...hoverListeners]) cb(registry.get(next) ?? null);
+  };
+  picker.onResult(setHovered);
+
+  const onPointerMove = (e: PointerEvent) => {
+    if (e.buttons !== 0) return; // arrastando a câmera: não detecta
+    picker.request(...toTarget(e.clientX, e.clientY));
+  };
+  const onPointerLeave = () => picker.cancel();
+  canvas.addEventListener('pointermove', onPointerMove);
+  canvas.addEventListener('pointerleave', onPointerLeave);
+  canvas.addEventListener('pointerdown', onPointerLeave);
+
+  const nextFrame = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
+  const _v = new THREE.Vector3();
+
   const activeLayers = () => ALL_LAYERS.filter((l) => layers.isOn(l));
   const hook: AtlasTestHook = {
     backend: ctx.backend,
@@ -109,7 +162,23 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     get errors() {
       return ALL_LAYERS.map((l) => loader.progress(l).error).filter((e): e is string => !!e);
     },
+    get hovered() {
+      return registry.get(hoveredGid)?.id ?? null;
+    },
     whenIdle: () => loader.whenIdle(),
+    pickAt: async (cssX, cssY) => {
+      await nextFrame();
+      await nextFrame();
+      return registry.get(await readGid(...toTarget(cssX, cssY)))?.id ?? null;
+    },
+    screenOf: (id, fy = 0.5) => {
+      const b = registry.byId(id)!.bbox!;
+      _v.set((b[0][0] + b[1][0]) / 2, b[0][1] + (b[1][1] - b[0][1]) * fy, (b[0][2] + b[1][2]) / 2).project(camera);
+      const r = canvas.getBoundingClientRect();
+      return [r.left + (_v.x * 0.5 + 0.5) * r.width, r.top + (1 - (_v.y * 0.5 + 0.5)) * r.height];
+    },
+    layerOf: (id) => registry.byId(id)?.layer ?? null,
+    setLayerOpacity: (layer, opacity) => materials.setLayerOpacity(layer, opacity),
   };
   window.__atlas = hook;
   loader.start();
@@ -119,6 +188,7 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
   renderer.setAnimationLoop(() => {
     controls.update();
     ctx.render();
+    picker.update();
   });
 
   return {
@@ -128,7 +198,15 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     setLayer: (layer, on) => layers.set(layer, on),
     layerProgress: (layer) => loader.progress(layer),
     onProgress: (cb) => loader.onProgress(cb),
+    setLayerOpacity: (layer, opacity) => materials.setLayerOpacity(layer, opacity),
+    onHover: (cb) => {
+      hoverListeners.add(cb);
+      return () => hoverListeners.delete(cb);
+    },
     dispose: () => {
+      canvas.removeEventListener('pointermove', onPointerMove);
+      canvas.removeEventListener('pointerleave', onPointerLeave);
+      canvas.removeEventListener('pointerdown', onPointerLeave);
       renderer.setAnimationLoop(null);
       window.removeEventListener('resize', onResize);
       controls.dispose();
