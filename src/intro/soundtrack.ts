@@ -25,6 +25,24 @@ const FADE_IN = 0.6;
 /** Diferença tolerada entre a música e a animação antes de reposicionar (s). */
 const DRIFT = 0.35;
 
+/** Volume da música nos primeiros atos, antes da explosão (fração do volume cheio). */
+const QUIET = 0.5;
+
+/**
+ * Volume da trilha ao longo da abertura (0–1), para a música acompanhar a cena: entra aos poucos sobre a nuvem,
+ * fica contida enquanto a estrela vive, cresce até a explosão (20 s) e daí em diante vai cheia até o fim.
+ * O trecho da faixa foi cortado para o ápice dela cair na explosão e o acorde final no começo do clarão (68 s).
+ */
+export function trackGain(time: number): number {
+  const suave = (x: number): number => {
+    const k = Math.min(1, Math.max(0, x));
+    return k * k * (3 - 2 * k);
+  };
+  const entrada = suave(time / 3); // 0 → 3 s: sai do silêncio
+  const subida = suave((time - 16) / 4); // 16 → 20 s: cresce para a explosão
+  return entrada * (QUIET + (1 - QUIET) * subida);
+}
+
 export function createSoundtrack(url: string): Soundtrack {
   const audio = new Audio();
   audio.preload = 'metadata'; // quem não liga o som não baixa a música inteira
@@ -32,6 +50,7 @@ export function createSoundtrack(url: string): Soundtrack {
   let ended = false; // fadeOut() já foi chamado
   let level = 0; // 0–1: sobe ao ligar, desce ao desligar
   let last = performance.now();
+  let lastTime = -1;
   let fadeTimer = 0;
 
   const available = new Promise<boolean>((resolve) => {
@@ -69,7 +88,10 @@ export function createSoundtrack(url: string): Soundtrack {
         if (!audio.paused) audio.pause();
         return;
       }
-      if (Math.abs(audio.currentTime - time) > DRIFT && time < (audio.duration || Infinity)) audio.currentTime = time;
+      // relógio parado (a figura esperando o atlas): a música segue o seu curso em vez de repetir o mesmo trecho
+      const parado = time === lastTime;
+      lastTime = time;
+      if (!parado && Math.abs(audio.currentTime - time) > DRIFT && time < (audio.duration || Infinity)) audio.currentTime = time;
       if (audio.paused) audio.play().catch(() => {});
     },
     fadeOut(ms) {

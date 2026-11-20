@@ -20,7 +20,7 @@
   import { cssRgba, PALETTE } from './palette.ts';
   import { createParticleStage, type ParticleStage } from './particles.ts';
   import { createShapeStore, type ShapeStore } from './shape-store.ts';
-  import { createSoundtrack, type Soundtrack } from './soundtrack.ts';
+  import { createSoundtrack, trackGain, type Soundtrack } from './soundtrack.ts';
   import { DURATION, FLASH_RISE, FLASH_START, frameAt, HANDOFF, SEGMENTS, SHORT_FORM, shortFrameAt, type Frame, type ShapeId } from './timeline.ts';
 
   interface Props {
@@ -204,8 +204,8 @@
       const now = performance.now();
       const dt = Math.min(1, (now - last) / 1000);
       last = now;
-      // a música acompanha o relógio da sequência completa e para junto com ela
-      if (!short) sound?.sync(t, playing && !hidden && phase !== 'pre-tela', 1 - 0.5 * frameAt(t).flash);
+      // a música acompanha o relógio da sequência completa e para junto com ela; o acorde final dela soa no clarão
+      if (!short) sound?.sync(t, playing && !hidden && phase !== 'pre-tela', trackGain(t));
       if (!stage || !playing || hidden) return;
       const { f, time } = frameNow();
       // se as formas do trecho ainda não chegaram, o relógio espera
