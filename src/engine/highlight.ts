@@ -1,5 +1,5 @@
 import type { BBox, Vec3 } from '../../tools/pipeline/types.ts';
-import { advanceFor, easeOutCubic, hoverMatrix, scaleFor } from './hover-math.ts';
+import { easeOutCubic, hoverMatrix, scaleFor } from './hover-math.ts';
 
 /** Duração da subida e da descida do destaque. */
 export const HOVER_MS = 180;
@@ -21,16 +21,20 @@ interface Group {
   gids: number[];
   center: Vec3;
   scale: number;
-  advance: number;
   /** Progresso linear 0–1. */
   t: number;
   rising: boolean;
 }
 
 const _m = new Float32Array(16);
+/**
+ * Sem avanço em direção à câmera: medido no Plano 2, avançar 2 cm fazia a peça acesa tapar os vizinhos
+ * (6 de 65 estruturas ficavam inalcançáveis pelo mouse numa varredura). Só o aumento em torno do centro.
+ */
+const NO_ADVANCE: Vec3 = [0, 0, 0];
 
 /**
- * Destaque de um conjunto de estruturas: cresce em torno do centro comum, avança para a câmera e acende.
+ * Destaque de um conjunto de estruturas: cresce em torno do centro comum e acende.
  * O conjunto atual sobe até 1 enquanto os anteriores descem até 0 (e então voltam à matriz base).
  */
 export class HighlightController {
@@ -57,14 +61,13 @@ export class HighlightController {
       gids: loaded,
       center: [(box[0][0] + box[1][0]) / 2, (box[0][1] + box[1][1]) / 2, (box[0][2] + box[1][2]) / 2],
       scale: scaleFor(diagonal),
-      advance: advanceFor(diagonal),
       t: 0,
       rising: true,
     });
   }
 
-  /** `dt` em ms; `cameraPos` em coordenadas de mundo. */
-  update(dt: number, cameraPos: Vec3): void {
+  /** `dt` em ms. */
+  update(dt: number): void {
     if (!this.groups.length) return;
     const { deps } = this;
     let dim = 0;
@@ -77,18 +80,13 @@ export class HighlightController {
       const amount = easeOutCubic(g.t);
       dim = Math.max(dim, amount);
 
-      const dx = cameraPos[0] - g.center[0];
-      const dy = cameraPos[1] - g.center[1];
-      const dz = cameraPos[2] - g.center[2];
-      const k = (g.advance * amount) / (Math.hypot(dx, dy, dz) || 1);
-      const advance: Vec3 = [dx * k, dy * k, dz * k];
       const scale = 1 + (g.scale - 1) * amount;
       const done = !g.rising && g.t === 0;
 
       for (const gid of g.gids) {
         deps.state[gid] = Math.round(amount * 255);
         if (done) deps.setMatrix(gid, new Float32Array(deps.baseMatrix(gid)));
-        else deps.setMatrix(gid, hoverMatrix(_m, deps.baseMatrix(gid), g.center, scale, advance));
+        else deps.setMatrix(gid, hoverMatrix(_m, deps.baseMatrix(gid), g.center, scale, NO_ADVANCE));
       }
       if (done) finished.push(g);
     }

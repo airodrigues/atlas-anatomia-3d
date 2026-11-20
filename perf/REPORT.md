@@ -1,14 +1,33 @@
 # Relatório de desempenho
 
-Gerado por `npm run bench` em 2026-11-20T03:14:59.433Z — Edge, WebGPU, 2560×1440, todas as camadas ligadas.
+Gerado por `npm run bench` — Edge, WebGPU, todas as camadas ligadas, com contorno + bloom + FXAA.
+
+## 2560×1440, escala 1
+
+Medido em 2026-11-20T03:22:57.338Z.
 
 | Métrica | Valor | Referência |
 |---|---|---|
 | Estruturas na tela | 3921 | — |
-| Triângulos por quadro | 7.110.936 | — |
-| Comandos de desenho | 3334 | (orçamento trocado por tempo de quadro) |
-| Quadro médio (giro de 360°, GPU sincronizada) | 4.97 ms | ≤ 16,7 ms |
-| Quadro p95 | 7.4 ms | base 7.8 ms |
-| FPS equivalente | 201 | ≥ 60 (meta 120) |
-| Leitura de detecção (média) | 4.24 ms | < 16 ms |
+| Triângulos por quadro | 9.272.904 | — |
+| Comandos de desenho | 3935 | (orçamento trocado por tempo de quadro) |
+| Quadro médio (giro de 360°, GPU sincronizada) | 5.4 ms | ≤ 16,7 ms |
+| Quadro p95 | 7.4 ms | base 7.4 ms |
+| FPS equivalente | 185 | ≥ 60 (meta 120) |
+| Leitura de detecção (média) | 4.38 ms | < 16 ms |
+| Passagens do mouse que acertaram uma estrutura | 50/50 | — |
+
+## 3840×2160 (1920×1080 em escala 2)
+
+Medido em 2026-11-20T03:23:03.337Z.
+
+| Métrica | Valor | Referência |
+|---|---|---|
+| Estruturas na tela | 3921 | — |
+| Triângulos por quadro | 9.272.904 | — |
+| Comandos de desenho | 3935 | (orçamento trocado por tempo de quadro) |
+| Quadro médio (giro de 360°, GPU sincronizada) | 4.8 ms | ≤ 16,7 ms |
+| Quadro p95 | 7.3 ms | base 7.3 ms |
+| FPS equivalente | 208 | ≥ 60 (meta 120) |
+| Leitura de detecção (média) | 4.14 ms | < 16 ms |
 | Passagens do mouse que acertaram uma estrutura | 50/50 | — |

@@ -74,6 +74,8 @@ export interface AtlasTestHook {
    * (só WebGPU mede a GPU de verdade) e devolve os tempos.
    */
   bench(frames: number): Promise<{ avgMs: number; p95Ms: number; fps: number; frames: number }>;
+  /** Posiciona a câmera em órbita horizontal (graus; 0 = frente). */
+  orbitTo(degrees: number): void;
 }
 
 declare global {
@@ -207,6 +209,9 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     pointer = null;
     picker.cancel();
   };
+  // com o mouse parado, o que está sob ele muda quando a câmera se move ou um bloco termina de carregar
+  controls.addEventListener('change', repick);
+  loader.onProgress(repick);
   // camada desligada: o que estava em destaque nela some, e o que ficou sob o cursor é detectado de novo
   layers.onChange((layer, on) => {
     if (!on && registry.get(hoveredGid)?.layer === layer) setHovered(0);
@@ -262,7 +267,7 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
   window.addEventListener('resize', onResize);
   const renderFrame = (dt: number) => {
     controls.update();
-    highlight.update(dt, [camera.position.x, camera.position.y, camera.position.z]);
+    highlight.update(dt);
     renderer.info.reset();
     ctx.render();
     lastInfo = { drawCalls: renderer.info.render.drawCalls, triangles: renderer.info.render.triangles };
@@ -291,6 +296,10 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     totalChunks: hook.totalChunks,
   });
   hook.stats = stats;
+  hook.orbitTo = (degrees) => {
+    const a = (degrees * Math.PI) / 180;
+    camera.position.set(TARGET.x + Math.sin(a) * DISTANCE, TARGET.y, TARGET.z + Math.cos(a) * DISTANCE);
+  };
   hook.bench = async (frames) => {
     const device = (renderer.backend as { device?: { queue: { onSubmittedWorkDone(): Promise<void> } } }).device;
     const gpuDone = () => (device ? device.queue.onSubmittedWorkDone() : nextFrame());

@@ -1,0 +1,12 @@
+{
+ "date": "2026-11-20T03:22:57.338Z",
+ "label": "2560×1440, escala 1",
+ "structures": 3921,
+ "triangles": 9272904,
+ "drawCalls": 3935,
+ "orbitAvgMs": 5.4,
+ "orbitP95Ms": 7.4,
+ "orbitFps": 185,
+ "pickMs": 4.38,
+ "hoverHits": 50
+}

@@ -4,7 +4,6 @@ import type { BBox, Vec3 } from '../../tools/pipeline/types.ts';
 import { apply, IDENTITY } from './helpers.ts';
 
 const boxes: Record<number, BBox> = { 1: [[0, 0, 0], [1, 1, 1]], 2: [[2, 0, 0], [3, 1, 1]] };
-const cam: Vec3 = [1.5, 0.5, 10];
 let state: Uint8Array;
 let matrices: Record<number, Float32Array>;
 let dim: number;
@@ -31,9 +30,9 @@ beforeEach(() => {
   });
 });
 
-test('conjunto de várias malhas cresce em torno de um centro comum e avança para a câmera', () => {
+test('conjunto de várias malhas cresce em torno de um centro comum, sem sair do lugar', () => {
   h.setTarget([1, 2]);
-  h.update(180, cam);
+  h.update(180);
   expect(h.active).toBe(true);
   expect(state[1]).toBe(255);
   expect(state[2]).toBe(255);
@@ -42,34 +41,32 @@ test('conjunto de várias malhas cresce em torno de um centro comum e avança pa
   // centro da união = (1.5, 0.5, 0.5): os dois se afastam dele em x
   expect(apply(matrices[1]!, [0.5, 0.5, 0.5])[0]).toBeLessThan(0.5);
   expect(apply(matrices[2]!, [2.5, 0.5, 0.5])[0]).toBeGreaterThan(2.5);
-  // e o centro avança em direção à câmera (+z), no máximo 2 cm
-  const z = apply(matrices[1]!, [1.5, 0.5, 0.5])[2];
-  expect(z).toBeGreaterThan(0.5);
-  expect(z).toBeLessThanOrEqual(0.52 + 1e-6);
+  // o centro não se move: avançar para a câmera tapava os vizinhos e os deixava inalcançáveis
+  expect(apply(matrices[1]!, [1.5, 0.5, 0.5])).toEqual([1.5, 0.5, 0.5]);
 });
 
 test('meio da animação: intensidade parcial', () => {
   h.setTarget([1]);
-  h.update(90, cam);
+  h.update(90);
   expect(state[1]).toBeGreaterThan(0);
   expect(state[1]).toBeLessThan(255);
 });
 
 test('troca de alvo: o anterior desce enquanto o novo sobe, e a matriz base volta', () => {
   h.setTarget([1]);
-  h.update(180, cam);
+  h.update(180);
   h.setTarget([2]);
-  h.update(90, cam);
+  h.update(90);
   expect(state[1]).toBeGreaterThan(0);
   expect(state[1]).toBeLessThan(255);
   expect(state[2]).toBeGreaterThan(0);
-  h.update(180, cam);
+  h.update(180);
   expect(state[1]).toBe(0);
   expect([...matrices[1]!]).toEqual([...IDENTITY]);
   expect(state[2]).toBe(255);
   expect(dim).toBeCloseTo(1);
   h.setTarget([]);
-  h.update(180, cam);
+  h.update(180);
   expect(h.active).toBe(false);
   expect(dim).toBe(0);
   expect(state[2]).toBe(0);
@@ -77,25 +74,25 @@ test('troca de alvo: o anterior desce enquanto o novo sobe, e a matriz base volt
 
 test('voltar ao alvo anterior no meio da descida retoma de onde estava', () => {
   h.setTarget([1]);
-  h.update(180, cam);
+  h.update(180);
   h.setTarget([]);
-  h.update(60, cam);
+  h.update(60);
   const mid = state[1]!;
   h.setTarget([1]);
-  h.update(1, cam);
+  h.update(1);
   expect(state[1]).toBeGreaterThanOrEqual(mid - 2); // não recomeça do zero
 });
 
 test('gid não carregado é ignorado sem erro', () => {
   h.setTarget([99]);
-  h.update(16, cam);
+  h.update(16);
   expect(h.active).toBe(false);
 });
 
 test('mesmo alvo repetido não reinicia a animação', () => {
   h.setTarget([1]);
-  h.update(180, cam);
+  h.update(180);
   h.setTarget([1]);
-  h.update(1, cam);
+  h.update(1);
   expect(state[1]).toBe(255);
 });

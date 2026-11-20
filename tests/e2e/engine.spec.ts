@@ -146,3 +146,41 @@ test('falha ao baixar um bloco aparece na camada e não derruba as outras', asyn
   await expect(page.getByText('erro ao carregar')).toBeVisible();
   expect(await atlas(page, `a.pickAt(...a.screenOf('patella-l'))`)).toBe('patella-l'); // o resto funciona
 });
+
+test('a peça em destaque não tapa os vizinhos: tudo que está sob o mouse parado é alcançável varrendo', async ({ page }) => {
+  await page.goto('/');
+  await ready(page);
+  // varredura horizontal na coxa (vasos e nervos passam por cima dos fêmures), passos de 4 px
+  const points: [number, number][] = [];
+  for (let x = 730; x <= 870; x += 4) points.push([x, 520]);
+  const swept = new Set<string>();
+  for (const [x, y] of points) {
+    await page.mouse.move(x, y);
+    await page.waitForTimeout(260);
+    const h = await atlas<string | null>(page, 'a.hovered');
+    if (h) swept.add(h);
+  }
+  await page.mouse.move(100, 40); // fora do canvas
+  await page.waitForTimeout(500);
+  const still = new Set<string>();
+  for (const [x, y] of points) {
+    const id = await atlas<string | null>(page, `a.pickAt(${x}, ${y})`);
+    if (id) still.add(id);
+  }
+  expect(still.size).toBeGreaterThan(5);
+  expect([...still].filter((id) => !swept.has(id))).toEqual([]);
+});
+
+test('com o mouse parado, o destaque se atualiza quando uma camada termina de carregar ou a câmera muda', async ({ page }) => {
+  await page.goto('/');
+  await ready(page);
+  await hoverOn(page, 'femur-l', 0.4);
+  // músculos carregam por cima do fêmur: sem mexer o mouse, o destaque passa para um músculo
+  await atlas(page, `a.setLayer('muscles', true)`);
+  await atlas(page, 'a.whenIdle()');
+  await page.waitForFunction(() => { const a = (window as any).__atlas; return a.hovered && a.layerOf(a.hovered) === 'muscles'; }, null, { timeout: 2000 });
+  // girar a câmera pelo teclado (sem mexer o mouse) tira a peça de baixo do cursor
+  const before = await atlas<string>(page, 'a.hovered');
+  await atlas(page, 'a.orbitTo(90)');
+  await page.waitForFunction((b) => (window as any).__atlas.hovered !== b, before, { timeout: 2000 });
+});

@@ -1,7 +1,7 @@
 import { test, expect } from 'vitest';
 import { decodeGid, encodeGid } from '../../src/engine/ids.ts';
 import { StructureRegistry } from '../../src/engine/registry.ts';
-import { advanceFor, easeOutCubic, hoverMatrix, scaleFor } from '../../src/engine/hover-math.ts';
+import { easeOutCubic, hoverMatrix, scaleFor } from '../../src/engine/hover-math.ts';
 import { apply, group, IDENTITY, mesh } from './helpers.ts';
 
 test('gid ida e volta em 2 bytes', () => {
@@ -43,8 +43,6 @@ test('aumento: 14% nas pequenas, 5% nas grandes, monotônico', () => {
   expect(scaleFor(0.1)).toBeGreaterThan(1.05);
   expect(scaleFor(0.1)).toBeLessThan(1.14);
   expect(scaleFor(0.05)).toBeGreaterThan(scaleFor(0.2));
-  expect(advanceFor(0.05)).toBeCloseTo(0.0075);
-  expect(advanceFor(1)).toBeCloseTo(0.02);
 });
 
 test('easeOutCubic', () => {

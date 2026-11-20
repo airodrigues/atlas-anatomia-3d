@@ -11,11 +11,6 @@ export function scaleFor(diagonalM: number): number {
   return SCALE_SMALL + (SCALE_LARGE - SCALE_SMALL) * Math.min(1, Math.max(0, t));
 }
 
-/** Avanço em direção à câmera, em metros. */
-export function advanceFor(diagonalM: number): number {
-  return Math.min(0.02, 0.15 * diagonalM);
-}
-
 export function easeOutCubic(t: number): number {
   const c = Math.min(1, Math.max(0, t));
   return 1 - (1 - c) ** 3;

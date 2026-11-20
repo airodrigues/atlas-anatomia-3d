@@ -91,10 +91,14 @@ Formato: data · decisão · motivo.
 - **Alvo `id` RGBA8:** r,g = gid; b = intensidade do destaque; material translúcido grava id inteiro (opacidade ≥ 0,5) ou nada.
 
 ### Motor em uso (fim do Plano 2) — números medidos
-- **Benchmark** (`npm run bench`, Edge, WebGPU, 2560×1440, pixel ratio 1, todas as 3.921 estruturas, com contorno + bloom + FXAA): quadro médio **5,5 ms** (≈ 182 FPS), p95 7,8 ms; leitura de detecção **4,4 ms** em média; 50 de 50 passagens do mouse acertaram uma estrutura. Relatório em `perf/REPORT.md`; base em `perf/baseline.json`.
+- **Benchmark** (`npm run bench`, Edge, WebGPU, todas as 3.921 estruturas — 9,27 M triângulos, 3.935 comandos de desenho — com contorno + bloom + FXAA):
+  - 2560×1440, escala 1: quadro médio **5,4 ms** (≈ 185 FPS), p95 7,4 ms; detecção 4,4 ms.
+  - **3840×2160 (escala 2, "4K nativo")**: quadro médio **4,8 ms** (≈ 208 FPS), p95 7,3 ms; detecção 4,1 ms.
+  - 50 de 50 passagens do mouse acertaram uma estrutura. Relatório em `perf/REPORT.md`; bases em `perf/baseline-*.json`.
 - Em uso normal (vsync a 144 Hz, tudo ligado): 144 FPS, detecção ≈ 7 ms (um quadro).
 - A reserva WebGL2 (`?webgl`) renderiza e detecta (teste e2e).
 - **Ajustes visuais do hover:** brilho quente 0,55 e bloom {0,7; raio 0,5}; contorno ciano aplicado depois do tom de cor (antes ficava branco sob o bloom).
-- **Efeito a observar:** a peça em destaque avança até 2 cm para a câmera e cresce 5–14%; órgãos encostados em ossos (ex.: fígado sob as costelas) passam à frente deles enquanto destacados.
+- **Avanço em direção à câmera removido** (muda o design §5.3). Medição: com o avanço de 2 cm, a peça acesa tapava os vizinhos — numa varredura de 177 pontos, 11,9% divergiam do que estava sob o mouse parado e **6 de 65 estruturas ficavam inalcançáveis** (ex.: artéria femoral sobre o fêmur). Só com o aumento de 5–14% em torno do centro: 3,4% de divergência (bordas) e **nenhuma inalcançável**. A spec original pedia "ampliação ou avanço"; fica a ampliação. Teste de regressão: varredura na coxa (e2e).
+- Com o mouse parado, o motor detecta de novo quando a câmera se move ou um bloco termina de carregar.
 - O hover destaca a **malha apontada**; conjuntos (`engine.highlight(ids)`) já funcionam e serão usados pelos níveis de navegação do Plano 4.
 - Nomes exibidos ainda em inglês (tradução é do Plano 4).

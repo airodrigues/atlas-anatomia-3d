@@ -6,70 +6,106 @@ const LAYERS = ['skin', 'muscles', 'fasciae', 'membranes', 'skeleton', 'joints',
 const MIN_FPS = 60;
 const MAX_REGRESSION = 0.1;
 
-test('benchmark: tudo ligado, giro de 360° e 50 passagens do mouse', async ({ page }) => {
-  await page.goto('/');
-  await ready(page);
-  for (const l of LAYERS) await atlas(page, `a.setLayer('${l}', true)`);
-  await atlas(page, 'a.whenIdle()');
-  expect(await atlas(page, 'a.backend')).toBe('webgpu');
-  expect(await atlas(page, 'a.errors')).toEqual([]);
+const CONFIGS = [
+  { key: '1440p', label: '2560×1440, escala 1', viewport: { width: 2560, height: 1440 }, scale: 1 },
+  { key: '4k', label: '3840×2160 (1920×1080 em escala 2)', viewport: { width: 1920, height: 1080 }, scale: 2 },
+] as const;
 
-  const orbit = await atlas<{ avgMs: number; p95Ms: number; fps: number; frames: number }>(page, 'a.bench(240)');
+interface Result {
+  date: string;
+  label: string;
+  structures: number;
+  triangles: number;
+  drawCalls: number;
+  orbitAvgMs: number;
+  orbitP95Ms: number;
+  orbitFps: number;
+  pickMs: number;
+  hoverHits: number;
+}
 
-  // 50 passagens do mouse sobre o corpo (músculos desligados para alcançar estruturas internas)
-  await atlas(page, `a.setLayer('muscles', false)`);
-  const vp = page.viewportSize()!;
-  let hits = 0;
-  for (let i = 0; i < 50; i++) {
-    const x = vp.width * (0.42 + 0.16 * ((i * 0.618) % 1));
-    const y = vp.height * (0.08 + 0.84 * ((i * 0.381) % 1));
-    await page.mouse.move(x, y);
-    await page.waitForTimeout(40);
-    if (await atlas(page, 'a.hovered')) hits++;
-  }
-  const st = await atlas<any>(page, 'a.stats()');
+const read = (file: string): Result | null => (existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as Result) : null);
 
-  const result = {
-    date: new Date().toISOString(),
-    viewport: `${vp.width}×${vp.height}`,
-    structures: st.structures,
-    triangles: st.triangles,
-    drawCalls: st.drawCalls,
-    orbitAvgMs: +orbit.avgMs.toFixed(2),
-    orbitP95Ms: +orbit.p95Ms.toFixed(2),
-    orbitFps: +orbit.fps.toFixed(0),
-    pickMs: +st.pickMs.toFixed(2),
-    hoverHits: hits,
-  };
-  writeFileSync('perf/last.json', JSON.stringify(result, null, 1));
-  const baseline = existsSync('perf/baseline.json') ? JSON.parse(readFileSync('perf/baseline.json', 'utf8')) : null;
-  if (!baseline) writeFileSync('perf/baseline.json', JSON.stringify(result, null, 1));
-  writeFileSync(
-    'perf/REPORT.md',
-    [
-      '# Relatório de desempenho',
+function writeReport(): void {
+  const lines = ['# Relatório de desempenho', '', 'Gerado por `npm run bench` — Edge, WebGPU, todas as camadas ligadas, com contorno + bloom + FXAA.', ''];
+  for (const c of CONFIGS) {
+    const r = read(`perf/last-${c.key}.json`);
+    const base = read(`perf/baseline-${c.key}.json`);
+    if (!r) continue;
+    lines.push(
+      `## ${r.label}`,
       '',
-      `Gerado por \`npm run bench\` em ${result.date} — Edge, WebGPU, ${result.viewport}, todas as camadas ligadas.`,
+      `Medido em ${r.date}.`,
       '',
       '| Métrica | Valor | Referência |',
       '|---|---|---|',
-      `| Estruturas na tela | ${result.structures} | — |`,
-      `| Triângulos por quadro | ${result.triangles.toLocaleString('pt-BR')} | — |`,
-      `| Comandos de desenho | ${result.drawCalls} | (orçamento trocado por tempo de quadro) |`,
-      `| Quadro médio (giro de 360°, GPU sincronizada) | ${result.orbitAvgMs} ms | ≤ 16,7 ms |`,
-      `| Quadro p95 | ${result.orbitP95Ms} ms | ${baseline ? `base ${baseline.orbitP95Ms} ms` : 'primeira execução'} |`,
-      `| FPS equivalente | ${result.orbitFps} | ≥ ${MIN_FPS} (meta 120) |`,
-      `| Leitura de detecção (média) | ${result.pickMs} ms | < 16 ms |`,
-      `| Passagens do mouse que acertaram uma estrutura | ${result.hoverHits}/50 | — |`,
+      `| Estruturas na tela | ${r.structures} | — |`,
+      `| Triângulos por quadro | ${r.triangles.toLocaleString('pt-BR')} | — |`,
+      `| Comandos de desenho | ${r.drawCalls} | (orçamento trocado por tempo de quadro) |`,
+      `| Quadro médio (giro de 360°, GPU sincronizada) | ${r.orbitAvgMs} ms | ≤ 16,7 ms |`,
+      `| Quadro p95 | ${r.orbitP95Ms} ms | ${base ? `base ${base.orbitP95Ms} ms` : 'primeira execução'} |`,
+      `| FPS equivalente | ${r.orbitFps} | ≥ ${MIN_FPS} (meta 120) |`,
+      `| Leitura de detecção (média) | ${r.pickMs} ms | < 16 ms |`,
+      `| Passagens do mouse que acertaram uma estrutura | ${r.hoverHits}/50 | — |`,
       '',
-    ].join('\n'),
-  );
-
-  expect(result.orbitFps).toBeGreaterThanOrEqual(MIN_FPS);
-  expect(result.pickMs).toBeLessThan(16);
-  expect(hits).toBeGreaterThan(20);
-  // p95 abaixo de 5 ms oscila demais para comparar em porcentagem: só compara acima disso
-  if (baseline && Math.max(result.orbitP95Ms, baseline.orbitP95Ms) > 5) {
-    expect(result.orbitP95Ms).toBeLessThanOrEqual(baseline.orbitP95Ms * (1 + MAX_REGRESSION));
+    );
   }
-});
+  writeFileSync('perf/REPORT.md', lines.join('\n'));
+}
+
+for (const cfg of CONFIGS) {
+  test.describe(cfg.key, () => {
+    test.use({ viewport: cfg.viewport, deviceScaleFactor: cfg.scale });
+
+    test(`benchmark ${cfg.key}: tudo ligado, giro de 360° e 50 passagens do mouse`, async ({ page }) => {
+      await page.goto('/');
+      await ready(page);
+      for (const l of LAYERS) await atlas(page, `a.setLayer('${l}', true)`);
+      await atlas(page, 'a.whenIdle()');
+      expect(await atlas(page, 'a.backend')).toBe('webgpu');
+      expect(await atlas(page, 'a.errors')).toEqual([]);
+      expect(await page.evaluate(() => window.devicePixelRatio)).toBe(cfg.scale);
+
+      const orbit = await atlas<{ avgMs: number; p95Ms: number; fps: number }>(page, 'a.bench(240)');
+      await page.waitForTimeout(300);
+      const full = await atlas<any>(page, 'a.stats()'); // com tudo ligado, antes de desligar os músculos
+
+      // 50 passagens do mouse sobre o corpo (músculos desligados para alcançar estruturas internas)
+      await atlas(page, `a.setLayer('muscles', false)`);
+      const vp = page.viewportSize()!;
+      let hits = 0;
+      for (let i = 0; i < 50; i++) {
+        await page.mouse.move(vp.width * (0.42 + 0.16 * ((i * 0.618) % 1)), vp.height * (0.08 + 0.84 * ((i * 0.381) % 1)));
+        await page.waitForTimeout(40);
+        if (await atlas(page, 'a.hovered')) hits++;
+      }
+      const st = await atlas<any>(page, 'a.stats()');
+
+      const result: Result = {
+        date: new Date().toISOString(),
+        label: cfg.label,
+        structures: full.structures,
+        triangles: full.triangles,
+        drawCalls: full.drawCalls,
+        orbitAvgMs: +orbit.avgMs.toFixed(2),
+        orbitP95Ms: +orbit.p95Ms.toFixed(2),
+        orbitFps: +orbit.fps.toFixed(0),
+        pickMs: +st.pickMs.toFixed(2),
+        hoverHits: hits,
+      };
+      const baselineFile = `perf/baseline-${cfg.key}.json`;
+      const baseline = read(baselineFile);
+      writeFileSync(`perf/last-${cfg.key}.json`, JSON.stringify(result, null, 1));
+      if (!baseline) writeFileSync(baselineFile, JSON.stringify(result, null, 1));
+      writeReport();
+
+      expect(result.orbitFps).toBeGreaterThanOrEqual(MIN_FPS);
+      expect(result.pickMs).toBeLessThan(16);
+      expect(hits).toBeGreaterThan(20);
+      // p95 abaixo de 5 ms oscila demais para comparar em porcentagem: só compara acima disso
+      if (baseline && Math.max(result.orbitP95Ms, baseline.orbitP95Ms) > 5) {
+        expect(result.orbitP95Ms).toBeLessThanOrEqual(baseline.orbitP95Ms * (1 + MAX_REGRESSION));
+      }
+    });
+  });
+}
