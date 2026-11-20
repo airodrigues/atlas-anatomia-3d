@@ -1,6 +1,6 @@
 import { test, expect } from 'vitest';
 import { ALL_TISSUES } from '../../tools/pipeline/types.ts';
-import { tissueColor, DEFAULT_LAYER_STATE } from '../../src/viewer/tissue-colors.ts';
+import { tissueColor, DEFAULT_LAYER_STATE } from '../../src/engine/tissue-colors.ts';
 import { ALL_LAYERS } from '../../tools/pipeline/types.ts';
 
 test('toda Tissue tem cor', () => {

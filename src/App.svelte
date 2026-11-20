@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import { startDebugViewer, type DebugViewer } from './viewer/debug-viewer';
   import { ALL_LAYERS, type Layer, type Structure } from '../tools/pipeline/types';
-  import { DEFAULT_LAYER_STATE, LAYER_LABELS } from './viewer/tissue-colors';
+  import { DEFAULT_LAYER_STATE, LAYER_LABELS } from './engine/tissue-colors';
 
   let canvas: HTMLCanvasElement;
   let viewer: DebugViewer | null = $state(null);
