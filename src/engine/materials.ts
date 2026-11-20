@@ -6,14 +6,7 @@ import {
 import type { Layer, Tissue } from '../../tools/pipeline/types.ts';
 import type { ThemeUniforms } from './theme-uniforms.ts';
 import { ATLAS_COLORS, TISSUE_PRESETS, type DetailKind } from './tissue-presets.ts';
-
-/** Modos de visualização. Nenhum usa mistura aditiva em material detectável (somaria ids). */
-export type ViewMode = 'realista' | 'holografico' | 'atlas';
-export const VIEW_MODES: { id: ViewMode; label: string }[] = [
-  { id: 'realista', label: 'Realista' },
-  { id: 'holografico', label: 'Holográfico' },
-  { id: 'atlas', label: 'Atlas (cores didáticas)' },
-];
+import type { ViewMode } from './modes.ts';
 
 /** Largura da textura de estado (1 texel por gid). */
 export const STATE_WIDTH = 128;

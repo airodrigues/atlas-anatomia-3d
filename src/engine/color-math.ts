@@ -14,9 +14,12 @@ export function contrastRatio(a: number, b: number): number {
   return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
 }
 
-/** Superamostragem máxima e teto de pixels renderizados por quadro. */
+/**
+ * Superamostragem máxima e teto de pixels renderizados por quadro.
+ * 9 MP (não 12): medido no Plano 3, com 12 MP a detecção sob o mouse em 4K passava de 16 ms (17,6 ms); com 9 MP fica em ~9 ms.
+ */
 export const MAX_SUPERSAMPLE = 1.5;
-export const MAX_RENDER_PIXELS = 12_000_000;
+export const MAX_RENDER_PIXELS = 9_000_000;
 
 /** Fator aplicado sobre o devicePixelRatio: até 1,5×, respeitando o teto de pixels, nunca abaixo de 1. */
 export function renderScale(cssW: number, cssH: number, dpr: number): number {

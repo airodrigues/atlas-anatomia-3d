@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import type { Engine } from '../engine/engine';
-  import { VIEW_MODES, type ViewMode } from '../engine/materials';
+  import { VIEW_MODES, type ViewMode } from '../engine/modes';
 
   let { engine }: { engine: Engine } = $props();
   let mode: ViewMode = $state('realista');

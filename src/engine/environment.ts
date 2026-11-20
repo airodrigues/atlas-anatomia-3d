@@ -33,6 +33,9 @@ export function createEnvironment(ctx: RenderContext, U: ThemeUniforms) {
   key.shadow.bias = -0.0004;
   key.shadow.normalBias = 0.003;
   key.shadow.radius = 4;
+  // a sombra só é recalculada quando algo muda (ver invalidateShadows): metade dos triângulos por quadro a menos
+  key.shadow.autoUpdate = false;
+  key.shadow.needsUpdate = true;
   key.target.position.set(0, 0.9, 0);
   scene.add(hemi, key, key.target, rim);
 
@@ -88,6 +91,7 @@ export function createEnvironment(ctx: RenderContext, U: ThemeUniforms) {
       scene.environment = envFor(t);
       scene.environmentIntensity = t.envIntensity;
       renderer.toneMappingExposure = t.exposure;
+      key.shadow.needsUpdate = true;
     },
     /** Lotes opacos projetam e recebem sombra; translúcidos (pele de vidro) não. */
     setShadowFlags(batch: THREE.BatchedMesh): void {
@@ -97,6 +101,11 @@ export function createEnvironment(ctx: RenderContext, U: ThemeUniforms) {
     },
     setShadows(on: boolean): void {
       key.castShadow = on;
+      key.shadow.needsUpdate = true;
+    },
+    /** Pede o recálculo da sombra no próximo quadro (peça mexeu, camada mudou, bloco carregou…). */
+    invalidateShadows(): void {
+      key.shadow.needsUpdate = true;
     },
   };
 }

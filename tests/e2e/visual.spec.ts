@@ -168,13 +168,13 @@ test('materiais: a pele de vidro é mais visível na borda do que de frente', as
   expect(band.maxNearDelta).toBeGreaterThan(front.meanNearDelta * 2); // e é bem mais marcada em alguma borda
 });
 
-test('resolução de renderização: 1,5× em 1600×900 e teto de 12 MP em telas enormes', async ({ page }) => {
+test('resolução de renderização: 1,5× em 1600×900 e teto de 9 MP em telas enormes', async ({ page }) => {
   await open(page);
   expect(await atlas(page, 'a.stats().renderSize')).toEqual([2400, 1350]);
   await page.setViewportSize({ width: 3840, height: 2160 });
   await page.waitForTimeout(500);
   const [w, h] = await atlas<[number, number]>(page, 'a.stats().renderSize');
-  expect(w * h).toBeLessThanOrEqual(12_100_000);
+  expect(w * h).toBeLessThanOrEqual(9_100_000);
   expect(w).toBeGreaterThanOrEqual(3840); // nunca abaixo da resolução da tela
   expect(await atlas(page, `a.pickAt(...a.screenOf('patella-l'))`)).toBe('patella-l');
   await page.keyboard.press('F2');

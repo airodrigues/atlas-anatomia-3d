@@ -12,7 +12,8 @@ import { buildPostFx } from './postfx.ts';
 import { FrameStats } from './stats.ts';
 import { LayerState } from './layers.ts';
 import { ChunkLoader, type LayerProgress } from './loader.ts';
-import { MaterialFactory, STATE_WIDTH, type ViewMode } from './materials.ts';
+import { MaterialFactory, STATE_WIDTH } from './materials.ts';
+import type { ViewMode } from './modes.ts';
 import { StructureRegistry } from './registry.ts';
 import { createRenderer, type Backend } from './renderer.ts';
 import { createEnvironment } from './environment.ts';
@@ -234,6 +235,8 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
   // com o mouse parado, o que está sob ele muda quando a câmera se move ou um bloco termina de carregar
   controls.addEventListener('change', repick);
   loader.onProgress(repick);
+  loader.onProgress(() => env.invalidateShadows());
+  layers.onChange(() => env.invalidateShadows());
   // camada desligada: o que estava em destaque nela some, e o que ficou sob o cursor é detectado de novo
   layers.onChange((layer, on) => {
     if (!on && registry.get(hoveredGid)?.layer === layer) setHovered(0);
@@ -291,9 +294,13 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     applyPostTheme();
   };
   window.addEventListener('resize', onResize);
+  let wasHighlighting = false;
   const renderFrame = (dt: number) => {
     controls.update();
     highlight.update(dt);
+    // peças em destaque mudam de tamanho: a sombra acompanha (e mais um quadro depois que tudo volta ao lugar)
+    if (highlight.active || wasHighlighting) env.invalidateShadows();
+    wasHighlighting = highlight.active;
     renderer.info.reset();
     ctx.render();
     lastInfo = { drawCalls: renderer.info.render.drawCalls, triangles: renderer.info.render.triangles };
@@ -353,6 +360,7 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     viewMode = mode;
     materials.setMode(mode);
     for (const batch of store.all) env.setShadowFlags(batch);
+    env.invalidateShadows();
     for (const cb of [...modeListeners]) cb(mode);
   };
   Object.defineProperty(hook, 'mode', { get: () => viewMode });

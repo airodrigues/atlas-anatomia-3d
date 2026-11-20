@@ -1,5 +1,5 @@
 import { test, expect } from 'vitest';
-import { contrastRatio, relativeLuminance, renderScale } from '../../src/engine/color-math.ts';
+import { contrastRatio, MAX_RENDER_PIXELS, relativeLuminance, renderScale } from '../../src/engine/color-math.ts';
 import { DEFAULT_THEME, resolveTheme, THEMES, type ThemeId } from '../../src/engine/themes.ts';
 import { ATLAS_COLORS, ORGANIC, TISSUE_PRESETS } from '../../src/engine/tissue-presets.ts';
 import { ALL_LAYERS, ALL_TISSUES } from '../../tools/pipeline/types.ts';
@@ -10,12 +10,13 @@ test('contraste WCAG', () => {
   expect(contrastRatio(0x000000, 0xffffff)).toBeCloseTo(21, 0); // simétrico
 });
 
-test('escala de renderização: 1,5× com teto de 12 MP, nunca abaixo de 1', () => {
+test('escala de renderização: 1,5× com teto de pixels (9 MP), nunca abaixo de 1', () => {
+  expect(MAX_RENDER_PIXELS).toBe(9_000_000);
   expect(renderScale(1920, 1080, 1)).toBe(1.5);
-  expect(renderScale(1920, 1080, 2)).toBeCloseTo(Math.sqrt(12e6 / (1920 * 1080 * 4)), 5);
+  expect(renderScale(1920, 1080, 2)).toBeCloseTo(Math.sqrt(MAX_RENDER_PIXELS / (1920 * 1080 * 4)), 5);
   expect(renderScale(3840, 2160, 2)).toBe(1);
   const s = renderScale(2560, 1440, 1.5);
-  expect(2560 * 1440 * 1.5 * 1.5 * s * s).toBeLessThanOrEqual(12e6 + 1);
+  expect(2560 * 1440 * 1.5 * 1.5 * s * s).toBeLessThanOrEqual(MAX_RENDER_PIXELS + 1);
 });
 
 test('tema padrão é o claro; URL vence o salvo; valor inválido cai no padrão', () => {

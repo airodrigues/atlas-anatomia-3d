@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { createEngine, type Engine } from './engine/engine';
+  import type { Engine } from './engine/engine';
   import { cssColor } from './engine/color-math';
   import { resolveTheme, THEME_STORAGE_KEY, THEMES, type ThemeId } from './engine/themes';
   import LayerPanel from './ui/LayerPanel.svelte';
@@ -40,7 +40,10 @@
 
   onMount(() => {
     let disposed = false;
-    createEngine(canvas, { forceWebGL: new URLSearchParams(location.search).has('webgl'), theme: initialTheme }).then(
+    // o motor (Three.js) é carregado à parte, para a página abrir antes dele
+    import('./engine/engine')
+      .then(({ createEngine }) => createEngine(canvas, { forceWebGL: new URLSearchParams(location.search).has('webgl'), theme: initialTheme }))
+      .then(
       (e) => {
         if (disposed) return e.dispose();
         e.onTheme((id) => {
