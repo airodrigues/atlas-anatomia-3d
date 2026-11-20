@@ -12,7 +12,7 @@ import { buildPostFx } from './postfx.ts';
 import { FrameStats } from './stats.ts';
 import { LayerState } from './layers.ts';
 import { ChunkLoader, type LayerProgress } from './loader.ts';
-import { MaterialFactory, STATE_WIDTH } from './materials.ts';
+import { MaterialFactory, STATE_WIDTH, type ViewMode } from './materials.ts';
 import { StructureRegistry } from './registry.ts';
 import { createRenderer, type Backend } from './renderer.ts';
 import { createEnvironment } from './environment.ts';
@@ -53,6 +53,9 @@ export interface Engine {
   readonly theme: ThemeId;
   setTheme(id: ThemeId): void;
   onTheme(cb: (id: ThemeId) => void): () => void;
+  readonly mode: ViewMode;
+  setMode(mode: ViewMode): void;
+  onMode(cb: (mode: ViewMode) => void): () => void;
   stats(): EngineStats;
   dispose(): void;
 }
@@ -89,6 +92,8 @@ export interface AtlasTestHook {
   setShadows(on: boolean): void;
   setVariation(on: boolean): void;
   setAO(on: boolean): void;
+  mode: ViewMode;
+  setMode(mode: ViewMode): void;
   /** Enquadra um ponto: alvo (m), distância (m) e ângulo horizontal (graus; 0 = frente). */
   view(target: [number, number, number], distance: number, degrees?: number): void;
 }
@@ -341,6 +346,17 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     camera.position.set(target[0] + Math.sin(a) * distance, target[1] + distance * 0.06, target[2] + Math.cos(a) * distance);
     controls.update();
   };
+  let viewMode: ViewMode = 'realista';
+  const modeListeners = new Set<(mode: ViewMode) => void>();
+  const setMode = (mode: ViewMode) => {
+    if (mode === viewMode) return;
+    viewMode = mode;
+    materials.setMode(mode);
+    for (const batch of store.all) env.setShadowFlags(batch);
+    for (const cb of [...modeListeners]) cb(mode);
+  };
+  Object.defineProperty(hook, 'mode', { get: () => viewMode });
+  hook.setMode = setMode;
   hook.setAO = (on) => {
     post.aoStrength.value = on ? 1 : 0;
   };
@@ -387,6 +403,14 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
       return themeId;
     },
     setTheme,
+    get mode() {
+      return viewMode;
+    },
+    setMode,
+    onMode: (cb) => {
+      modeListeners.add(cb);
+      return () => modeListeners.delete(cb);
+    },
     onTheme: (cb) => {
       themeListeners.add(cb);
       return () => themeListeners.delete(cb);

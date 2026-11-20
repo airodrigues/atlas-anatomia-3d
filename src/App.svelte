@@ -7,6 +7,7 @@
   import HoverLabel from './ui/HoverLabel.svelte';
   import DebugOverlay from './ui/DebugOverlay.svelte';
   import ThemeToggle from './ui/ThemeToggle.svelte';
+  import ModeSelect from './ui/ModeSelect.svelte';
 
   let canvas: HTMLCanvasElement;
   let engine: Engine | null = $state(null);
@@ -71,6 +72,7 @@
     <p>Iniciando…</p>
   {:else}
     <LayerPanel {engine} />
+    <ModeSelect {engine} />
     <ThemeToggle {engine} />
   {/if}
 </aside>

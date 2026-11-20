@@ -5,7 +5,15 @@ import {
 } from 'three/tsl';
 import type { Layer, Tissue } from '../../tools/pipeline/types.ts';
 import type { ThemeUniforms } from './theme-uniforms.ts';
-import { TISSUE_PRESETS, type DetailKind } from './tissue-presets.ts';
+import { ATLAS_COLORS, TISSUE_PRESETS, type DetailKind } from './tissue-presets.ts';
+
+/** Modos de visualização. Nenhum usa mistura aditiva em material detectável (somaria ids). */
+export type ViewMode = 'realista' | 'holografico' | 'atlas';
+export const VIEW_MODES: { id: ViewMode; label: string }[] = [
+  { id: 'realista', label: 'Realista' },
+  { id: 'holografico', label: 'Holográfico' },
+  { id: 'atlas', label: 'Atlas (cores didáticas)' },
+];
 
 /** Largura da textura de estado (1 texel por gid). */
 export const STATE_WIDTH = 128;
@@ -63,6 +71,8 @@ interface PresetUniforms {
 export class MaterialFactory {
   private readonly cache = new Map<string, THREE.MeshPhysicalNodeMaterial>();
   private readonly presetUniforms = new Map<Tissue, PresetUniforms>();
+  private readonly atlasUniforms = new Map<Layer, ReturnType<typeof uColor>>();
+  private mode: ViewMode = 'realista';
   /** Opacidades fixadas por camada (sem entrada: 1; a pele sem entrada usa o vidro do tema). */
   private readonly opacity = new Map<Layer, number>();
 
@@ -78,6 +88,21 @@ export class MaterialFactory {
       this.cache.set(key, mat);
     }
     return mat;
+  }
+
+  setMode(mode: ViewMode): void {
+    if (mode === this.mode) return;
+    this.mode = mode;
+    this.reconfigure();
+  }
+
+  private atlasColor(layer: Layer): ReturnType<typeof uColor> {
+    let u = this.atlasUniforms.get(layer);
+    if (!u) {
+      u = uColor(ATLAS_COLORS[layer]);
+      this.atlasUniforms.set(layer, u);
+    }
+    return u;
   }
 
   /** Opacidade da camada (cabelo/pelos ficam sempre opacos). */
@@ -134,38 +159,57 @@ export class MaterialFactory {
     mat.depthWrite = !translucent;
     mat.side = translucent ? THREE.FrontSide : THREE.DoubleSide;
 
-    mat.roughness = P.roughness;
-    mat.clearcoat = glass ? 0 : P.clearcoat;
+    const mode = glass ? 'realista' : this.mode; // a pele de vidro é a mesma em todos os modos
+    const realistic = mode === 'realista';
+    mat.roughness = realistic ? P.roughness : mode === 'atlas' ? 0.9 : 0.6;
+    mat.clearcoat = glass || !realistic ? 0 : P.clearcoat;
     mat.specularIntensity = glass ? 0.25 : 1; // vidro: quase sem reflexo de frente, para a borda (Fresnel) se destacar
     mat.clearcoatRoughness = P.clearcoatRoughness;
-    mat.sheen = P.sheen;
+    mat.sheen = realistic ? P.sheen : 0;
     mat.sheenRoughness = 0.5;
 
     const idBase = userData('idBase', 'float') as unknown as FloatNode; // os tipos do three não expõem os operadores neste nó
     const gid = idBase.add(float(batchIndirectIndex));
     const amount = textureLoad(this.nodes.stateTexture, ivec2(int(gid.mod(STATE_WIDTH)), int(gid.div(STATE_WIDTH).floor()))).r;
     const dim = this.nodes.dim as never;
+    const dimmed = mix(float(1), U.neighborDim, float(dim).mul(amount.oneMinus()));
 
     // 0 de frente, 1 na silhueta
     const facing = normalView.dot(positionViewDirection).abs().clamp(0, 1);
     const edge = facing.oneMinus();
-
-    // cor: preset com leve variação por peça (ou o vidro do tema, na pele)
-    const tint = float(1).add(hash(gid).sub(0.5).mul(PU.variation).mul(U.variationK));
-    const base = glass ? U.skinColor : PU.color.mul(tint);
-    mat.colorNode = base.mul(mix(float(1), U.neighborDim, float(dim).mul(amount.oneMinus())));
-    mat.opacityNode = glass ? mix(U.skinFacing, U.skinEdge, edge.pow(2)) : null;
-
-    // relevo procedural
-    mat.normalNode = !glass && P.detail.kind !== 'none' ? bumpMap(detailHeight(P.detail.kind, PU.scale as unknown as FloatNode).mul(PU.strength)) : null;
-
-    // emissão de cena = brilho do destaque + borda translúcida; só o brilho vai para o alvo `emissive` (bloom)
     const glow = U.glow.mul(amount).mul(U.glowStrength);
-    const rim = PU.rimColor.mul(edge.pow(3)).mul(PU.rim);
-    mat.emissiveNode = glass ? glow : glow.add(rim);
+    /** O que vai para o alvo `emissive` (vira bloom). */
+    let bloomSource: ReturnType<typeof glow.add> | typeof glow = glow;
+
+    mat.opacityNode = glass ? mix(U.skinFacing, U.skinEdge, edge.pow(2)) : null;
+    mat.normalNode = null;
+
+    if (mode === 'atlas') {
+      // cores didáticas chapadas por camada: metade da cor não depende da luz
+      const flat = this.atlasColor(layer);
+      mat.colorNode = flat.mul(0.55).mul(dimmed);
+      mat.emissiveNode = flat.mul(0.45).mul(dimmed).add(glow);
+    } else if (mode === 'holografico') {
+      // peça escura com a borda luminosa na cor de destaque do tema (opaco: os ids continuam exatos)
+      const rimLight = U.accent.mul(edge.pow(2.6));
+      mat.colorNode = U.accent.mul(0.03).mul(dimmed);
+      mat.emissiveNode = rimLight.mul(0.9).mul(dimmed).add(glow);
+      bloomSource = glow.add(rimLight.mul(0.1).mul(dimmed));
+    } else {
+      // realista: preset com leve variação por peça (ou o vidro do tema, na pele)
+      const tint = float(1).add(hash(gid).sub(0.5).mul(PU.variation).mul(U.variationK));
+      const base = glass ? U.skinColor : PU.color.mul(tint);
+      mat.colorNode = base.mul(dimmed);
+      if (!glass && P.detail.kind !== 'none') {
+        mat.normalNode = bumpMap(detailHeight(P.detail.kind, PU.scale as unknown as FloatNode).mul(PU.strength));
+      }
+      // borda translúcida entra na emissão de cena, mas não no bloom
+      mat.emissiveNode = glass ? glow : glow.add(PU.rimColor.mul(edge.pow(3)).mul(PU.rim));
+    }
+
     mat.mrtNode = mrt({
       // alfa 0 em material translúcido: não apaga o brilho de quem está atrás
-      emissive: vec4(glow, translucent ? 0 : 1),
+      emissive: vec4(bloomSource, translucent ? 0 : 1),
       id: opacity >= PICKABLE_OPACITY ? vec4(gid.mod(256).div(255), gid.div(256).floor().div(255), amount, 1) : vec4(0, 0, 0, 0),
     });
   }

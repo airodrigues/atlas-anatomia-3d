@@ -232,3 +232,75 @@ test('numa peça fina, o contorno não cobre o brilho do destaque', async ({ pag
   expect(coreAfter.near).toBe(0); // mas o miolo não foi coberto pela cor do contorno
   expect(colorDelta(coreAfter, coreBefore)).toBeGreaterThan(6); // e acendeu
 });
+
+/** Percorre uma linha horizontal e devolve, por estrutura, os x em que ela está sob o ponteiro. */
+async function runsOnLine(page: Page, cx: number, cy: number, from: number, to: number) {
+  const runs: { id: string; layer: string; xs: number[] }[] = [];
+  for (let dx = from; dx <= to; dx += 1) {
+    const hit = await atlas<string | null>(page, `a.pickAt(${cx + dx}, ${cy})`);
+    const last = runs.at(-1);
+    if (hit && last?.id === hit && last.xs.at(-1) === cx + dx - 1) last.xs.push(cx + dx);
+    else if (hit) runs.push({ id: hit, layer: await atlas<string>(page, `a.layerOf('${hit}')`), xs: [cx + dx] });
+  }
+  return runs;
+}
+const widestOf = (runs: { layer: string; xs: number[] }[], layer: string) =>
+  runs.filter((r) => r.layer === layer).sort((p, q) => q.xs.length - p.xs.length)[0];
+
+for (const mode of ['realista', 'holografico', 'atlas']) {
+  test(`modo ${mode}: detecção e destaque funcionam, sem erro`, async ({ page }) => {
+    const logs = watchConsole(page);
+    await open(page);
+    await page.getByTestId('modo').selectOption(mode);
+    await expect.poll(() => atlas(page, 'a.mode')).toBe(mode);
+    await page.waitForTimeout(800);
+    expect(await atlas(page, `a.pickAt(...a.screenOf('body-of-sternum'))`)).toBe('body-of-sternum');
+    await hoverOn(page, 'patella-l');
+    await page.waitForTimeout(300);
+    expect(await atlas<number>(page, `a.scaleOf('patella-l')`)).toBeGreaterThan(1.04);
+    // camada ligada depois nasce no modo atual
+    await atlas(page, `a.setLayer('joints', true)`);
+    await atlas(page, 'a.whenIdle()');
+    await page.waitForTimeout(500);
+    expect(logs).toEqual([]);
+  });
+}
+
+test('modo Atlas: artérias vermelhas, veias azuis e ossos todos da mesma cor', async ({ page }) => {
+  await open(page);
+  await atlas(page, `a.setMode('atlas')`);
+  await atlas(page, `a.setLayer('skin', false)`); // mede a cor da peça, sem o vidro da pele por cima
+  await page.waitForTimeout(800);
+  const [cx, cy] = await atlas<[number, number]>(page, `a.screenOf('femur-l', 0.5)`);
+  const runs = await runsOnLine(page, cx, cy, -80, 30);
+  const artery = widestOf(runs, 'arteries')!;
+  const vein = widestOf(runs, 'veins')!;
+  const core = (r: { xs: number[] }) => ({ x: r.xs[Math.floor(r.xs.length / 2)]! - 1, y: cy - 1, width: 2, height: 2 });
+  const a = (await pixelStats(page, core(artery))).mean;
+  const v = (await pixelStats(page, core(vein))).mean;
+  expect(a[0] - a[2]).toBeGreaterThan(60); // vermelho
+  expect(v[2] - v[0]).toBeGreaterThan(60); // azul
+  const bone = async (id: string) => {
+    const [x, y] = await atlas<[number, number]>(page, `a.screenOf('${id}')`);
+    return pixelStats(page, { x: x - 3, y: y - 3, width: 6, height: 6 });
+  };
+  expect(colorDelta(await bone('patella-l'), await bone('patella-r'))).toBeLessThan(45);
+});
+
+test('modo Holográfico: as peças são escuras por dentro e luminosas na borda', async ({ page }) => {
+  await open(page, '?tema=escuro');
+  await atlas(page, `a.setMode('holografico')`);
+  await page.waitForTimeout(800);
+  // só o esqueleto e de perto, para a silhueta da patela não ter nada na frente nem ao lado
+  for (const l of ['skin', 'organs', 'arteries', 'veins', 'heart', 'brain', 'nerves']) await atlas(page, `a.setLayer('${l}', false)`);
+  await atlas(page, `a.view([0.08, 0.44, 0.05], 0.45)`);
+  await page.waitForTimeout(800);
+  const [cx, cy] = await atlas<[number, number]>(page, `a.screenOf('patella-l')`);
+  const patella = (await runsOnLine(page, cx, cy, -120, 120)).find((r) => r.id === 'patella-l')!;
+  expect(patella.xs.length).toBeGreaterThan(30);
+  const mid = patella.xs[Math.floor(patella.xs.length / 2)]!;
+  const inner = (await pixelStats(page, { x: mid - 3, y: cy - 3, width: 6, height: 6 })).luma;
+  const left = (await pixelStats(page, { x: patella.xs[0]!, y: cy - 3, width: 4, height: 6 })).luma;
+  const right = (await pixelStats(page, { x: patella.xs.at(-1)! - 3, y: cy - 3, width: 4, height: 6 })).luma;
+  expect(Math.max(left, right) - inner).toBeGreaterThan(15);
+});
