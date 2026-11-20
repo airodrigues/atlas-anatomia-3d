@@ -161,31 +161,6 @@ export function remanescente(count: number, seed: number): Float32Array {
   return out;
 }
 
-/** Versão anterior do remanescente (casca ondulada), guardada para comparação: na página de teste, `?explosao=antiga`. */
-export function remanescenteAntigo(count: number, seed: number): Float32Array {
-  const r = seeded(seed);
-  const out = new Float32Array(count * 4);
-  // ondulações: várias ondas na direção, positivas e negativas, para a casca não puxar para um lado só
-  const ondas = Array.from({ length: 9 }, () => ({ d: direction(r), f: 2 + r() * 5, fase: r() * 6.28, a: 0.05 + r() * 0.07 }));
-  for (let i = 0; i < count; i++) {
-    const [dx, dy, dz] = direction(r);
-    let onda = 0;
-    let filamento = 0;
-    for (const o of ondas) {
-      const dot = dx * o.d[0] + dy * o.d[1] + dz * o.d[2];
-      onda += o.a * Math.sin(dot * o.f + o.fase);
-      filamento = Math.max(filamento, Math.abs(Math.sin(dot * (o.f + 5) + o.fase)) ** 18); // faixas finas e brilhantes
-    }
-    const interno = r() < 0.22;
-    const casca = 2.3 * (1 + onda);
-    // os pontos dos filamentos ficam colados na casca; os outros formam uma névoa mais grossa
-    const rad = interno ? casca * Math.cbrt(r()) * 0.92 : casca * (1 + gauss(r) * (filamento > 0.3 ? 0.012 : 0.05));
-    const b = interno ? 0.1 + r() * 0.3 : Math.min(1, 0.3 + 0.6 * filamento + r() * 0.2);
-    out.set([dx * rad, dy * rad, dz * rad, b], i * 4);
-  }
-  return out;
-}
-
 /** Disco de poeira em volta do Sol recém-nascido: fino, com braços suaves e concentração no centro. */
 export function disco(count: number, seed: number): Float32Array {
   const r = seeded(seed);

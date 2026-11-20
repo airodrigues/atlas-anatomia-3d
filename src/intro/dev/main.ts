@@ -5,7 +5,6 @@ import { mount } from 'svelte';
 import Intro, { type AtlasHandle } from '../Intro.svelte';
 import { cssRgba, PALETTE } from '../palette.ts';
 import { createShapeStore, type ShapeStore } from '../shape-store.ts';
-import { remanescenteAntigo } from '../shapes-procedural.ts';
 import type { ShapeId } from '../timeline.ts';
 
 const q = new URLSearchParams(location.search);
@@ -35,9 +34,7 @@ atlas.catch(() => {}); // a falha é tratada pelo componente
 // armazém de formas, com uma falha de propósito quando pedido
 const real = createShapeStore(600_000);
 const falha = q.get('falha') as ShapeId | null;
-const comFalha: ShapeStore = falha ? { ...real, get: (id) => (id === falha ? Promise.reject(new Error(`falha de propósito em ${id}`)) : real.get(id)) } : real;
-// ?explosao=antiga: mostra o remanescente anterior, para comparar com o novo
-const store: ShapeStore = q.get('explosao') === 'antiga' ? { ...comFalha, get: (id) => (id === 'remanescente' ? Promise.resolve(remanescenteAntigo(Number(q.get('n') ?? 600_000), 31)) : comFalha.get(id)) } : comFalha;
+const store: ShapeStore = falha ? { ...real, get: (id) => (id === falha ? Promise.reject(new Error(`falha de propósito em ${id}`)) : real.get(id)) } : real;
 
 mount(Intro, {
   target: document.getElementById('abertura')!,
