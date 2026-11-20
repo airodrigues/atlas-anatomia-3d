@@ -193,7 +193,7 @@ interface Transit {
   stagger: number;
   ease: (x: number) => number;
 }
-const SUAVE: Transit = { swirl: 2.2, puff: 0.25, noise: 0.3, stagger: 0.55, ease: smooth };
+const SUAVE: Transit = { swirl: 2.6, puff: 0.7, noise: 0.5, stagger: 0.5, ease: smooth };
 /** Como as partículas viajam até cada forma. */
 function transit(to: ShapeId): Transit {
   switch (to) {

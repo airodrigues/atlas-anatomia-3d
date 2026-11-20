@@ -64,10 +64,9 @@ const corMedia = async (page: Page) => {
     const c = new OffscreenCanvas(img.width, img.height).getContext('2d')!;
     c.drawImage(img, 0, 0);
     const d = c.getImageData(0, 0, img.width, img.height).data;
-    const s = [0, 0, 0];
-    let n = 0;
-    for (let i = 0; i < d.length; i += 4) if (d[i]! + d[i + 1]! + d[i + 2]! > 120) { s[0] += d[i]!; s[1] += d[i + 1]!; s[2] += d[i + 2]!; n++; }
-    return n ? s.map((v) => v / n) : [0, 0, 0];
+    let r = 0, g = 0, b = 0, n = 0;
+    for (let i = 0; i < d.length; i += 4) if (d[i]! + d[i + 1]! + d[i + 2]! > 120) { r += d[i]!; g += d[i + 1]!; b += d[i + 2]!; n++; }
+    return n ? [r / n, g / n, b / n] : [0, 0, 0];
   }, png);
 };
 
@@ -83,4 +82,41 @@ test('a explosão espalha a luz; a Terra nasce quente e termina azul', async ({ 
   await page.evaluate(() => (window as any).__intro.seek(43.5));
   const fria = await corMedia(page);
   expect(fria[2]!).toBeGreaterThan(fria[0]!);                // azul
+});
+
+test('escada da vida: nítida com a forma parada, espalhada no meio da transição', async ({ page }) => {
+  await abrir(page, '?pausa');
+  for (const [parada, meio] of [[46.8, 48.4], [50.6, 52], [54.2, 55.6], [57.8, 59.2], [61.4, 62.8]]) {
+    await page.evaluate((x) => (window as any).__intro.seek(x), parada);
+    const nitida = await claros(page);
+    await page.evaluate((x) => (window as any).__intro.seek(x), meio);
+    expect(await claros(page), `transição em ${meio}s`).toBeGreaterThan(nitida * 1.15);
+  }
+});
+
+test('ato final: figura humana em pé, no centro, com a cabeça perto do topo', async ({ page }) => {
+  await abrir(page, '?pausa&t=67');
+  const png = (await page.screenshot()).toString('base64');
+  const caixa = await page.evaluate(async (b64) => {
+    const img = new Image();
+    img.src = 'data:image/png;base64,' + b64;
+    await img.decode();
+    const c = new OffscreenCanvas(img.width, img.height).getContext('2d')!;
+    c.drawImage(img, 0, 0);
+    const d = c.getImageData(0, 0, img.width, img.height).data;
+    const porColuna = new Uint32Array(img.width);
+    const porLinha = new Uint32Array(img.height);
+    for (let y = 0; y < img.height * 0.78; y += 2) for (let x = 0; x < img.width; x += 2) { // 0,78: acima da faixa dos textos
+      const i = (y * img.width + x) * 4;
+      if (d[i]! + d[i + 1]! + d[i + 2]! > 300) { porColuna[x]!++; porLinha[y]!++; }
+    }
+    // estrelas de fundo e faíscas soltas acendem poucos pixels por coluna; a figura acende dezenas
+    let x0 = img.width, x1 = 0, y0 = img.height;
+    for (let x = 0; x < img.width; x++) if (porColuna[x]! > 12) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); }
+    for (let y = 0; y < img.height; y++) if (porLinha[y]! > 12) { y0 = Math.min(y0, y); }
+    return { cx: (x0 + x1) / 2 / img.width, topo: y0 / img.height, w: (x1 - x0) / img.width };
+  }, png);
+  expect(caixa.cx).toBeCloseTo(0.5, 1);
+  expect(caixa.topo).toBeLessThan(0.15); // no atlas a cabeça fica a cerca de 8% do topo
+  expect(caixa.w).toBeLessThan(0.3);     // corpo estreito e em pé, não uma nuvem espalhada
 });
