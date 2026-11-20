@@ -41,3 +41,8 @@ export function mixColor(a: number, b: number, k: number): number {
 export function dimColor(a: number, k: number): number {
   return mixColor(0, a, k);
 }
+
+/** Cor de CSS a partir de um trio "r, g, b" da paleta e de uma opacidade. */
+export function cssRgba(triplet: string, alpha: number): string {
+  return `rgba(${triplet}, ${Math.min(1, Math.max(0, alpha)).toFixed(3)})`;
+}

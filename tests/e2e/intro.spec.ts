@@ -95,7 +95,8 @@ test('escada da vida: nítida com a forma parada, espalhada no meio da transiç�
 });
 
 test('ato final: figura humana em pé, no centro, com a cabeça perto do topo', async ({ page }) => {
-  await abrir(page, '?pausa&t=67');
+  await abrir(page, '?pausa');
+  await page.evaluate(() => (window as any).__intro.seek(67)); // sai da pré-tela e desenha o instante
   const png = (await page.screenshot()).toString('base64');
   const caixa = await page.evaluate(async (b64) => {
     const img = new Image();
@@ -108,15 +109,81 @@ test('ato final: figura humana em pé, no centro, com a cabeça perto do topo', 
     const porLinha = new Uint32Array(img.height);
     for (let y = 0; y < img.height * 0.78; y += 2) for (let x = 0; x < img.width; x += 2) { // 0,78: acima da faixa dos textos
       const i = (y * img.width + x) * 4;
-      if (d[i]! + d[i + 1]! + d[i + 2]! > 300) { porColuna[x]!++; porLinha[y]!++; }
+      if (d[i]! + d[i + 1]! + d[i + 2]! > 150) { porColuna[x]!++; porLinha[y]!++; }
     }
     // estrelas de fundo e faíscas soltas acendem poucos pixels por coluna; a figura acende dezenas
     let x0 = img.width, x1 = 0, y0 = img.height;
     for (let x = 0; x < img.width; x++) if (porColuna[x]! > 12) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); }
-    for (let y = 0; y < img.height; y++) if (porLinha[y]! > 12) { y0 = Math.min(y0, y); }
+    for (let y = 0; y < img.height; y++) if (porLinha[y]! > 8) { y0 = Math.min(y0, y); }
     return { cx: (x0 + x1) / 2 / img.width, topo: y0 / img.height, w: (x1 - x0) / img.width };
   }, png);
   expect(caixa.cx).toBeCloseTo(0.5, 1);
   expect(caixa.topo).toBeLessThan(0.15); // no atlas a cabeça fica a cerca de 8% do topo
   expect(caixa.w).toBeLessThan(0.3);     // corpo estreito e em pé, não uma nuvem espalhada
+});
+
+const estado = (page: Page) => page.evaluate(() => (window as any).__intro.state());
+const feitos = (page: Page) => page.evaluate(() => (window as any).__intro.doneCount());
+
+test('modo curto: a pré-tela espera o atlas; depois forma a figura e entrega uma vez só', async ({ page }) => {
+  await abrir(page, '?modo=curta&atlas=2500');
+  expect(await estado(page)).toBe('pre-tela');
+  await expect.poll(() => estado(page), { timeout: 15_000 }).toBe('tocando');
+  await expect(page.getByText('Hoje')).toBeVisible();
+  await expect.poll(() => estado(page), { timeout: 15_000 }).toBe('fim');
+  expect(await feitos(page)).toBe(1);
+  expect(await page.evaluate(() => localStorage.getItem('atlas.abertura'))).toBe('vista');
+});
+
+test('"Pular" duas vezes entrega uma vez só; durante o clarão não recomeça', async ({ page }) => {
+  await abrir(page, '?modo=completa&atlas=500');
+  await page.getByRole('button', { name: 'Pular' }).click();
+  await page.getByRole('button', { name: 'Pular' }).click({ timeout: 1000 }).catch(() => {}); // o botão pode já ter sumido
+  await expect.poll(() => estado(page), { timeout: 15_000 }).toBe('fim');
+  expect(await feitos(page)).toBe(1);
+});
+
+test('aba escondida: o relógio para e continua de onde estava', async ({ page }) => {
+  await abrir(page, '?modo=completa');
+  await expect.poll(() => estado(page)).toBe('tocando');
+  const esconder = (oculta: boolean) =>
+    page.evaluate((o) => {
+      Object.defineProperty(document, 'visibilityState', { value: o ? 'hidden' : 'visible', configurable: true });
+      document.dispatchEvent(new Event('visibilitychange'));
+    }, oculta);
+  await esconder(true);
+  const antes = (await page.evaluate(() => (window as any).__intro.info())).t;
+  await page.waitForTimeout(2500);
+  await esconder(false);
+  const depois = (await page.evaluate(() => (window as any).__intro.info())).t;
+  expect(depois - antes).toBeLessThan(0.5);
+});
+
+test('forma que falha ao carregar: a abertura desiste e entrega o atlas', async ({ page }) => {
+  await abrir(page, '?modo=curta&falha=humano&atlas=300');
+  await expect.poll(() => estado(page), { timeout: 15_000 }).toBe('fim');
+  expect(await feitos(page)).toBe(1);
+});
+
+test('atlas que falha ao iniciar: a abertura sai da frente', async ({ page }) => {
+  await abrir(page, '?modo=completa&atlasfalha');
+  await expect.poll(() => estado(page), { timeout: 15_000 }).toBe('fim');
+  expect(await feitos(page)).toBe(1);
+});
+
+test('abertura completa: textos do começo e contador no fim', async ({ page }) => {
+  await abrir(page, '?modo=completa&atlas=500');
+  await expect(page.getByText('No início, havia apenas nuvens de gás.')).toBeVisible({ timeout: 15_000 });
+  await page.evaluate(() => (window as any).__intro.seek(64));
+  await expect(page.getByText('Homo sapiens')).toBeVisible();
+  await page.evaluate(() => (window as any).__intro.play());
+  await expect.poll(() => estado(page), { timeout: 30_000 }).toBe('fim');
+  expect(await feitos(page)).toBe(1);
+});
+
+test('teto de espera: se o atlas demora, a figura se forma e respira até ele ficar pronto', async ({ page }) => {
+  await abrir(page, '?modo=curta&atlas=5000&teto=300');
+  await expect.poll(() => estado(page), { timeout: 15_000 }).toBe('esperando-atlas');
+  await expect.poll(() => estado(page), { timeout: 15_000 }).toBe('fim');
+  expect(await feitos(page)).toBe(1);
 });

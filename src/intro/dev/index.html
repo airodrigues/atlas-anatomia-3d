@@ -7,13 +7,12 @@
     <link rel="icon" href="data:," />
     <style>
       html, body { margin: 0; height: 100%; overflow: hidden; }
-      canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
-      #leitura { position: fixed; top: 8px; left: 10px; font: 12px system-ui, sans-serif; opacity: 0.6; font-variant-numeric: tabular-nums; pointer-events: none; }
+      #atlas-falso { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; font: 16px system-ui, sans-serif; visibility: hidden; }
     </style>
   </head>
   <body>
-    <canvas id="tela"></canvas>
-    <div id="leitura"></div>
+    <div id="atlas-falso">(aqui entra o atlas)</div>
+    <div id="abertura"></div>
     <script type="module" src="./main.ts"></script>
   </body>
 </html>
