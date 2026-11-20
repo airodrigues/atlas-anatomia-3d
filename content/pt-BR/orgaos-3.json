@@ -1,0 +1,401 @@
+[
+  {
+    "key": "digestive-system", "nome": "Sistema digestório", "alvoDoMouse": false,
+    "funcao": "Transforma os alimentos em nutrientes que o corpo consegue absorver e elimina o que sobra.",
+    "oQueFaz": "Vai da boca ao ânus. A comida é triturada na boca, misturada a sucos no estômago e desmontada no intestino delgado, onde os nutrientes passam para o sangue. O intestino grosso retira a água e forma as fezes. Fígado, vesícula e pâncreas ajudam com a bile e as enzimas.",
+    "problemas": [
+      { "nome": "Gastroenterite (infecção intestinal)", "sintomas": ["Diarreia", "Enjoo e vômitos", "Cólicas e, às vezes, febre"] },
+      { "nome": "Prisão de ventre", "sintomas": ["Evacuar poucas vezes na semana", "Fezes duras e esforço para evacuar", "Barriga estufada"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "mouth", "nome": "Boca", "alvoDoMouse": false,
+    "funcao": "Recebe e tritura os alimentos, começa a digestão com a saliva e participa da fala.",
+    "oQueFaz": "Dentes, língua, bochechas e saliva trabalham juntos para transformar a comida em uma massa fácil de engolir. A boca também molda os sons da voz e é uma das entradas de ar para a respiração.",
+    "problemas": [
+      { "nome": "Afta", "sintomas": ["Ferida pequena e dolorida na parte interna da boca", "Ardor ao comer alimentos ácidos ou salgados", "Melhora sozinha em alguns dias"] },
+      { "nome": "Candidíase oral (sapinho)", "sintomas": ["Placas brancas na língua e nas bochechas", "Ardor na boca", "Gosto alterado"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "gingiva", "nome": "Gengiva", "alvoDoMouse": false,
+    "funcao": "Recobre o osso em volta dos dentes e veda a entrada de bactérias.",
+    "oQueFaz": "É a mucosa firme e rosada que abraça o colo de cada dente. Quando saudável não sangra na escovação. O acúmulo de placa bacteriana entre o dente e a gengiva é o que a inflama.",
+    "problemas": [
+      { "nome": "Gengivite", "sintomas": ["Gengiva vermelha e inchada", "Sangramento ao escovar ou passar fio dental", "Mau hálito"] },
+      { "nome": "Periodontite", "sintomas": ["Gengiva que se retrai e deixa o dente parecendo mais comprido", "Dentes moles", "Pus ou gosto ruim na boca"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "soft-palate", "nome": "Palato mole (céu da boca mole)", "alvoDoMouse": false,
+    "funcao": "Fecha a passagem para o nariz na hora de engolir e ajuda a formar os sons da fala.",
+    "oQueFaz": "É a parte de trás do céu da boca, feita de músculo, que termina na úvula (a campainha). Ao engolir, ele sobe e impede que a comida vá para o nariz. Durante o sono, quando relaxa demais, pode vibrar.",
+    "problemas": [
+      { "nome": "Ronco e apneia do sono", "sintomas": ["Ronco alto", "Pausas na respiração durante o sono", "Sonolência durante o dia"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "salivary-glands", "nome": "Glândulas salivares", "alvoDoMouse": false,
+    "funcao": "Produzem a saliva, que umedece a boca, protege os dentes e começa a digestão.",
+    "oQueFaz": "As maiores são três pares: as parótidas, na frente das orelhas; as submandibulares, sob a mandíbula; e as sublinguais, sob a língua. A saliva chega à boca por pequenos canais.",
+    "problemas": [
+      { "nome": "Pedra na glândula salivar (cálculo salivar)", "sintomas": ["Inchaço e dor sob a mandíbula ou na bochecha ao comer", "Boca seca", "Melhora entre as refeições"] },
+      { "nome": "Boca seca", "sintomas": ["Sensação de boca pegajosa", "Dificuldade para engolir alimentos secos", "Mais cáries"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "parotid-gland", "nome": "Glândula parótida", "alvoDoMouse": false,
+    "funcao": "É a maior glândula salivar; produz saliva rica em enzimas que começam a digerir o amido.",
+    "oQueFaz": "Fica na frente e abaixo da orelha, uma de cada lado. A saliva sai por um canal que desemboca na bochecha, perto dos dentes de cima. O nervo facial passa por dentro dela.",
+    "problemas": [
+      { "nome": "Caxumba", "sintomas": ["Inchaço dolorido na frente e abaixo da orelha", "Febre", "Dor ao mastigar ou engolir"] },
+      { "nome": "Infecção bacteriana da parótida", "sintomas": ["Inchaço quente e vermelho de um lado só", "Dor forte", "Febre"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "submandibular-gland", "nome": "Glândula submandibular", "alvoDoMouse": false,
+    "funcao": "Produz boa parte da saliva que fica na boca fora das refeições.",
+    "oQueFaz": "Fica embaixo da mandíbula, uma de cada lado. O canal dela sobe e se abre sob a língua, perto do freio. Por ser um canal comprido e que sobe, é onde mais se formam pedras de saliva.",
+    "problemas": [
+      { "nome": "Pedra no canal da glândula (cálculo salivar)", "sintomas": ["Inchaço dolorido sob a mandíbula na hora de comer", "Dor que alivia depois da refeição", "Caroço palpável sob a língua"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "pharynx", "nome": "Faringe (garganta)",
+    "funcao": "É a passagem comum do ar e dos alimentos, entre o nariz e a boca e o esôfago e a laringe.",
+    "oQueFaz": "Tem três partes: a de trás do nariz, a de trás da boca e a de baixo, que se divide em esôfago e laringe. Ao engolir, seus músculos empurram a comida para o esôfago enquanto a laringe se fecha.",
+    "problemas": [
+      { "nome": "Faringite (dor de garganta)", "sintomas": ["Dor ao engolir", "Garganta vermelha e arranhando", "Febre e ínguas no pescoço"] },
+      { "nome": "Refluxo que chega à garganta", "sintomas": ["Pigarro frequente", "Sensação de bolo na garganta", "Rouquidão pela manhã"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "epiglottis", "nome": "Epiglote", "alvoDoMouse": false,
+    "funcao": "Tampa a entrada da laringe na hora de engolir, para a comida não ir para os pulmões.",
+    "oQueFaz": "É uma lâmina de cartilagem em forma de folha, atrás da língua. Fica levantada enquanto respiramos e se dobra para trás quando engolimos, desviando o alimento para o esôfago.",
+    "problemas": [
+      { "nome": "Engasgo", "sintomas": ["Tosse forte e repentina durante a refeição", "Dificuldade para respirar ou falar", "Rosto vermelho ou arroxeado"] },
+      { "nome": "Epiglotite (inflamação da epiglote)", "sintomas": ["Dor de garganta intensa e febre", "Dificuldade para engolir, com baba", "Respiração ruidosa e difícil"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "duodenum", "nome": "Duodeno", "alvoDoMouse": false,
+    "funcao": "Primeira parte do intestino delgado; recebe a comida do estômago, a bile e o suco do pâncreas.",
+    "oQueFaz": "Tem a forma de um C em volta da cabeça do pâncreas. É onde o ácido que vem do estômago é neutralizado e onde a bile e as enzimas se misturam ao alimento para a digestão continuar.",
+    "problemas": [
+      { "nome": "Úlcera duodenal", "sintomas": ["Dor em queimação na boca do estômago", "Dor que aparece com o estômago vazio ou de madrugada", "Fezes escuras quando há sangramento"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "colon", "nome": "Cólon", "alvoDoMouse": false,
+    "funcao": "Absorve água e sais do que sobrou da digestão e forma as fezes.",
+    "oQueFaz": "É a maior parte do intestino grosso. Sobe pelo lado direito da barriga, atravessa por cima e desce pelo lado esquerdo até o reto. Abriga bilhões de bactérias que ajudam a aproveitar fibras.",
+    "problemas": [
+      { "nome": "Síndrome do intestino irritável", "sintomas": ["Cólicas que aliviam ao evacuar", "Diarreia, prisão de ventre ou as duas alternadas", "Barriga estufada e gases"] },
+      { "nome": "Diverticulite", "sintomas": ["Dor na parte de baixo da barriga, mais à esquerda", "Febre", "Mudança no ritmo do intestino"] },
+      { "nome": "Pólipos e câncer de cólon", "sintomas": ["Sangue nas fezes", "Mudança persistente no ritmo do intestino", "No início costuma não dar sintomas"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "vermiform-appendix", "nome": "Apêndice", "alvoDoMouse": false,
+    "funcao": "Pequena bolsa ligada ao começo do intestino grosso; abriga tecido de defesa e bactérias do intestino.",
+    "oQueFaz": "Tem o tamanho de um dedo mínimo e fica na parte de baixo e à direita da barriga. Quando sua abertura entope, as bactérias se multiplicam lá dentro e ele inflama.",
+    "problemas": [
+      { "nome": "Apendicite", "sintomas": ["Dor que começa perto do umbigo e vai para a parte de baixo e à direita da barriga", "Enjoo e falta de apetite", "Febre baixa e dor que piora ao andar ou tossir"] }
+    ],
+    "curiosidade": "Vive-se normalmente sem o apêndice.",
+    "revisado": false
+  },
+  {
+    "key": "bile-duct", "nome": "Colédoco (canal da bile)", "alvoDoMouse": false,
+    "funcao": "Leva a bile do fígado e da vesícula até o intestino.",
+    "oQueFaz": "É o canal final das vias biliares. Desce por trás do duodeno, atravessa a cabeça do pâncreas e se abre no intestino junto com o canal do pâncreas.",
+    "problemas": [
+      { "nome": "Pedra no colédoco", "sintomas": ["Pele e olhos amarelados", "Urina escura e fezes claras", "Dor na parte de cima da barriga, à direita"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "respiratory-system", "nome": "Sistema respiratório", "alvoDoMouse": false,
+    "funcao": "Leva o ar até os pulmões, onde o oxigênio entra no sangue e o gás carbônico sai.",
+    "oQueFaz": "O ar entra pelo nariz ou pela boca, passa pela faringe, pela laringe e pela traqueia e se distribui pelos brônquios até os alvéolos. No caminho ele é aquecido, umedecido e filtrado.",
+    "problemas": [
+      { "nome": "Resfriado e gripe", "sintomas": ["Nariz escorrendo ou entupido", "Tosse e dor de garganta", "Febre e dor no corpo, mais fortes na gripe"] },
+      { "nome": "Asma", "sintomas": ["Chiado no peito", "Falta de ar em crises", "Tosse que piora à noite"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "nose", "nome": "Nariz", "alvoDoMouse": false,
+    "funcao": "Filtra, aquece e umedece o ar que respiramos e abriga o sentido do olfato.",
+    "oQueFaz": "Os pelos e o muco da cavidade nasal prendem poeira e microrganismos. As conchas nasais aumentam a superfície de contato com o ar. No teto da cavidade ficam as células que percebem os cheiros.",
+    "problemas": [
+      { "nome": "Rinite alérgica", "sintomas": ["Espirros em sequência", "Coriza clara e nariz entupido", "Coceira no nariz e nos olhos"] },
+      { "nome": "Sangramento nasal", "sintomas": ["Sangue saindo por uma narina", "Costuma parar ao apertar o nariz por alguns minutos", "Sangue que escorre para a garganta"] },
+      { "nome": "Desvio de septo", "sintomas": ["Nariz entupido de um lado", "Ronco", "Sinusites de repetição"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "bronchi", "nome": "Brônquios", "alvoDoMouse": false,
+    "funcao": "São os tubos que levam o ar da traqueia para dentro de cada pulmão.",
+    "oQueFaz": "A traqueia se divide em dois brônquios principais, um para cada pulmão. Eles se ramificam como uma árvore em tubos cada vez mais finos. A parede tem músculo, que pode estreitar a passagem, e cílios que varrem o muco para fora.",
+    "problemas": [
+      { "nome": "Bronquite aguda", "sintomas": ["Tosse com catarro", "Chiado no peito", "Cansaço e febre baixa"] },
+      { "nome": "Asma", "sintomas": ["Chiado no peito", "Falta de ar em crises", "Aperto no peito"] },
+      { "nome": "Bronquite crônica (DPOC)", "sintomas": ["Tosse com catarro na maior parte dos dias", "Falta de ar aos esforços", "Piora com o cigarro"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "urinary-system", "nome": "Sistema urinário", "alvoDoMouse": false,
+    "funcao": "Filtra o sangue, elimina resíduos pela urina e controla a quantidade de água e sais do corpo.",
+    "oQueFaz": "Os rins produzem a urina, que desce pelos ureteres até a bexiga. A bexiga a guarda até a hora de urinar, quando sai pela uretra.",
+    "problemas": [
+      { "nome": "Infecção urinária", "sintomas": ["Ardor ao urinar", "Vontade de urinar toda hora, saindo pouco", "Urina turva ou com cheiro forte"] },
+      { "nome": "Pedra nos rins (cálculo renal)", "sintomas": ["Dor forte nas costas ou no lado da barriga, em ondas", "Sangue na urina", "Enjoo"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "renal-pelvis", "nome": "Pelve renal (bacinete)", "alvoDoMouse": false,
+    "funcao": "Recolhe a urina produzida pelo rim e a encaminha para o ureter.",
+    "oQueFaz": "Tem a forma de um funil e fica na parte de dentro do rim. A urina goteja das pirâmides do rim para pequenos cálices, que se juntam na pelve.",
+    "problemas": [
+      { "nome": "Pielonefrite (infecção do rim)", "sintomas": ["Febre com calafrios", "Dor nas costas, de um lado", "Ardor ao urinar"] },
+      { "nome": "Pedra parada na saída do rim", "sintomas": ["Dor forte nas costas, em ondas", "Sangue na urina", "Enjoo e vômitos"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "ureter", "nome": "Ureter", "alvoDoMouse": false,
+    "funcao": "Leva a urina de cada rim até a bexiga.",
+    "oQueFaz": "É um tubo fino e musculoso, um de cada lado. Suas paredes se contraem em ondas e empurram a urina para baixo, mesmo com a pessoa deitada.",
+    "problemas": [
+      { "nome": "Pedra no ureter (cólica renal)", "sintomas": ["Dor muito forte nas costas que desce para a virilha", "Dor em ondas, sem posição que alivie", "Sangue na urina"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "urethra", "nome": "Uretra", "alvoDoMouse": false,
+    "funcao": "É o canal por onde a urina sai da bexiga; no homem, também leva o sêmen.",
+    "oQueFaz": "Na mulher é curta e se abre à frente da vagina. No homem é mais longa: atravessa a próstata e o pênis. Músculos em volta dela controlam a saída da urina.",
+    "problemas": [
+      { "nome": "Uretrite (inflamação da uretra)", "sintomas": ["Ardor ao urinar", "Secreção pela uretra", "Coceira no canal"] },
+      { "nome": "Incontinência urinária", "sintomas": ["Perda de urina ao tossir, rir ou fazer esforço", "Vontade súbita e difícil de segurar", "Necessidade de usar absorvente"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "male-genital-system", "nome": "Sistema genital masculino", "alvoDoMouse": false,
+    "funcao": "Produz os espermatozoides e os hormônios masculinos e leva o sêmen para fora do corpo.",
+    "oQueFaz": "Os espermatozoides nascem nos testículos, amadurecem no epidídimo e sobem pelo ducto deferente. No caminho recebem os líquidos das glândulas seminais e da próstata, formando o sêmen, que sai pela uretra.",
+    "problemas": [
+      { "nome": "Infecções sexualmente transmissíveis", "sintomas": ["Secreção pela uretra", "Feridas ou verrugas na região genital", "Ardor ao urinar"] },
+      { "nome": "Infertilidade masculina", "sintomas": ["Dificuldade do casal para engravidar", "Costuma não dar outros sintomas"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "penis", "nome": "Pênis",
+    "funcao": "Órgão da relação sexual e da saída da urina no homem.",
+    "oQueFaz": "É formado por três cilindros de tecido esponjoso: dois corpos cavernosos e um corpo esponjoso, que envolve a uretra e termina na glande. Na ereção, esses tecidos se enchem de sangue.",
+    "problemas": [
+      { "nome": "Disfunção erétil", "sintomas": ["Dificuldade para ter ou manter a ereção", "Ereção menos firme", "Pode ser sinal de problema de circulação"] },
+      { "nome": "Fimose", "sintomas": ["Pele que não deixa expor a glande", "Dor ou dificuldade na ereção", "Inflamações de repetição"] },
+      { "nome": "Balanite (inflamação da glande)", "sintomas": ["Vermelhidão e coceira na glande", "Secreção sob a pele", "Ardor ao urinar"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "epididymis", "nome": "Epidídimo", "alvoDoMouse": false,
+    "funcao": "Guarda os espermatozoides e os amadurece depois que saem do testículo.",
+    "oQueFaz": "É um tubo muito enrolado, grudado na parte de trás de cada testículo. Os espermatozoides levam dias para atravessá-lo e saem dali prontos para se mover.",
+    "problemas": [
+      { "nome": "Epididimite (inflamação do epidídimo)", "sintomas": ["Dor e inchaço atrás do testículo", "Vermelhidão e calor no saco escrotal", "Ardor ao urinar ou febre"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "ductus-deferens", "nome": "Ducto deferente", "alvoDoMouse": false,
+    "funcao": "Leva os espermatozoides do epidídimo até perto da próstata.",
+    "oQueFaz": "É um canal firme, um de cada lado, que sobe do saco escrotal, passa pela virilha e dá a volta por trás da bexiga. Ali se junta ao canal da glândula seminal.",
+    "problemas": [
+      { "nome": "Obstrução do ducto (uma causa de infertilidade)", "sintomas": ["Dificuldade do casal para engravidar", "Costuma não causar dor"] }
+    ],
+    "curiosidade": "A vasectomia é o corte desse canal dos dois lados.",
+    "revisado": false
+  },
+  {
+    "key": "endocrine-glands", "nome": "Glândulas endócrinas", "alvoDoMouse": false,
+    "funcao": "Produzem hormônios, mensageiros químicos que viajam pelo sangue e regulam o corpo.",
+    "oQueFaz": "Incluem a hipófise, a pineal, a tireoide, as paratireoides, as suprarrenais, parte do pâncreas e as gônadas. Os hormônios controlam crescimento, metabolismo, sono, reprodução e a resposta ao estresse.",
+    "problemas": [
+      { "nome": "Desequilíbrio hormonal", "sintomas": ["Cansaço sem explicação", "Ganho ou perda de peso sem mudar a alimentação", "Alterações de humor, sono ou menstruação"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "hypophysis", "nome": "Hipófise (pituitária)",
+    "funcao": "Comanda outras glândulas do corpo e produz o hormônio do crescimento.",
+    "oQueFaz": "Tem o tamanho de uma ervilha e fica na base do cérebro, logo abaixo do hipotálamo, que a controla. Seus hormônios regulam a tireoide, as suprarrenais, os ovários e os testículos, a produção de leite e a quantidade de água do corpo.",
+    "problemas": [
+      { "nome": "Adenoma de hipófise (tumor benigno)", "sintomas": ["Dor de cabeça", "Perda da visão lateral", "Alterações hormonais, como menstruação irregular ou saída de leite"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "pineal-gland", "nome": "Glândula pineal", "alvoDoMouse": false,
+    "funcao": "Produz a melatonina, o hormônio que avisa o corpo que é noite.",
+    "oQueFaz": "É uma glândula minúscula no centro do cérebro. Ela recebe dos olhos a informação de claro e escuro e solta melatonina quando escurece, ajudando a regular o relógio do sono.",
+    "problemas": [
+      { "nome": "Sono desregulado (como no jet lag e no trabalho em turnos)", "sintomas": ["Dificuldade para pegar no sono no horário desejado", "Sonolência durante o dia", "Cansaço e irritação"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "parathyroid-glands", "nome": "Paratireoides",
+    "funcao": "Controlam a quantidade de cálcio no sangue.",
+    "oQueFaz": "São em geral quatro glândulas do tamanho de um grão de arroz, coladas atrás da tireoide. Seu hormônio retira cálcio dos ossos, aumenta a absorção no intestino e reduz a perda pela urina.",
+    "problemas": [
+      { "nome": "Hiperparatireoidismo (hormônio em excesso)", "sintomas": ["Ossos fracos e dores nos ossos", "Pedras nos rins", "Cansaço e, muitas vezes, nenhum sintoma"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "suprarenal-gland", "nome": "Glândula suprarrenal (adrenal)", "alvoDoMouse": false,
+    "funcao": "Produz o cortisol, a adrenalina e hormônios que controlam o sal e a pressão.",
+    "oQueFaz": "Fica em cima de cada rim. A parte de fora produz cortisol e aldosterona; a de dentro solta adrenalina nas situações de susto ou esforço, acelerando o coração.",
+    "problemas": [
+      { "nome": "Síndrome de Cushing (cortisol em excesso)", "sintomas": ["Ganho de peso no tronco e rosto arredondado", "Estrias largas e arroxeadas", "Pressão alta e fraqueza"] },
+      { "nome": "Insuficiência adrenal (doença de Addison)", "sintomas": ["Cansaço e fraqueza", "Pressão baixa e tontura ao levantar", "Escurecimento da pele"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "cornea", "nome": "Córnea", "alvoDoMouse": false,
+    "funcao": "É a janela transparente da frente do olho; deixa a luz entrar e faz a maior parte do foco.",
+    "oQueFaz": "Cobre a íris e a pupila como o vidro de um relógio. Não tem vasos sanguíneos e é muito sensível: um cisco já provoca dor e lágrimas.",
+    "problemas": [
+      { "nome": "Ceratite (inflamação ou infecção da córnea)", "sintomas": ["Dor no olho", "Olho vermelho e lacrimejando", "Incômodo com a luz e visão embaçada"] },
+      { "nome": "Ceratocone", "sintomas": ["Visão embaçada que piora aos poucos", "Troca frequente do grau dos óculos", "Imagens distorcidas"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "iris", "nome": "Íris", "alvoDoMouse": false,
+    "funcao": "É a parte colorida do olho; controla a quantidade de luz que entra.",
+    "oQueFaz": "Funciona como o diafragma de uma câmera. Seus músculos fecham a pupila na claridade e a abrem no escuro. A cor depende da quantidade de pigmento.",
+    "problemas": [
+      { "nome": "Uveíte anterior (irite)", "sintomas": ["Olho vermelho e dolorido", "Incômodo forte com a luz", "Visão embaçada"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "lens", "nome": "Cristalino (lente do olho)", "alvoDoMouse": false,
+    "funcao": "Ajusta o foco para enxergar de perto e de longe.",
+    "oQueFaz": "É uma lente transparente e flexível atrás da íris. Um músculo em volta muda sua curvatura conforme a distância do que olhamos. Com a idade ele endurece e fica menos transparente.",
+    "problemas": [
+      { "nome": "Catarata", "sintomas": ["Visão embaçada, como através de um vidro fosco", "Cores desbotadas", "Ofuscamento com faróis e luz forte"] },
+      { "nome": "Presbiopia (vista cansada)", "sintomas": ["Dificuldade para ler de perto", "Necessidade de afastar o texto para enxergar", "Cansaço nos olhos ao ler"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "retina", "nome": "Retina", "alvoDoMouse": false,
+    "funcao": "Transforma a luz em sinais nervosos, que seguem pelo nervo óptico até o cérebro.",
+    "oQueFaz": "Forra o fundo do olho por dentro. Tem células para a visão em pouca luz e células para as cores e os detalhes, concentradas no centro, na mácula.",
+    "problemas": [
+      { "nome": "Descolamento de retina", "sintomas": ["Flashes de luz", "Muitos pontos escuros flutuando de repente", "Sombra ou cortina cobrindo parte da visão"] },
+      { "nome": "Retinopatia diabética", "sintomas": ["No início não dá sintomas", "Visão embaçada ou com manchas", "Perda de visão aos poucos"] },
+      { "nome": "Degeneração macular", "sintomas": ["Mancha no centro da visão", "Linhas retas que parecem tortas", "Dificuldade para ler e reconhecer rostos"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "vitreous-body", "nome": "Corpo vítreo", "alvoDoMouse": false,
+    "funcao": "Preenche o interior do olho e ajuda a manter sua forma.",
+    "oQueFaz": "É um gel transparente que ocupa o espaço entre o cristalino e a retina. Com o tempo fica mais líquido e pode formar pequenos grumos, que fazem sombra na retina.",
+    "problemas": [
+      { "nome": "Moscas volantes", "sintomas": ["Pontos ou fios escuros que flutuam na visão", "Aparecem mais ao olhar para fundos claros", "Movem-se junto com o olho"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "lacrimal-gland", "nome": "Glândula lacrimal", "alvoDoMouse": false,
+    "funcao": "Produz a lágrima, que lubrifica, limpa e protege a superfície do olho.",
+    "oQueFaz": "Fica na parte de cima e de fora da órbita. A lágrima se espalha a cada piscada e escoa por dois pontinhos no canto interno das pálpebras até o nariz — por isso o nariz escorre quando choramos.",
+    "problemas": [
+      { "nome": "Olho seco", "sintomas": ["Ardor e sensação de areia nos olhos", "Olhos vermelhos", "Visão que embaça e melhora ao piscar"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "external-ear", "nome": "Orelha externa", "alvoDoMouse": false,
+    "funcao": "Capta o som e o conduz pelo canal do ouvido até o tímpano.",
+    "oQueFaz": "É formada pela orelha propriamente dita e pelo canal auditivo. A pele do canal produz cera, que prende poeira e protege contra infecções.",
+    "problemas": [
+      { "nome": "Otite externa (ouvido de nadador)", "sintomas": ["Dor que piora ao puxar a orelha", "Coceira no canal do ouvido", "Secreção e sensação de ouvido tampado"] },
+      { "nome": "Rolha de cera", "sintomas": ["Ouvido tampado", "Audição diminuída", "Zumbido"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "tympanic-membrane", "nome": "Tímpano", "alvoDoMouse": false,
+    "funcao": "Vibra com o som e passa a vibração para os ossinhos do ouvido.",
+    "oQueFaz": "É uma membrana fina no fundo do canal do ouvido, que separa a orelha externa da média. O primeiro dos três ossinhos, o martelo, fica preso nela.",
+    "problemas": [
+      { "nome": "Perfuração do tímpano", "sintomas": ["Dor súbita no ouvido", "Audição diminuída", "Saída de secreção ou sangue"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "middle-ear", "nome": "Orelha média (ouvido médio)", "alvoDoMouse": false,
+    "funcao": "Amplifica as vibrações do tímpano e as leva até a orelha interna.",
+    "oQueFaz": "É uma pequena cavidade cheia de ar atrás do tímpano, com três ossinhos em cadeia: martelo, bigorna e estribo. A tuba auditiva a liga à garganta e iguala a pressão.",
+    "problemas": [
+      { "nome": "Otite média", "sintomas": ["Dor de ouvido", "Febre", "Audição abafada"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "auditory-tube", "nome": "Tuba auditiva", "alvoDoMouse": false,
+    "funcao": "Liga a orelha média à garganta e iguala a pressão dos dois lados do tímpano.",
+    "oQueFaz": "Fica fechada a maior parte do tempo e se abre ao engolir ou bocejar. É por isso que o ouvido destampa quando engolimos na descida da serra ou do avião.",
+    "problemas": [
+      { "nome": "Ouvido tampado (tuba que não abre bem)", "sintomas": ["Sensação de pressão no ouvido", "Audição abafada", "Estalos ao engolir"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "internal-ear", "nome": "Orelha interna (ouvido interno)", "alvoDoMouse": false,
+    "funcao": "Transforma o som em sinais nervosos e informa ao cérebro a posição e o movimento da cabeça.",
+    "oQueFaz": "Fica dentro do osso temporal. Tem duas partes: a cóclea, da audição, e o labirinto do equilíbrio, com o vestíbulo e três canais em arco cheios de líquido.",
+    "problemas": [
+      { "nome": "Labirintite e vertigem", "sintomas": ["Sensação de que tudo está girando", "Enjoo e vômitos", "Desequilíbrio ao andar"] },
+      { "nome": "Zumbido", "sintomas": ["Chiado ou apito que só a pessoa ouve", "Piora no silêncio", "Pode vir com perda de audição"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "cochlea", "nome": "Cóclea", "alvoDoMouse": false,
+    "funcao": "É o órgão da audição: transforma as vibrações do som em sinais nervosos.",
+    "oQueFaz": "Tem a forma de um caracol cheio de líquido. As vibrações movem esse líquido e dobram células com cílios muito finos; cada região responde a um tom, dos agudos na base aos graves na ponta.",
+    "problemas": [
+      { "nome": "Perda de audição por ruído ou pela idade", "sintomas": ["Dificuldade para entender conversas em lugares barulhentos", "Necessidade de aumentar o volume", "Zumbido"] }
+    ],
+    "curiosidade": "As células com cílios da cóclea não se renovam: as que morrem não são repostas.",
+    "revisado": false
+  }
+]
