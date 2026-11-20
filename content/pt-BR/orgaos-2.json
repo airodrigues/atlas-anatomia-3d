@@ -34,7 +34,7 @@
     "funcao": "Guarda a urina que vem dos rins até a hora de urinar.",
     "oQueFaz": "A bexiga é uma bolsa muscular e elástica. Quando enche, envia o sinal de vontade de urinar; ao contrair, expulsa a urina pela uretra.",
     "problemas": [
-      { "nome": "Infecção urinária (cistite)", "sintomas": ["Ardor ao urinar", "Vontade de urinar toda hora", "Urina turva ou com cheiro forte"] },
+      { "nome": "Infecção urinária (cistite)", "sintomas": ["Ardor ao urinar", "Vontade de urinar toda hora", "Urina turva ou com cheiro forte"], "bomSaber": ["Acontece mais em mulheres, porque a uretra delas é curta"] },
       { "nome": "Incontinência urinária", "sintomas": ["Perda de urina ao tossir ou rir", "Vontade súbita e difícil de segurar", "Acordar várias vezes para urinar"] }
     ],
     "revisado": false

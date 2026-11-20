@@ -33,6 +33,9 @@ export const TAG_INGLES = 'nome técnico em inglês';
 export const ROTULO_INGLES = 'Em inglês';
 export const ROTULO_BOM_SABER = 'Bom saber';
 export const AVISO = 'Conteúdo educativo. Não substitui avaliação médica.';
+/** Limites do corpo feminino, sempre à vista quando ele está escolhido. */
+export const NOTA_FEMININO =
+  'Os órgãos femininos vêm de outro modelo e foram encaixados neste corpo, que é masculino: posição, tamanho e formato são aproximados. Não há vulva, e da vagina só aparece a parte de cima.';
 /** Registro de que o aviso geral foi lido; mudar a versão faz o aviso reaparecer para todos. */
 export const AVISO_KEY = 'atlas.aviso';
 export const AVISO_VERSION = '1';

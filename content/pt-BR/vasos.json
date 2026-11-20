@@ -15,7 +15,7 @@
     "oQueFaz": "As coronárias nascem no começo da aorta e contornam o coração. Como o coração trabalha sem parar, depende delas o tempo todo.",
     "problemas": [
       { "nome": "Doença coronariana (placas de gordura)", "sintomas": ["Dor ou aperto no peito ao esforço (angina)", "Falta de ar", "Cansaço fácil"] },
-      { "nome": "Infarto (artéria entupida de repente)", "sintomas": ["Dor forte no peito que não passa", "Dor no braço, no queixo ou nas costas", "Suor frio e enjoo"], "bomSaber": ["É uma emergência"] }
+      { "nome": "Infarto (artéria entupida de repente)", "sintomas": ["Dor forte no peito que não passa", "Dor no braço, no queixo ou nas costas", "Suor frio e enjoo"], "bomSaber": ["É uma emergência", "Em mulheres pode vir sem dor forte no peito: cansaço, falta de ar, enjoo, dor nas costas"] }
     ],
     "revisado": false
   },

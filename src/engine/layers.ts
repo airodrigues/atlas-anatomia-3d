@@ -1,4 +1,5 @@
-import { ALL_LAYERS, type Layer, type Manifest } from '../../tools/pipeline/types.ts';
+import { ALL_LAYERS, type Layer, type Manifest, type Sex } from '../../tools/pipeline/types.ts';
+import { DEFAULT_BODY } from './body.ts';
 import { DEFAULT_LAYER_STATE } from './tissue-colors.ts';
 
 /** Ordem de carga: o que aparece primeiro na vista inicial vem antes. */
@@ -7,15 +8,23 @@ export const LOAD_ORDER: readonly Layer[] = [...PRIORITY, ...ALL_LAYERS.filter((
 
 type Listener = (layer: Layer, on: boolean) => void;
 
-/** Quais camadas estão ligadas e quais chunks cada uma precisa. */
+/** Quais camadas estão ligadas, que corpo está escolhido e quais chunks cada camada precisa nesse corpo. */
 export class LayerState {
   private readonly on: Record<Layer, boolean>;
   private readonly chunks = new Map<Layer, string[]>();
   private readonly listeners = new Set<Listener>();
+  /** Chunks que só um dos corpos usa. */
+  private readonly chunkSex = new Map<string, Sex>();
+  private readonly bodyListeners = new Set<(body: Sex) => void>();
+  private current: Sex;
 
-  constructor(manifest: Manifest, initial: Partial<Record<Layer, boolean>> = {}) {
+  constructor(manifest: Manifest, initial: Partial<Record<Layer, boolean>> = {}, body: Sex = DEFAULT_BODY) {
     this.on = { ...DEFAULT_LAYER_STATE, ...initial };
-    for (const c of manifest.chunks) this.chunks.set(c.layer, [...(this.chunks.get(c.layer) ?? []), c.name]);
+    this.current = body;
+    for (const c of manifest.chunks) {
+      this.chunks.set(c.layer, [...(this.chunks.get(c.layer) ?? []), c.name]);
+      if (c.sex) this.chunkSex.set(c.name, c.sex);
+    }
     for (const list of this.chunks.values()) list.sort();
   }
 
@@ -29,8 +38,24 @@ export class LayerState {
     for (const cb of [...this.listeners]) cb(layer, on);
   }
 
+  get body(): Sex {
+    return this.current;
+  }
+
+  setBody(body: Sex): void {
+    if (this.current === body) return;
+    this.current = body;
+    for (const cb of [...this.bodyListeners]) cb(body);
+  }
+
+  onBody(cb: (body: Sex) => void): () => void {
+    this.bodyListeners.add(cb);
+    return () => this.bodyListeners.delete(cb);
+  }
+
+  /** Chunks da camada usados pelo corpo escolhido. */
   chunksOf(layer: Layer): string[] {
-    return this.chunks.get(layer) ?? [];
+    return (this.chunks.get(layer) ?? []).filter((c) => (this.chunkSex.get(c) ?? this.current) === this.current);
   }
 
   /** Chunks de camadas ligadas que ainda não foram carregados, na ordem de prioridade. */

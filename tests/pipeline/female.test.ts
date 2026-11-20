@@ -35,6 +35,10 @@ describe('de que corpo é cada peça', () => {
       ['cardiovascular', 'Left testicular artery', ['Abdominal aorta']],
       ['cardiovascular', 'Right testicular vein', []],
       ['regions', 'Urogenital region', ['Regions of perineum']],
+      // descem até o escroto: no corpo feminino ficariam para fora da pele
+      ['cardiovascular', 'External pudendal veins', ['Great saphenous vein']],
+      ['cardiovascular', 'Superficial external pudendal artery', ['Femoral artery']],
+      ['nervous', 'Genital branch of genitofemoral nerve', ['Genitofemoral nerve']],
     ] as const) expect(sexOf(system, base, [...ancestry]), base).toBe('m');
   });
 
@@ -44,6 +48,8 @@ describe('de que corpo é cada peça', () => {
       ['visceral', 'Genital systems', []],
       ['cardiovascular', 'Internal pudendal artery', []],
       ['nervous', 'Pudendal nerve', ['Sacral plexus']],
+      ['nervous', 'Femoral branch of genitofemoral nerve', ['Genitofemoral nerve']],
+      ['cardiovascular', 'Deep external pudendal artery', ['Femoral artery']],
       ['regions', 'Anal region', ['Regions of perineum']],
       ['regions', 'Mammary region', ['Pectoral region']],
       ['muscular', 'External anal sphincter', ['Perineal muscles']],

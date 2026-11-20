@@ -10,7 +10,8 @@ test('renderiza em WebGPU real as camadas iniciais', async ({ page }) => {
   expect(a.backend).toBe('webgpu'); // reserva silenciosa reprova
   expect(a.errors).toEqual([]);
   const all = await (await page.request.get('/data/structures.json')).json();
-  expect(a.structureCount).toBe(all.filter((s: any) => !s.isGroup && ON.includes(s.layer)).length);
+  // as peças só do corpo feminino ficam em chunks próprios, que o corpo masculino (padrão) não baixa
+  expect(a.structureCount).toBe(all.filter((s: any) => !s.isGroup && ON.includes(s.layer) && s.sex !== 'f').length);
   // não é uma tela preta: o tórax tem pixels claros
   await page.waitForTimeout(500);
   expect((await pixelStats(page, { x: 760, y: 200, width: 80, height: 80 })).luma).toBeGreaterThan(40);

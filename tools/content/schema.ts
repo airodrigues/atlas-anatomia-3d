@@ -57,7 +57,7 @@ export const ALERTA_OBRIGATORIO: RegExp[] = [
   /^Aneurisma\b/,
   /^Engasgo\b/,
   /^Apendicite\b/,
-  /^Torção do testículo\b/,
+  /^Torção do testículo\b/, /^Torção do ovário\b/, /^Gravidez ectópica\b/,
   /^Ruptura do baço\b/,
   /^Traumatismo craniano\b/,
   /^Hematoma subdural\b/,

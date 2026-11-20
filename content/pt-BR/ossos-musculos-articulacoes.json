@@ -7,7 +7,7 @@
     "oQueFaz": "O fêmur é o osso da coxa, o mais longo e um dos mais resistentes do corpo. A cabeça arredondada, em cima, encaixa no quadril; embaixo, ele forma o joelho com a tíbia e a patela. Nele se prendem os grandes músculos que fazem andar, correr e levantar.",
     "problemas": [
       { "nome": "Fratura do colo do fêmur", "sintomas": ["Dor forte no quadril ou na virilha depois de uma queda", "Não consegue apoiar a perna", "Perna mais curta ou virada para fora"] },
-      { "nome": "Osteoporose", "sintomas": ["Fratura com queda leve", "Perda de altura com os anos"], "bomSaber": ["Costuma não dar sintomas"] }
+      { "nome": "Osteoporose", "sintomas": ["Fratura com queda leve", "Perda de altura com os anos"], "bomSaber": ["Costuma não dar sintomas", "Acontece mais em mulheres depois da menopausa"] }
     ],
     "curiosidade": "O fêmur responde por cerca de um quarto da altura de uma pessoa.",
     "revisado": false

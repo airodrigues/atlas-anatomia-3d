@@ -101,6 +101,8 @@ test('créditos citam os modelos e a Wikipédia', async ({ page }) => {
   await open(page);
   await page.getByRole('button', { name: 'Créditos' }).click();
   const dialog = page.getByTestId('creditos');
+  await expect(dialog).toContainText('HRA 3D Reference Object Library');
+  await expect(dialog).toContainText('CC BY 4.0');
   for (const name of ['BodyParts3D', 'Z-Anatomy', 'Wikipédia', 'CC BY-SA']) await expect(dialog).toContainText(name);
   await dialog.getByRole('button', { name: 'Fechar' }).click();
   await expect(dialog).toHaveCount(0);

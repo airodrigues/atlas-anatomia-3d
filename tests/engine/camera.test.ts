@@ -32,3 +32,15 @@ test('a faixa de altura vem das caixas das peças (pele ou esqueleto), ignorando
   expect(heightRangeOf([[[0, 0.02, 0], [1, 1.2, 1]], null, [[0, 0.5, 0], [1, 1.74, 1]]])).toEqual([0.02, 1.74]);
   expect(heightRangeOf([])).toBeNull();
 });
+
+import { cutWindowOf, CUT_MAX_RADIUS } from '../../src/engine/camera-math.ts';
+
+test('janela de corte: do tamanho da parte em foco; sem janela para partes grandes ou sem caixa', () => {
+  const organ = cutWindowOf([[-0.03, 0.85, -0.06], [0.03, 0.91, 0]]);
+  expect(organ.center).toEqual([0, 0.88, -0.03]);
+  expect(organ.radius).toBeCloseTo(Math.hypot(0.06, 0.06, 0.06) / 2, 6);
+  expect(organ.radius).toBeLessThan(CUT_MAX_RADIUS);
+  // um sistema inteiro (ou o corpo) não abre janela: esconderia metade de tudo
+  expect(cutWindowOf([[-0.3, 0, -0.2], [0.3, 1.7, 0.2]]).radius).toBe(0);
+  expect(cutWindowOf(null).radius).toBe(0);
+});

@@ -20,6 +20,8 @@ export class BatchStore {
   private readonly byLayer = new Map<Layer, THREE.BatchedMesh[]>();
   private readonly chunks = new Set<string>();
   private readonly layerVisible = new Map<Layer, boolean>();
+  /** Lotes usando a versão dos materiais com a janela de corte. */
+  private cut = false;
 
   constructor(
     private readonly scene: THREE.Scene,
@@ -79,8 +81,10 @@ export class BatchStore {
       vertices += mesh.geometry.attributes.position!.count;
       indices += mesh.geometry.index!.count;
     }
-    const batch = new THREE.BatchedMesh(run.length, vertices, indices, this.materials.get(layer, tissue));
+    const batch = new THREE.BatchedMesh(run.length, vertices, indices, this.materials.get(layer, tissue, this.cut));
     batch.name = `${layer}|${tissue}|${run[0]!.gid}`;
+    batch.userData.layer = layer;
+    batch.userData.tissue = tissue;
     batch.perObjectFrustumCulled = true;
     batch.sortObjects = false;
     batch.frustumCulled = false; // o descarte fino é por instância
@@ -95,6 +99,13 @@ export class BatchStore {
     this.byLayer.set(layer, [...(this.byLayer.get(layer) ?? []), batch]);
     this.scene.add(batch);
     this.onBatch(batch);
+  }
+
+  /** Troca todos os lotes para a versão dos materiais com (ou sem) a janela de corte. */
+  setCut(on: boolean): void {
+    if (on === this.cut) return;
+    this.cut = on;
+    for (const b of this.all) b.material = this.materials.get(b.userData.layer as Layer, b.userData.tissue as Tissue, on);
   }
 
   setLayerVisible(layer: Layer, on: boolean): void {

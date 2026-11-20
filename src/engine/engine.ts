@@ -10,7 +10,7 @@ import { HighlightController } from './highlight.ts';
 import { ContentIndex, type ContentJson, type Info, type NameOrigin } from './content-index.ts';
 import { Navigation } from './navigation.ts';
 import { easeOutCubic } from './hover-math.ts';
-import { heightRangeOf, shiftToHeight } from './camera-math.ts';
+import { cutWindowOf, heightRangeOf, shiftToHeight } from './camera-math.ts';
 import { slugify } from '../../tools/pipeline/names.ts';
 import { Picker } from './picking.ts';
 import { buildPostFx } from './postfx.ts';
@@ -24,6 +24,8 @@ import { createRenderer, type Backend } from './renderer.ts';
 import { createEnvironment } from './environment.ts';
 import { applyThemeUniforms, createThemeUniforms } from './theme-uniforms.ts';
 import { DEFAULT_THEME, THEMES, type ThemeId } from './themes.ts';
+
+import { DEFAULT_BODY, type Body } from './body.ts';
 
 export interface EngineStats {
   backend: Backend;
@@ -85,6 +87,10 @@ export interface Engine {
   readonly mode: ViewMode;
   setMode(mode: ViewMode): void;
   onMode(cb: (mode: ViewMode) => void): () => void;
+  /** Corpo mostrado: no feminino somem as peças masculinas e entram as femininas (baixadas na primeira vez). */
+  readonly body: Body;
+  setBody(body: Body): void;
+  onBody(cb: (body: Body) => void): () => void;
   stats(): EngineStats;
   dispose(): void;
 }
@@ -109,6 +115,8 @@ export interface AtlasTestHook {
   /** Acende estruturas sem depender do mouse (medições e capturas). */
   highlight(ids: string[]): void;
   whenIdle(): Promise<void>;
+  /** Falso enquanto os materiais com a janela de corte ainda estão sendo preparados (logo depois de uma carga). */
+  warm: boolean;
   /** Detecta em coordenadas CSS da janela (espera o próximo quadro). */
   pickAt(cssX: number, cssY: number): Promise<string | null>;
   /** Projeção em CSS de um ponto da bbox da estrutura (fy: 0 = base, 1 = topo). */
@@ -136,6 +144,8 @@ export interface AtlasTestHook {
   refreshShadows(): void;
   mode: ViewMode;
   setMode(mode: ViewMode): void;
+  body: Body;
+  setBody(body: Body): void;
   /** Enquadra um ponto: alvo (m), distância (m) e ângulo horizontal (graus; 0 = frente). */
   view(target: [number, number, number], distance: number, degrees?: number): void;
   /** Estado da câmera: alvo, posição e distância entre os dois. */
@@ -159,14 +169,14 @@ const CAMERA_Y = 1.0;
 const MIN_DISTANCE = 0.08;
 const MAX_DISTANCE = 6;
 
-export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL?: boolean; theme?: ThemeId } = {}): Promise<Engine> {
+export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL?: boolean; theme?: ThemeId; body?: Body } = {}): Promise<Engine> {
   const [manifest, structures, contentJson] = await Promise.all([
     fetch('/data/manifest.json').then((r) => r.json() as Promise<Manifest>),
     fetch('/data/structures.json').then((r) => r.json() as Promise<Structure[]>),
     fetch('/data/content.json').then((r) => r.json() as Promise<ContentJson>),
   ]);
   const registry = new StructureRegistry(structures);
-  const layers = new LayerState(manifest);
+  const layers = new LayerState(manifest, {}, opts.body ?? DEFAULT_BODY);
   const ctx = await createRenderer(canvas, opts);
   const { scene, camera, renderer } = ctx;
   const U = createThemeUniforms();
@@ -204,7 +214,8 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
   const focusTexture = new THREE.DataTexture(focusData, STATE_WIDTH, rows, THREE.RedFormat, THREE.UnsignedByteType);
   focusTexture.needsUpdate = true;
   const focusK = uniform(0);
-  const materials = new MaterialFactory({ stateTexture, dim, theme: U, focusTexture, focusK });
+  const cut = { eye: uniform(new THREE.Vector3()), center: uniform(new THREE.Vector3()), radius: uniform(0) };
+  const materials = new MaterialFactory({ stateTexture, dim, theme: U, focusTexture, focusK, cut });
   const store = new BatchStore(scene, materials, registry, (batch) => env.setShadowFlags(batch));
   /** Opacidade de camada (null = padrão): muda o material e quem projeta/recebe sombra. */
   const setLayerOpacity = (layer: Layer, opacity: number | null) => {
@@ -230,7 +241,10 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     layers,
     manifest,
     fetchChunk,
-    addChunk: (chunk, layer, meshes) => store.addChunk(chunk, layer, meshes),
+    addChunk: (chunk, layer, meshes) => {
+      store.addChunk(chunk, layer, meshes);
+      applyBody(); // o chunk pode trazer peças do outro corpo
+    },
   });
   for (const layer of ALL_LAYERS) store.setLayerVisible(layer, layers.isOn(layer));
   layers.onChange((layer, on) => store.setLayerVisible(layer, on));
@@ -289,10 +303,17 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
   let hoveredId: string | null = null;
   /** Peças-mãe escondidas para as subpartes aparecerem (ex.: fígado × segmentos). */
   const hiddenGids = new Set<number>();
+  /** Peças que não existem no corpo escolhido: escondidas à parte das do foco, para o foco nunca as reexibir. */
+  let body: Body = layers.body;
+  const otherBody = new Set<number>(registry.gidsOutside(body));
+  const sexedGids = [...registry.gidsOutside('f'), ...registry.gidsOutside('m')];
+  const applyBody = () => {
+    for (const g of sexedGids) store.setVisible(g, !otherBody.has(g) && !hiddenGids.has(g));
+  };
   /** Malhas de uma estrutura que estão de fato na tela (camada ligada, bloco carregado, não escondidas). */
   const BRANCH_LAYERS: ReadonlySet<Layer> = new Set(['arteries', 'veins', 'nerves']); // filho de malha = ramo, não parte
   const visibleGids = (id: string): number[] =>
-    registry.meshGidsOf(id, { stopAtMesh: BRANCH_LAYERS.has(registry.byId(id)?.layer ?? 'organs') }).filter((g) => layers.isOn(registry.get(g)!.layer) && store.isLoaded(g) && !hiddenGids.has(g));
+    registry.meshGidsOf(id, { stopAtMesh: BRANCH_LAYERS.has(registry.byId(id)?.layer ?? 'organs') }).filter((g) => layers.isOn(registry.get(g)!.layer) && store.isLoaded(g) && !hiddenGids.has(g) && !otherBody.has(g));
   const refreshHighlight = () => highlight.setTarget(hoveredId ? visibleGids(hoveredId) : []);
   const setPicked = (gid: number) => {
     const s = registry.get(gid);
@@ -381,7 +402,7 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
   const flyTo = (id: string | null) => {
     fly.fromPos.copy(camera.position);
     fly.fromTarget.copy(controls.target);
-    const box = id ? (registry.bboxOf(registry.meshGidsOf(id)) ?? registry.byId(id)?.bbox ?? null) : null;
+    const box = id ? (registry.bboxOf(registry.meshGidsOf(id, { body })) ?? registry.byId(id)?.bbox ?? null) : null;
     if (!box) {
       fly.toTarget.copy(TARGET);
       fly.toPos.set(TARGET.x, CAMERA_Y, DISTANCE);
@@ -407,21 +428,30 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     return inter / (vol(u) + vol(s.bbox) - inter) >= 0.9;
   };
   const focusListeners = new Set<(path: string[]) => void>();
+  /** Marca as peças do foco atual (só as do corpo escolhido). */
+  const paintFocus = () => {
+    const cur = nav.current;
+    focusData.fill(0);
+    if (cur) for (const g of registry.meshGidsOf(cur, { body })) focusData[g] = 255;
+    focusTexture.needsUpdate = true;
+    focusK.value = cur ? 1 : 0;
+    const window = cutWindowOf(cur ? registry.bboxOf(registry.meshGidsOf(cur, { body })) : null);
+    cut.center.value.set(...window.center);
+    cut.radius.value = window.radius;
+    store.setCut(window.radius > 0);
+  };
   let wasAtRoot = true;
   nav.onChange(() => {
     const cur = nav.current;
     // entrando em foco a partir do corpo: guarda a vista escolhida (altura, zoom, ângulo)
     if (cur && wasAtRoot) rootView = { pos: camera.position.clone(), target: controls.target.clone() };
     const hide = new Set(nav.path.filter(isSubdivided).map((id) => registry.gidOf(id)));
-    for (const g of hiddenGids) if (!hide.has(g)) store.setVisible(g, true);
+    for (const g of hiddenGids) if (!hide.has(g)) store.setVisible(g, !otherBody.has(g));
     for (const g of hide) store.setVisible(g, false);
     hiddenGids.clear();
     for (const g of hide) hiddenGids.add(g);
 
-    focusData.fill(0);
-    if (cur) for (const g of registry.meshGidsOf(cur)) focusData[g] = 255;
-    focusTexture.needsUpdate = true;
-    focusK.value = cur ? 1 : 0;
+    paintFocus();
 
     if (!cur && rootView) flyToView(rootView.pos, rootView.target);
     else flyTo(cur);
@@ -515,6 +545,40 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
   window.__atlas = hook;
   loader.start();
 
+  // A versão "com corte" de cada material é compilada na primeira vez que aparece na tela, e isso trava a imagem
+  // por um instante. Para a primeira entrada numa parte não travar no meio do voo da câmera, ela aparece uma vez
+  // logo depois de cada carga, com raio 0 (nada é cortado).
+  let warmPending = 0;
+  let warmedBatches = 0;
+  const warmCut = () => {
+    warmPending++;
+    void loader
+      .whenIdle()
+      .then(async () => {
+        if (nav.current || store.all.length === warmedBatches) return;
+        const count = store.all.length;
+        store.setCut(true);
+        env.invalidateShadows(); // a passada de sombra também tem a sua versão de cada material
+        await nextFrame();
+        await nextFrame();
+        // a compilação acontece na placa de vídeo, depois do quadro enviado: só está pronta quando ela termina
+        const device = (renderer.backend as { device?: { queue: { onSubmittedWorkDone(): Promise<void> } } }).device;
+        if (device) await device.queue.onSubmittedWorkDone();
+        store.setCut(cut.radius.value > 0); // se a pessoa entrou numa parte nesse meio-tempo, vale o que o foco decidiu
+        env.invalidateShadows();
+        await nextFrame();
+        if (device) await device.queue.onSubmittedWorkDone();
+        warmedBatches = count;
+      })
+      .finally(() => warmPending--);
+  };
+  warmCut();
+  layers.onChange((_layer, on) => {
+    if (on) warmCut();
+  });
+  layers.onBody(warmCut);
+  Object.defineProperty(hook, 'warm', { get: () => warmPending === 0 });
+
   const onResize = () => {
     ctx.resize();
     applyPostTheme();
@@ -522,6 +586,7 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
   window.addEventListener('resize', onResize);
   let wasHighlighting = false;
   const renderFrame = (dt: number) => {
+    cut.eye.value.copy(camera.position);
     if (fly.active) {
       fly.t = Math.min(1, fly.t + dt / FLY_MS);
       const k = easeOutCubic(fly.t);
@@ -606,6 +671,25 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
   };
   Object.defineProperty(hook, 'mode', { get: () => viewMode });
   hook.setMode = setMode;
+
+  const bodyListeners = new Set<(body: Body) => void>();
+  const setBody = (next: Body) => {
+    if (next === body) return;
+    body = next;
+    otherBody.clear();
+    for (const g of registry.gidsOutside(next)) otherBody.add(g);
+    applyBody();
+    layers.setBody(next); // baixa os chunks desse corpo que ainda faltam
+    // quem estava dentro de uma parte que não existe neste corpo volta ao corpo inteiro
+    if (nav.path.some((id) => !registry.inBody(id, next))) nav.home();
+    else paintFocus();
+    env.invalidateShadows();
+    refreshHighlight();
+    repick();
+    for (const cb of [...bodyListeners]) cb(next);
+  };
+  Object.defineProperty(hook, 'body', { get: () => body });
+  hook.setBody = setBody;
   hook.refreshShadows = () => env.invalidateShadows();
   hook.setAO = (on) => {
     post.aoStrength.value = on ? 1 : 0;
@@ -647,7 +731,7 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     layerProgress: (layer) => loader.progress(layer),
     onProgress: (cb) => loader.onProgress(cb),
     setLayerOpacity,
-    highlight: (ids) => highlight.setTarget(ids.flatMap((id) => registry.meshGidsOf(id))),
+    highlight: (ids) => highlight.setTarget(ids.flatMap((id) => registry.meshGidsOf(id, { body }))),
     stats,
     info: (id) => content.info(id),
     relatedOwner: (id) => {
@@ -656,7 +740,7 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
       if (!key || key.startsWith('@')) return null;
       // primeiro o ancestral que tem a ficha; senão (regra de órgão, área de fixação) a estrutura com essa ficha, de preferência do mesmo lado
       for (let p = registry.byId(id)?.parent; p; p = registry.byId(p)?.parent) if (content.info(p).own?.key === key) return p;
-      const owners = content.ownersOf(key);
+      const owners = content.ownersOf(key).filter((o) => registry.inBody(o, body));
       const side = registry.byId(id)?.side ?? null;
       return owners.find((o) => registry.byId(o)?.side === side) ?? owners[0] ?? null;
     },
@@ -666,7 +750,7 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
       const pt = content.ptName(id, !!s?.attachment);
       return { text: pt?.text ?? tecnico, origem: pt?.origem ?? 'ingles', side: s?.side ?? null, tecnico };
     },
-    subparts: (id) => (registry.byId(id)?.children ?? []).filter((c) => !registry.byId(c)?.attachment),
+    subparts: (id) => (registry.byId(id)?.children ?? []).filter((c) => !registry.byId(c)?.attachment && registry.inBody(c, body)),
     get cameraHeight() {
       return controls.target.y;
     },
@@ -699,6 +783,14 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     onMode: (cb) => {
       modeListeners.add(cb);
       return () => modeListeners.delete(cb);
+    },
+    get body() {
+      return body;
+    },
+    setBody,
+    onBody: (cb) => {
+      bodyListeners.add(cb);
+      return () => bodyListeners.delete(cb);
     },
     onTheme: (cb) => {
       themeListeners.add(cb);

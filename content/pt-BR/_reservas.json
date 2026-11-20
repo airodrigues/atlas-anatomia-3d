@@ -6,7 +6,7 @@
     "oQueFaz": "Os ossos formam a estrutura que dá forma ao corpo. Também guardam cálcio e, por dentro, abrigam a medula óssea, onde o sangue é produzido.",
     "problemas": [
       { "nome": "Fratura (osso quebrado)", "sintomas": ["Dor forte no local", "Inchaço e mancha roxa", "Dificuldade para mexer ou apoiar"] },
-      { "nome": "Osteoporose (osso enfraquecido)", "sintomas": ["Fraturas com pancadas leves", "Perda de altura com o tempo"], "bomSaber": ["Costuma não dar sintomas no início"] }
+      { "nome": "Osteoporose (osso enfraquecido)", "sintomas": ["Fraturas com pancadas leves", "Perda de altura com o tempo"], "bomSaber": ["Costuma não dar sintomas no início", "Acontece mais em mulheres depois da menopausa"] }
     ],
     "revisado": false
   },

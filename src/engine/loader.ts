@@ -35,6 +35,11 @@ export class ChunkLoader<M> {
     deps.layers.onChange((_layer, on) => {
       if (on && this.running) this.pump();
     });
+    // trocar de corpo muda quais chunks contam: avisa quem mostra o progresso e baixa o que faltar
+    deps.layers.onBody(() => {
+      for (const cb of [...this.listeners]) cb();
+      if (this.running) this.pump();
+    });
   }
 
   start(): void {

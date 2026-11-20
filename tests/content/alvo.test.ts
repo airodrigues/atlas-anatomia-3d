@@ -146,6 +146,9 @@ test('alerta obrigatório: condição que é emergência pelo nome não passa se
   expect(com('Meningite')).toMatch(/falta o alerta/);
   expect(com('Trombose venosa profunda (coágulo na veia)')).toMatch(/falta o alerta/);
   expect(com('Descolamento de retina', ['Costuma não doer'])).toMatch(/falta o alerta/); // observação qualquer não vale como alerta
+  expect(com('Gravidez ectópica (fora do útero)')).toMatch(/falta o alerta/);
+  expect(com('Torção do ovário')).toMatch(/falta o alerta/);
+  expect(com('Gravidez ectópica (fora do útero)', ['É uma emergência'])).toBe('');
   expect(com('Meningite', ['É uma emergência'])).toBe('');
   expect(com('Apendicite', ['Precisa de avaliação médica rápida'])).toBe('');
   expect(com('Doença das coronárias e infarto', ['O infarto é uma emergência'])).toBe('');

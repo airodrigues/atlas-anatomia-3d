@@ -303,3 +303,50 @@ Toda chave decidida · chave desconhecida, repetida ou que já tem ficha · term
 - **Testes:** os testes de navegador começam com o aviso já lido (configuração do Playwright); `tests/e2e/aviso.spec.ts` simula a primeira visita (aparece, diz o essencial, cabe na tela, não volta depois de "Entendi", reabre pelo rodapé).
 - **Correção de teste:** um teste da câmera conferia a posição antes de o voo começar e falhava de vez em quando; a espera foi corrigida (4 rodadas seguidas sem falha).
 - Testes: 173 de lógica/pipeline, 65 de navegador, benchmark nas duas resoluções, build.
+
+## Corpo feminino (Plano 8, 2026-11-20) — pedido do dono
+
+**Pedido:** "é imprescindível que tenhamos também um feminino, alguns órgãos são diferentes com doenças e sintomas diferentes". O dono aprovou baixar os arquivos e seguir o caminho A: órgãos femininos sobre o corpo atual, com um seletor.
+
+- **Por que não havia:** a fonte dos modelos (Z-Anatomy, sobre o BodyParts3D) é um único corpo masculino. Não encontrei corpo feminino completo e aberto com o mesmo detalhe.
+- **Fonte usada:** HRA 3D Reference Object Library (HuBMAP), feita a partir do Visible Human Female, CC BY 4.0. Foram baixados 11 arquivos (61 MB, em `vendor/hra-feminino/`, fora do git); o atlas usa 7: útero, ovários, tubas uterinas e mamas. O pipeline baixa esses 7 e confere a soma SHA-256 de cada um (`tools/pipeline/female/source.ts`): se a origem mudar, ele para.
+- **O que a HRA não tem** (conferido na lista oficial de órgãos): vagina, vulva e uretra femininas. Só existe a "junção cervicovaginal", a parte de cima da vagina, que entrou como "Vagina (parte de cima)".
+- **Não usados:** pele, pelve e bexiga da HRA (o corpo-base já tem; a pele dela não encaixa no nosso corpo) e a placenta (fora do escopo).
+
+### Encaixe (`tools/pipeline/female/`)
+- Os dois corpos usam metros, Y para cima, +X = lado esquerdo, +Z = frente; só muda a origem.
+- **Pelve:** translação fixa (x +0,015, y +0,851, z +0,029), escolhida para o útero ficar sobre a bexiga e à frente do reto do corpo-base. Ovários e tubas ficam ao lado dos vasos ilíacos.
+- **Mamas:** só transladar não serve (bordas soltas, lobos dentro do músculo peitoral). Cada mama é alinhada pelo mamilo e "assentada" sobre a pele do tórax: cada ponto mantém a altura acima do fundo da mama e passa a medi-la a partir da nossa pele. A espessura foi reduzida a 60% (a doadora era obesa) e afina até zero a 2 cm da borda. A peça de gordura da origem é a mama vista de fora e fica na camada da pele; lobos, ductos, seios lactíferos e ligamentos ficam nos órgãos.
+- **Pele genital:** a região urogenital da nossa pele é a genitália masculina. No feminino ela some e entra um fechamento neutro: uma ponte lisa que continua a pele vizinha (preenchimento por difusão num mapa de alturas visto de frente). A primeira tentativa, relaxar a malha masculina com a borda presa, deixava a superfície afundada e foi descartada.
+- **Uretra feminina:** tubo reto de 4 cm a partir do colo da bexiga. Cortar a uretra masculina não servia: ela desce 2 cm e vira para a frente.
+- **Simplificação:** as peças da origem chegam a 370 mil triângulos; cada uma tem um teto. Total: 32 peças, 123 mil triângulos.
+
+### Dados
+- `Structure.sex`: `f` para as peças femininas (32 malhas e 4 grupos); `m` para o que só existe ou só tem forma no corpo masculino (37): sistema genital masculino, uretra, pele urogenital, vasos do pênis e testiculares, e os vasos pudendos externos e o ramo genital do nervo genitofemoral, que no corpo-base descem até o escroto e ficariam para fora da pele feminina.
+- As peças femininas ficam em chunks próprios (`organs-female` 0,48 MB, `skin-female` 0,14 MB), que só o corpo feminino baixa. As raízes femininas são penduradas em grupos que já existiam (sistemas genitais, sistema urinário, regiões do períneo).
+- Licença por peça: CC BY 4.0 com crédito da HRA; as peças geradas aqui seguem a licença do corpo-base.
+
+### Motor e interface
+- `engine.setBody`: as peças do outro corpo ficam num conjunto de escondidas separado do conjunto do foco, e por isso sair de uma parte nunca as reexibe. Elas ficam fora do mouse, do destaque, do enquadramento, das subpartes e do botão "relacionado". Quem está dentro de uma parte que não existe no outro corpo volta ao corpo inteiro.
+- Seletor "Corpo: Masculino | Feminino" no topo do painel, lembrado no navegador; `?corpo=feminino` no endereço ganha da lembrança. **Padrão: masculino** (decisão minha, a confirmar com o dono).
+- No feminino, uma nota fica sempre à vista: os órgãos vêm de outro modelo, posição, tamanho e formato são aproximados, não há vulva e da vagina só aparece a parte de cima.
+- **Janela de corte no foco (novo, vale para os dois corpos):** o útero ficava invisível atrás do intestino e da bexiga, e não há como desligar só o intestino. Agora, dentro de uma parte de até 13 cm de raio, o que está fora do foco e na frente dela (entre a câmera e o centro da parte) não é desenhado nem pego pelo mouse. O mesmo vale para próstata, pâncreas e rins. Partes maiores (um sistema inteiro) não abrem janela. Custo e como foi contornado: com o corte em todos os materiais o tempo todo, o giro com tudo ligado passava de 6,5 ms para 9 ms; recompilar os materiais ao entrar e sair do foco travava a imagem (um teste da câmera pegou). Ficou assim: cada material tem duas versões, sem e com corte, e os lotes trocam de versão sem recompilar. A versão com corte é mostrada uma vez logo depois de cada carga, com raio zero, para ser compilada ali (medido: sem isso a primeira entrada numa parte travava cerca de 1,3 s no meio do voo da câmera; com isso, 40 ms). A página só se considera pronta nos testes depois dessa preparação.
+
+### Conteúdo
+- 23 nomes em pt-BR (`content/pt-BR/nomes/feminino.json`) e 9 fichas (`content/pt-BR/feminino.json`): sistema genital feminino, útero, colo do útero, vagina (parte de cima), ovário, tuba uterina, mama, uretra e região da vulva. A ficha da região da vulva diz que ela não está desenhada.
+- Diferenças em órgãos que os dois têm, como linhas de "Bom saber": infarto em mulheres (pode vir sem dor forte no peito), infecção urinária (uretra curta), osteoporose depois da menopausa.
+- Alertas obrigatórios novos: gravidez ectópica e torção do ovário.
+- Alvos do mouse: 10 novos (útero, ovários, tubas, vagina, mamas, região da vulva); nenhum dos 111 anteriores mudou.
+
+### Limites conhecidos
+- O corpo-base continua masculino: bacia, silhueta, músculos e rosto. Os órgãos femininos vêm de uma doadora de 59 anos: útero e ovários menores que os de uma mulher jovem.
+- O útero e os anexos do lado esquerdo se sobrepõem ao cólon sigmoide do corpo-base; a sobreposição foi vista em capturas, não medida.
+- Sem vulva, sem o canal da vagina, sem artérias e veias ovarianas e uterinas. O fechamento da pele genital tem um pequeno entalhe embaixo.
+- Mamilo e aréola têm a cor da pele (são do mesmo tecido no modelo).
+- Nomes e fichas novos não foram revisados por profissional de saúde.
+- Tempo de detecção do mouse no benchmark: 8 a 14 ms nas rodadas desta entrega (limite 16; rodadas anteriores, 5 a 6 ms). O giro voltou ao valor anterior. Não isolei a causa: havia outra página 3D aberta no painel durante as medições, e com duas abertas o tempo passou de 48 ms.
+
+### Decisões minhas a confirmar com o dono
+Corpo padrão masculino; texto da nota do corpo feminino; os nomes "Vagina (parte de cima)" e "Região da vulva"; a redução da espessura das mamas; a janela de corte no foco.
+
+- Testes: 208 de lógica/pipeline, 72 de navegador (7 novos do corpo), benchmark nas duas resoluções, build. Capturas em `docs/visual/plano8-*.png`.

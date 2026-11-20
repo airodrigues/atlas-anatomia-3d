@@ -30,3 +30,18 @@ export function heightRangeOf(boxes: readonly (Box | null | undefined)[]): [numb
   }
   return min <= max ? [min, max] : null;
 }
+
+/** Partes com raio maior que isto (m) não abrem janela de corte: seria esconder metade de tudo. */
+export const CUT_MAX_RADIUS = 0.13;
+
+/**
+ * Janela de corte para a parte em foco: o que está fora do foco e na frente dela (entre a câmera e o centro,
+ * dentro deste raio) deixa de ser desenhado, para órgãos fundos (útero, próstata, pâncreas) aparecerem.
+ * Raio 0 = sem janela.
+ */
+export function cutWindowOf(box: [number[], number[]] | null): { center: [number, number, number]; radius: number } {
+  if (!box) return { center: [0, 0, 0], radius: 0 };
+  const center = [0, 1, 2].map((k) => (box[0][k]! + box[1][k]!) / 2) as [number, number, number];
+  const radius = Math.hypot(box[1][0]! - box[0][0]!, box[1][1]! - box[0][1]!, box[1][2]! - box[0][2]!) / 2;
+  return { center, radius: radius > CUT_MAX_RADIUS ? 0 : radius };
+}
