@@ -33,11 +33,15 @@ export function buildPostFx(scenePass: RenderContext['scenePass'], U: ThemeUnifo
 
   const bloomPass = bloom(glow, 0.7, 0.5, 0);
 
-  // cena (pré-multiplicada, fundo transparente) com tom + espaço de cor
-  const display = renderOutput(vec4(scene.rgb.add(bloomPass.rgb), 1));
+  // A cena chega pré-multiplicada sobre fundo transparente. Para o translúcido (pele de vidro) sair com o peso certo,
+  // desfaz a pré-multiplicação ANTES do tom/espaço de cor e só então mistura com o fundo do tema pelo alfa.
+  const alpha = scene.a.clamp(0, 1);
+  const straight = scene.rgb.div(alpha.max(0.001));
+  const display = renderOutput(vec4(straight.add(bloomPass.rgb), 1));
+  const halo = renderOutput(vec4(bloomPass.rgb, 1)).rgb.mul(alpha.oneMinus()); // brilho que vaza para fora das peças
   const c = screenUV.sub(0.5);
   const background = mix(U.bgTop, U.bgBottom, smoothstep(0, 1, screenUV.y)).mul(float(1).sub(U.vignette.mul(c.dot(c)).mul(2)));
-  const composed = background.mul(scene.a.oneMinus().clamp(0, 1)).add(display.rgb);
+  const composed = mix(background, display.rgb, alpha).add(halo);
 
   const node = fxaa(vec4(mix(composed, U.outline, outline.clamp(0, 1)), 1));
   return { node, outlinePx, bloomPass };

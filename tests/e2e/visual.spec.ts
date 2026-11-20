@@ -116,3 +116,52 @@ test('trocar o tema com o mouse sobre uma peça mantém o destaque e a detecçã
   await page.waitForTimeout(300);
   expect(logs).toEqual([]);
 });
+
+const ALL_LAYERS_ON = ['hair', 'muscles', 'fasciae', 'membranes', 'joints', 'lymph', 'attachments', 'references'];
+
+for (const id of ['claro', 'escuro'] as ThemeId[]) {
+  test(`materiais: todas as camadas carregam sem erro de shader (tema ${id})`, async ({ page }) => {
+    const logs = watchConsole(page);
+    await open(page, `?tema=${id}`);
+    for (const l of ALL_LAYERS_ON) await atlas(page, `a.setLayer('${l}', true)`);
+    await atlas(page, 'a.whenIdle()');
+    await page.waitForTimeout(1500);
+    expect(logs).toEqual([]);
+    await atlas(page, `a.setLayer('muscles', false)`);
+    await atlas(page, `a.setLayer('fasciae', false)`);
+    expect(await atlas(page, `a.pickAt(...a.screenOf('patella-l'))`)).not.toBeNull();
+  });
+}
+
+test('materiais: cada peça tem um tom levemente diferente', async ({ page }) => {
+  await open(page);
+  const [x, y] = await atlas<[number, number]>(page, `a.screenOf('body-of-sternum')`);
+  const ribs = { x: x - 90, y: y - 60, width: 180, height: 160 };
+  await page.waitForTimeout(300);
+  const withVariation = await pixelStats(page, ribs);
+  await atlas(page, 'a.setVariation(false)');
+  await page.waitForTimeout(300);
+  const flat = await pixelStats(page, ribs);
+  const delta = colorDelta(withVariation, flat);
+  expect(delta).toBeGreaterThan(0.3); // existe
+  expect(delta).toBeLessThan(25); // e é sutil
+});
+
+test('materiais: o intestino tem brilho úmido (realce especular)', async ({ page }) => {
+  await open(page, '?tema=escuro');
+  const [x, y] = await atlas<[number, number]>(page, `a.screenOf('jejunum')`);
+  await page.waitForTimeout(300);
+  expect((await pixelStats(page, { x: x - 60, y: y - 50, width: 120, height: 100 })).maxLuma).toBeGreaterThan(235);
+});
+
+test('materiais: a pele de vidro é mais visível na borda do que de frente', async ({ page }) => {
+  await open(page);
+  for (const l of ['skeleton', 'organs', 'arteries', 'veins', 'heart', 'brain', 'nerves']) await atlas(page, `a.setLayer('${l}', false)`);
+  await page.waitForTimeout(500);
+  const [x, y] = await atlas<[number, number]>(page, `a.screenOf('body-of-sternum')`);
+  const background = (await pixelStats(page, { x: x + 420, y: y - 5, width: 20, height: 10 })).mean.map(Math.round) as [number, number, number];
+  const front = await pixelStats(page, { x: x - 5, y: y - 5, width: 10, height: 10 }, background);
+  const band = await pixelStats(page, { x: x - 220, y: y - 5, width: 440, height: 10 }, background);
+  expect(front.meanNearDelta).toBeGreaterThan(1); // a pele existe de frente
+  expect(band.maxNearDelta).toBeGreaterThan(front.meanNearDelta * 2); // e é bem mais marcada em alguma borda
+});

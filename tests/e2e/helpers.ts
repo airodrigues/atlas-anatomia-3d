@@ -20,7 +20,12 @@ type Clip = { x: number; y: number; width: number; height: number };
  * Estatísticas de cor de um recorte da tela: luminância média e máxima (0–255), cor média, nº de pixels ciano
  * e nº de pixels perto de `near` (±tol por canal).
  */
-export async function pixelStats(page: Page, clip: Clip, near?: [number, number, number], tol = 60): Promise<{ luma: number; maxLuma: number; cyan: number; near: number; mean: [number, number, number] }> {
+export async function pixelStats(
+  page: Page,
+  clip: Clip,
+  near?: [number, number, number],
+  tol = 60,
+): Promise<{ luma: number; maxLuma: number; cyan: number; near: number; mean: [number, number, number]; maxNearDelta: number; meanNearDelta: number }> {
   const png = (await page.screenshot({ clip })).toString('base64');
   return page.evaluate(async ([b64, near, tol]) => {
     const img = new Image();
@@ -36,6 +41,8 @@ export async function pixelStats(page: Page, clip: Clip, near?: [number, number,
     let maxLuma = 0;
     let cyan = 0;
     let nearCount = 0;
+    let maxNearDelta = 0;
+    let meanNearDelta = 0;
     const mean: [number, number, number] = [0, 0, 0];
     const n = d.length / 4;
     for (let i = 0; i < d.length; i += 4) {
@@ -46,9 +53,14 @@ export async function pixelStats(page: Page, clip: Clip, near?: [number, number,
       mean[1] += d[i + 1]! / n;
       mean[2] += d[i + 2]! / n;
       if (d[i + 2]! > 180 && d[i + 1]! > 150 && d[i]! < 130) cyan++;
-      if (near && Math.abs(d[i]! - near[0]) <= tol && Math.abs(d[i + 1]! - near[1]) <= tol && Math.abs(d[i + 2]! - near[2]) <= tol) nearCount++;
+      if (near) {
+        const delta = Math.abs(d[i]! - near[0]) + Math.abs(d[i + 1]! - near[1]) + Math.abs(d[i + 2]! - near[2]);
+        maxNearDelta = Math.max(maxNearDelta, delta);
+        meanNearDelta += delta / n;
+        if (Math.abs(d[i]! - near[0]) <= tol && Math.abs(d[i + 1]! - near[1]) <= tol && Math.abs(d[i + 2]! - near[2]) <= tol) nearCount++;
+      }
     }
-    return { luma: luma / n, maxLuma, cyan, near: nearCount, mean };
+    return { luma: luma / n, maxLuma, cyan, near: nearCount, mean, maxNearDelta, meanNearDelta };
   }, [png, near ?? null, tol] as const);
 }
 

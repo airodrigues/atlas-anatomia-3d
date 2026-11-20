@@ -85,6 +85,9 @@ export interface AtlasTestHook {
   theme: ThemeId;
   setTheme(id: ThemeId): void;
   setShadows(on: boolean): void;
+  setVariation(on: boolean): void;
+  /** Enquadra um ponto: alvo (m), distância (m) e ângulo horizontal (graus; 0 = frente). */
+  view(target: [number, number, number], distance: number, degrees?: number): void;
 }
 
 declare global {
@@ -327,6 +330,15 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
   Object.defineProperty(hook, 'theme', { get: () => themeId });
   hook.setTheme = setTheme;
   hook.setShadows = (on) => env.setShadows(on);
+  hook.view = (target, distance, degrees = 0) => {
+    const a = (degrees * Math.PI) / 180;
+    controls.target.set(...target);
+    camera.position.set(target[0] + Math.sin(a) * distance, target[1] + distance * 0.06, target[2] + Math.cos(a) * distance);
+    controls.update();
+  };
+  hook.setVariation = (on) => {
+    U.variationK.value = on ? 1 : 0;
+  };
   hook.bench = async (frames) => {
     const device = (renderer.backend as { device?: { queue: { onSubmittedWorkDone(): Promise<void> } } }).device;
     const gpuDone = () => (device ? device.queue.onSubmittedWorkDone() : nextFrame());

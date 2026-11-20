@@ -22,6 +22,8 @@ export function createThemeUniforms() {
     floorRing: uniform(new THREE.Color()),
     floorGlow: uniform(0),
     accent: uniform(new THREE.Color()),
+    /** 1 = variação de tom por peça ligada (0 só para comparação em teste). */
+    variationK: uniform(1),
   };
 }
 export type ThemeUniforms = ReturnType<typeof createThemeUniforms>;

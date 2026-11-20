@@ -4,10 +4,13 @@
   import { THEMES, type ThemeId } from '../engine/themes';
 
   let { engine }: { engine: Engine } = $props();
-  let current: ThemeId = $state(engine.theme);
+  let current: ThemeId = $state('claro');
   const other = (id: ThemeId): ThemeId => (id === 'claro' ? 'escuro' : 'claro');
 
-  onMount(() => engine.onTheme((id) => (current = id)));
+  onMount(() => {
+    current = engine.theme;
+    return engine.onTheme((id) => (current = id));
+  });
 </script>
 
 <button type="button" data-testid="tema" onclick={() => engine.setTheme(other(current))} title="Trocar para o tema {THEMES[other(current)].label.toLowerCase()}">
