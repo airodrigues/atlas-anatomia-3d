@@ -1,0 +1,119 @@
+import { test, expect, type Page } from '@playwright/test';
+import { atlas, ready, watchConsole } from './helpers';
+import { contrastRatio } from '../../src/engine/color-math';
+
+const open = async (page: Page, query = '') => {
+  await page.goto('/' + query);
+  await ready(page);
+};
+/** Ponto da tela, perto do centro de `anchor`, em que a peça crua sob o mouse satisfaz `test`. */
+async function pointWhere(page: Page, anchor: string, test: string, fy = 0.5): Promise<[number, number, string]> {
+  const [cx, cy] = await atlas<[number, number]>(page, `a.screenOf('${anchor}', ${fy})`);
+  for (let r = 0; r <= 48; r += 4) {
+    for (const [dx, dy] of [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r], [r, r], [-r, -r], [r, -r], [-r, r]]) {
+      const id = await atlas<string | null>(page, `a.pickAt(${cx + dx!}, ${cy + dy!})`);
+      if (id && (await atlas<boolean>(page, `((id) => ${test})('${id}')`))) return [cx + dx!, cy + dy!, id];
+    }
+  }
+  throw new Error(`nenhum ponto perto de ${anchor} satisfaz ${test}`);
+}
+const moveTo = async (page: Page, x: number, y: number, picked: string) => {
+  await page.mouse.move(x - 3, y);
+  await page.mouse.move(x, y);
+  await page.waitForFunction((want) => (window as any).__atlas.picked === want, picked, { timeout: 5000 });
+};
+const rgbOf = (css: string): number => {
+  const m = css.match(/[\d.]+/g)!.map(Number);
+  return (Math.round(m[0]!) << 16) | (Math.round(m[1]!) << 8) | Math.round(m[2]!);
+};
+const heartPoint = async (page: Page) => {
+  await atlas(page, `a.setLayer('skeleton', false)`);
+  return pointWhere(page, 'heart', `a.info(id).landmark === 'heart' && id !== 'heart'`);
+};
+
+test('o cartão mostra nome, função e um problema comum com sintomas', async ({ page }) => {
+  await open(page);
+  const [x, y, piece] = await heartPoint(page);
+  await moveTo(page, x, y, piece);
+  const card = page.getByTestId('info-card');
+  await expect(card).toContainText('Coração');
+  await expect(card).toContainText('Bombeia o sangue');
+  await expect(card).toContainText('Um problema comum');
+  expect(await card.getByTestId('sintoma').count()).toBeGreaterThanOrEqual(2);
+  await expect(card.getByTestId('tag-ingles')).toHaveCount(0); // nome escrito à mão
+  await expect(card).not.toContainText('Descrição automática'); // texto automático nunca aparece no cartão
+});
+
+test('peça sem ficha própria: nome técnico marcado e conteúdo herdado, dizendo de onde vem', async ({ page }) => {
+  await open(page);
+  const [x, y, id] = await pointWhere(page, 'femur-l', `!a.info(id).own && ['veins', 'arteries', 'nerves'].includes(a.layerOf(id))`, 0.5);
+  await moveTo(page, x, y, id);
+  const card = page.getByTestId('info-card');
+  await expect(card.getByTestId('tag-ingles')).toBeVisible();
+  await expect(card).toContainText('Relacionado a');
+  await expect(card).toContainText('Um problema comum');
+});
+
+test('clicar abre o painel completo; subpartes e trilha navegam', async ({ page }) => {
+  const logs = watchConsole(page);
+  await open(page);
+  const [x, y, piece] = await heartPoint(page);
+  await moveTo(page, x, y, piece);
+  await page.mouse.click(x, y);
+  const panel = page.getByTestId('detail-panel');
+  await expect(panel).toContainText('Coração');
+  expect(await panel.getByTestId('problema').count()).toBeGreaterThanOrEqual(2);
+  await expect(panel).toContainText('Não substitui avaliação médica');
+  const trail = page.getByTestId('trilha');
+  await expect(trail).toContainText('Corpo');
+  await expect(trail).toContainText('Coração');
+
+  await panel.getByTestId('subparte').first().click();
+  await expect.poll(async () => (await atlas<string[]>(page, 'a.focusPath')).length).toBe(2);
+  await expect(panel.getByTestId('tag-ingles')).toBeVisible(); // subparte ainda sem nome em português
+  await panel.getByRole('button', { name: 'Voltar' }).click();
+  await expect.poll(() => atlas(page, 'a.focusPath')).toEqual(['heart']);
+  await trail.getByRole('button', { name: 'Corpo' }).click();
+  await expect.poll(() => atlas(page, 'a.focusPath')).toEqual([]);
+  await expect(panel).toHaveCount(0);
+  expect(logs).toEqual([]);
+});
+
+test('painel de uma peça sem ficha mostra a descrição automática marcada como tal', async ({ page }) => {
+  await open(page);
+  await atlas(page, `a.focus('body-of-sternum')`);
+  const panel = page.getByTestId('detail-panel');
+  await expect(panel.getByTestId('descricao-automatica')).toContainText('Descrição automática');
+  await expect(panel).toContainText('Wikipédia');
+});
+
+test('créditos citam os modelos e a Wikipédia', async ({ page }) => {
+  await open(page);
+  await page.getByRole('button', { name: 'Créditos' }).click();
+  const dialog = page.getByTestId('creditos');
+  for (const name of ['BodyParts3D', 'Z-Anatomy', 'Wikipédia', 'CC BY-SA']) await expect(dialog).toContainText(name);
+  await dialog.getByRole('button', { name: 'Fechar' }).click();
+  await expect(dialog).toHaveCount(0);
+});
+
+test('pele opaca: a pele passa a responder ao mouse; de vidro, deixa passar', async ({ page }) => {
+  await open(page);
+  const at = `a.pickAt(...a.screenOf('body-of-sternum'))`;
+  expect(await atlas(page, `a.layerOf(await ${at})`)).not.toBe('skin');
+  await page.getByLabel('Pele opaca').check();
+  await page.waitForTimeout(400);
+  expect(await atlas(page, `a.layerOf(await ${at})`)).toBe('skin');
+  await page.getByLabel('Pele opaca').uncheck();
+  await page.waitForTimeout(400);
+  expect(await atlas(page, `a.layerOf(await ${at})`)).not.toBe('skin');
+});
+
+for (const tema of ['claro', 'escuro']) {
+  test(`cartão legível no tema ${tema}`, async ({ page }) => {
+    await open(page, `?tema=${tema}`);
+    const [x, y, id] = await pointWhere(page, 'patella-l', `id === 'patella-l'`);
+    await moveTo(page, x, y, id);
+    const css = await page.getByTestId('info-card').evaluate((el) => ({ c: getComputedStyle(el).color, b: getComputedStyle(el).backgroundColor }));
+    expect(contrastRatio(rgbOf(css.c), rgbOf(css.b))).toBeGreaterThanOrEqual(4.5);
+  });
+}

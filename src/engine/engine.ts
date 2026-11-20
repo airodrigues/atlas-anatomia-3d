@@ -49,8 +49,8 @@ export interface Engine {
   layerProgress(layer: Layer): LayerProgress;
   /** Avisa quando o progresso de carga muda. Devolve a função para cancelar. */
   onProgress(cb: () => void): () => void;
-  /** Opacidade de uma camada (abaixo de 0,5 o mouse a atravessa). */
-  setLayerOpacity(layer: Layer, opacity: number): void;
+  /** Opacidade de uma camada (abaixo de 0,5 o mouse a atravessa); `null` volta ao padrão. */
+  setLayerOpacity(layer: Layer, opacity: number | null): void;
   /** Avisa quando a estrutura sob o cursor muda (null = nenhuma). */
   onHover(cb: (s: Structure | null) => void): () => void;
   /** Destaca um conjunto de estruturas (grupos incluem todas as malhas descendentes). Vazio = limpar. */
@@ -180,9 +180,10 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
   const focusK = uniform(0);
   const materials = new MaterialFactory({ stateTexture, dim, theme: U, focusTexture, focusK });
   const store = new BatchStore(scene, materials, registry, (batch) => env.setShadowFlags(batch));
-  /** Opacidade de camada: muda o material e quem projeta/recebe sombra. */
-  const setLayerOpacity = (layer: Layer, opacity: number) => {
-    materials.setLayerOpacity(layer, opacity);
+  /** Opacidade de camada (null = padrão): muda o material e quem projeta/recebe sombra. */
+  const setLayerOpacity = (layer: Layer, opacity: number | null) => {
+    if (opacity === null) materials.clearLayerOpacity(layer);
+    else materials.setLayerOpacity(layer, opacity);
     for (const batch of store.all) env.setShadowFlags(batch);
     env.invalidateShadows();
   };

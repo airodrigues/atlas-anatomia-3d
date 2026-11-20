@@ -110,6 +110,12 @@ export class MaterialFactory {
     this.reconfigure((l) => l === layer);
   }
 
+  /** Desfaz a opacidade fixada: a camada volta ao padrão (a pele volta a ser o vidro do tema). */
+  clearLayerOpacity(layer: Layer): void {
+    if (!this.opacity.delete(layer)) return;
+    this.reconfigure((l) => l === layer);
+  }
+
   /** Reconfigura os materiais existentes (todos, ou os que passam no filtro). */
   reconfigure(filter: (layer: Layer, tissue: Tissue) => boolean = () => true): void {
     for (const [key, mat] of this.cache) {

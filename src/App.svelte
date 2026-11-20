@@ -4,7 +4,11 @@
   import { cssColor } from './engine/color-math';
   import { resolveTheme, THEME_STORAGE_KEY, THEMES, type ThemeId } from './engine/themes';
   import LayerPanel from './ui/LayerPanel.svelte';
-  import HoverLabel from './ui/HoverLabel.svelte';
+  import InfoCard from './ui/InfoCard.svelte';
+  import DetailPanel from './ui/DetailPanel.svelte';
+  import Breadcrumb from './ui/Breadcrumb.svelte';
+  import Credits from './ui/Credits.svelte';
+  import { AVISO } from './ui/names';
   import DebugOverlay from './ui/DebugOverlay.svelte';
   import ThemeToggle from './ui/ThemeToggle.svelte';
   import ModeSelect from './ui/ModeSelect.svelte';
@@ -81,13 +85,15 @@
 </aside>
 
 {#if engine}
-  <HoverLabel {engine} />
+  <Breadcrumb {engine} />
+  <DetailPanel {engine} />
+  <InfoCard {engine} />
   <DebugOverlay {engine} />
 {/if}
 
 <footer>
-  <span>Conteúdo educativo. Não substitui avaliação médica.</span>
-  <span>Modelos: BodyParts3D (DBCLS, CC BY-SA 2.1 JP) · Z-Anatomy (CC BY-SA 4.0)</span>
+  <span>{AVISO}</span>
+  <span>Modelos: BodyParts3D (CC BY-SA 2.1 JP) · Z-Anatomy (CC BY-SA 4.0) · Textos: Wikipédia (CC BY-SA) · <Credits /></span>
 </footer>
 
 <style>

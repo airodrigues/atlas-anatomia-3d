@@ -95,3 +95,20 @@ test.skipIf(!existsSync(dataFile))('cobertura nos dados reais: 100% das estrutur
   console.log('cobertura por via:', JSON.stringify(counts));
   expect(counts.isenta).toBe(structures.filter((x) => !x.isGroup && x.layer === 'references').length);
 });
+
+test('regra de órgão não casa pedaços de palavra (epigástrica ≠ gástrica; suprarrenal ≠ renal)', () => {
+  const s = [
+    st('Superior epigastric veins', 'veins', null),
+    st('Left gastric artery', 'arteries', null),
+    st('Suprarenal vein', 'veins', null),
+    st('Left renal artery', 'arteries', null),
+    st('Gastroduodenal artery', 'arteries', null),
+  ];
+  const entries = new Map(['stomach', 'kidney', '@veins', '@arteries'].map((k) => [k, entry(k)]));
+  const r = resolveContent(s, entries);
+  expect(r.get('superior-epigastric-veins')!.inherit).toBe('@veins');
+  expect(r.get('left-gastric-artery')!.inherit).toBe('stomach');
+  expect(r.get('suprarenal-vein')!.inherit).toBe('@veins');
+  expect(r.get('left-renal-artery')!.inherit).toBe('kidney');
+  expect(r.get('gastroduodenal-artery')!.inherit).toBe('stomach');
+});

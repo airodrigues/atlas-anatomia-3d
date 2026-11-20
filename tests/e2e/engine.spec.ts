@@ -58,7 +58,7 @@ test('passar o mouse aumenta e acende a peça, e mostra o nome', async ({ page }
   await hoverOn(page, 'patella-l');
   await page.waitForTimeout(400);
   expect(colorDelta(await pixelStats(page, inside), before)).toBeGreaterThan(6); // acendeu (mudou de cor)
-  await expect(page.getByTestId('hover-label')).toContainText('Patella');
+  await expect(page.getByTestId('info-card')).toContainText('Patela');
   expect(await atlas<number>(page, `a.scaleOf('patella-l')`)).toBeGreaterThan(1.04); // cresceu
 });
 

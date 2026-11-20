@@ -17,7 +17,7 @@ export interface Resolved {
 const ORGAN_RULES: [RegExp, string][] = [
   [/hepatic|\bliver\b/i, 'liver'],
   [/\brenal\b|kidney/i, 'kidney'],
-  [/gastric|stomach/i, 'stomach'],
+  [/\bgastr(ic|o)|stomach/i, 'stomach'], // limite de palavra: "epigastric" (parede do abdome) não é do estômago
   [/splenic|spleen/i, 'spleen'],
   [/pulmonary|\blung|bronch/i, 'lungs'],
   [/coronary|cardiac|\bheart\b/i, 'heart'],

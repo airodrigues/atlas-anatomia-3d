@@ -12,6 +12,11 @@
       { on: boolean; loaded: number; total: number; error?: string }
     >;
   let rows = $state(snapshot());
+  let skinOpaque = $state(false);
+  const toggleSkin = (on: boolean) => {
+    skinOpaque = on;
+    engine.setLayerOpacity('skin', on ? 1 : null);
+  };
   const refresh = () => (rows = snapshot());
 
   onMount(() => {
@@ -41,6 +46,7 @@
     </li>
   {/each}
 </ul>
+<label class="skin"><input type="checkbox" checked={skinOpaque} onchange={(e) => toggleSkin(e.currentTarget.checked)} /> Pele opaca</label>
 
 <style>
   ul {
@@ -53,6 +59,11 @@
     display: flex;
     justify-content: space-between;
     gap: 10px;
+  }
+  .skin {
+    display: block;
+    margin-top: 8px;
+    color: var(--texto-suave);
   }
   .loading {
     font-size: 12px;
