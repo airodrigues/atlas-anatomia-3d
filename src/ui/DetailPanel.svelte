@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import type { Engine } from '../engine/engine';
-  import { AVISO, displayName, inlineName, ROTULO_BOM_SABER, ROTULO_INGLES, TAG_INGLES } from './names';
+  import { AVISO, displayName, inlineName, ROTULO_BOM_SABER, ROTULO_INGLES, rotuloAcima, TAG_INGLES } from './names';
 
   // Painel do foco: conteúdo completo da estrutura em que o usuário entrou.
   let { engine }: { engine: Engine } = $props();
@@ -21,11 +21,18 @@
   {@const name = displayName(engine, id)}
   {@const entry = info.own ?? info.inherited}
   {@const parts = engine.subparts(id)}
+  {@const above = engine.parentOf(id)}
   <aside data-testid="detail-panel">
     <button type="button" class="back" onclick={() => engine.back()}>Voltar</button>
     <h2>{name.text}</h2>
     {#if name.ingles}<span class="tag" data-testid="tag-ingles">{TAG_INGLES}</span>{/if}
     {#if name.tecnico}<p class="tech" data-testid="nome-ingles">{ROTULO_INGLES}: {name.tecnico} · tradução não revisada</p>{/if}
+    {#if above}
+      <p class="above" data-testid="nivel-acima">
+        {rotuloAcima(above.isGroup)}:
+        <button type="button" class="related" title="Abrir" onclick={() => engine.focus(above.id)}>{displayName(engine, above.id).text}</button>
+      </p>
+    {/if}
 
     {#if info.own}
       {#if info.tecnico}<p class="tech" data-testid="nome-tecnico">{info.tecnico}</p>{/if}
@@ -104,6 +111,11 @@
   h2 {
     margin: 8px 0 0;
     font-size: 20px;
+  }
+  .above {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--texto-suave);
   }
   h3 {
     margin: 16px 0 6px;

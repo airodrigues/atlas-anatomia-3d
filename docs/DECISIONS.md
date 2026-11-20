@@ -356,3 +356,11 @@ Toda chave decidida · chave desconhecida, repetida ou que já tem ficha · term
 - Testes: 208 de lógica/pipeline, 73 de navegador (7 novos do corpo, 1 novo de travada na entrada em foco), benchmark nas duas resoluções, build. Capturas em `docs/visual/plano8-*.png`.
 - O teste de travada usa um limite folgado (400 ms): pega a travada grande (1,3 s), não a pequena de 152 ms, que foi conferida por medição.
 - `npm run assets` completo agora também baixa os 7 arquivos da HRA; nesta entrega ele só rodou com `--skip-fetch` (os arquivos já estavam baixados e conferidos pela soma).
+
+### Atalhos de navegação (2026-11-20, depois do primeiro teste do dono)
+
+**O que o dono encontrou:** clicou na bexiga e não havia como chegar ao sistema urinário; eu tinha indicado esse caminho sem que ele existisse. O painel só descia (subpartes), nunca subia.
+
+- **Linha "Faz parte de: …" no painel de detalhes**, logo abaixo do nome: abre o que está um nível acima na hierarquia (Bexiga → Sistema urinário). Quando o item de cima é outra peça e não um grupo (o tronco de um vaso ou nervo, o osso de uma área de fixação), o rótulo é "Ligado a", porque "faz parte de" seria falso. Segue o corpo escolhido; no topo da hierarquia a linha não aparece.
+- **Botão "Ver útero, ovários e tubas"** abaixo da nota do corpo feminino: entra no sistema genital feminino, o que abre a janela de corte. Sem ele não havia como chegar a esses órgãos pelo mouse, porque ficam atrás do intestino e a janela só abre depois de entrar na parte.
+- Testes: 208 de lógica/pipeline, 75 de navegador (2 novos).

@@ -29,6 +29,12 @@ export function displayName(engine: Engine, id: string): DisplayName {
   return { text: withSide(n.text, n.side), ingles: n.origem === 'ingles', tecnico: n.origem === 'traduzido' ? n.tecnico : null };
 }
 
+/**
+ * Rótulo do item um nível acima. Num grupo (sistema, região) a parte "faz parte" dele; quando o item de cima
+ * é outra peça (o tronco de um vaso ou nervo, o osso de uma área de fixação), dizemos só que está ligado a ela.
+ */
+export const rotuloAcima = (isGroup: boolean): string => (isGroup ? 'Faz parte de' : 'Ligado a');
+export const VER_ORGAOS_FEMININOS = 'Ver útero, ovários e tubas';
 export const TAG_INGLES = 'nome técnico em inglês';
 export const ROTULO_INGLES = 'Em inglês';
 export const ROTULO_BOM_SABER = 'Bom saber';

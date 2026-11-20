@@ -66,6 +66,8 @@ export interface Engine {
   nameOf(id: string): { text: string; origem: NameOrigin; side: 'l' | 'r' | null; tecnico: string };
   /** Subpartes diretas (sem áreas de fixação). */
   subparts(id: string): string[];
+  /** O que está um nível acima na hierarquia (no corpo escolhido), e se é um grupo; `null` no topo. */
+  parentOf(id: string): { id: string; isGroup: boolean } | null;
   /** Altura (m) do ponto para onde a câmera olha; sobe e desce pelo corpo sem mudar ângulo nem zoom. */
   readonly cameraHeight: number;
   /** Faixa útil de altura: dos pés ao topo da cabeça. */
@@ -760,6 +762,10 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
       return { text: pt?.text ?? tecnico, origem: pt?.origem ?? 'ingles', side: s?.side ?? null, tecnico };
     },
     subparts: (id) => (registry.byId(id)?.children ?? []).filter((c) => !registry.byId(c)?.attachment && registry.inBody(c, body)),
+    parentOf: (id) => {
+      const parent = registry.byId(registry.byId(id)?.parent ?? '');
+      return parent && registry.inBody(parent.id, body) ? { id: parent.id, isGroup: parent.isGroup } : null;
+    },
     get cameraHeight() {
       return controls.target.y;
     },

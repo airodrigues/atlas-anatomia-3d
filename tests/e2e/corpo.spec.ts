@@ -165,3 +165,43 @@ test('a escolha é lembrada, o endereço ganha da lembrança, e o seletor cabe n
   expect(await atlas(page, 'a.body')).toBe('m');
   await expect(page.getByTestId('corpo-m')).toBeChecked();
 });
+
+test('de uma parte dá para subir ao sistema a que ela pertence', async ({ page }) => {
+  await page.goto('/');
+  await ready(page);
+  await atlas(page, `a.focus('urinary-bladder')`);
+  const up = page.getByTestId('nivel-acima');
+  await expect(up).toContainText('Faz parte de');
+  await up.getByRole('button', { name: 'Sistema urinário' }).click();
+  expect(await atlas(page, 'a.focusPath')).toEqual(['urinary-system']);
+  await expect(page.getByTestId('detail-panel').getByRole('button', { name: 'Uretra', exact: true })).toBeVisible();
+  // quem não tem nada acima não mostra a linha
+  await expect(page.getByTestId('nivel-acima')).toHaveCount(0);
+  // num vaso, o que está acima é o tronco de onde ele sai, não um "todo" de que faz parte
+  await atlas(page, `a.focus('left-testicular-artery')`);
+  await expect(page.getByTestId('nivel-acima')).toContainText('Ligado a');
+  // no corpo feminino, o caminho não passa por grupos que só existem no masculino
+  await page.getByTestId('corpo-f').check();
+  await ready(page);
+  await atlas(page, `a.focus('body-of-uterus')`);
+  await page.getByTestId('nivel-acima').getByRole('button').click();
+  expect(await atlas(page, 'a.focusPath')).toEqual(['uterus']);
+  await page.getByTestId('nivel-acima').getByRole('button', { name: 'Sistema genital feminino' }).click();
+  expect(await atlas(page, 'a.focusPath')).toEqual(['female-genital-system']);
+});
+
+test('no corpo feminino, um botão leva direto aos órgãos que ficam escondidos atrás do intestino', async ({ page }) => {
+  await page.goto('/?corpo=feminino');
+  await ready(page);
+  await page.getByTestId('ver-orgaos-femininos').click();
+  expect(await atlas(page, 'a.focusPath')).toEqual(['female-genital-system']);
+  const panel = page.getByTestId('detail-panel');
+  await expect(panel.getByRole('button', { name: 'Útero', exact: true })).toBeVisible();
+  // com a janela de corte aberta, o mouse alcança o útero
+  await page.waitForTimeout(900);
+  const [x, y] = await atlas<[number, number]>(page, `a.screenOf('body-of-uterus', 0.5)`);
+  expect(['fundus-of-uterus', 'body-of-uterus', 'isthmus-of-uterus', 'cervix-of-uterus']).toContain(await atlas<string | null>(page, `a.pickAt(${x}, ${y})`));
+  // no masculino o botão não existe
+  await page.getByTestId('corpo-m').check();
+  await expect(page.getByTestId('ver-orgaos-femininos')).toHaveCount(0);
+});

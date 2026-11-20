@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import type { Engine } from '../engine/engine';
   import { BODIES, type Body } from '../engine/body';
-  import { NOTA_FEMININO } from './names';
+  import { NOTA_FEMININO, VER_ORGAOS_FEMININOS } from './names';
 
   let { engine }: { engine: Engine } = $props();
   let body: Body = $state('m');
@@ -24,6 +24,8 @@
 </fieldset>
 {#if body === 'f'}
   <p class="nota" data-testid="nota-feminino">{NOTA_FEMININO}</p>
+  <!-- útero, ovários e tubas ficam atrás do intestino: sem este atalho, não há como chegar a eles pelo mouse -->
+  <button type="button" class="ver" data-testid="ver-orgaos-femininos" onclick={() => engine.focus('female-genital-system')}>{VER_ORGAOS_FEMININOS}</button>
 {/if}
 
 <style>
@@ -57,6 +59,17 @@
   }
   input {
     margin: 0;
+  }
+  .ver {
+    width: 100%;
+    margin: 0 0 10px;
+    padding: 6px 8px;
+    background: transparent;
+    color: var(--destaque);
+    border: 1px solid var(--destaque);
+    border-radius: 6px;
+    font: inherit;
+    cursor: pointer;
   }
   .nota {
     margin: 0 0 8px;
