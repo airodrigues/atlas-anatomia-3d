@@ -5,7 +5,7 @@
     "oQueFaz": "É a câmara de parede mais grossa do coração, porque precisa empurrar o sangue até os pés e a cabeça. Recebe o sangue do átrio esquerdo pela valva mitral e o manda para a aorta.",
     "problemas": [
       { "nome": "Insuficiência cardíaca (coração fraco)", "sintomas": ["Falta de ar aos esforços ou deitado", "Inchaço nas pernas", "Cansaço"] },
-      { "nome": "Infarto", "sintomas": ["Dor ou aperto no peito", "Dor que vai para o braço ou o queixo", "Suor frio e enjoo"] }
+      { "nome": "Infarto", "sintomas": ["Dor ou aperto no peito", "Dor que vai para o braço ou o queixo", "Suor frio e enjoo"], "bomSaber": ["É uma emergência"] }
     ],
     "revisado": false
   }

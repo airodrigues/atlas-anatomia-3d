@@ -82,7 +82,7 @@
     "funcao": "Tampa a entrada da laringe na hora de engolir, para a comida não ir para os pulmões.",
     "oQueFaz": "É uma lâmina de cartilagem em forma de folha, atrás da língua. Fica levantada enquanto respiramos e se dobra para trás quando engolimos, desviando o alimento para o esôfago.",
     "problemas": [
-      { "nome": "Engasgo", "sintomas": ["Tosse forte e repentina durante a refeição", "Dificuldade para respirar ou falar", "Rosto vermelho ou arroxeado"] },
+      { "nome": "Engasgo", "sintomas": ["Tosse forte e repentina durante a refeição", "Dificuldade para respirar ou falar", "Rosto vermelho ou arroxeado"], "bomSaber": ["É uma emergência"] },
       { "nome": "Epiglotite (inflamação da epiglote)", "sintomas": ["Dor de garganta intensa e febre", "Dificuldade para engolir, com baba", "Respiração ruidosa e difícil"] }
     ],
     "revisado": false
@@ -112,7 +112,7 @@
     "funcao": "Pequena bolsa ligada ao começo do intestino grosso; abriga tecido de defesa e bactérias do intestino.",
     "oQueFaz": "Tem o tamanho de um dedo mínimo e fica na parte de baixo e à direita da barriga. Quando sua abertura entope, as bactérias se multiplicam lá dentro e ele inflama.",
     "problemas": [
-      { "nome": "Apendicite", "sintomas": ["Dor que começa perto do umbigo e vai para a parte de baixo e à direita da barriga", "Enjoo e falta de apetite", "Febre baixa e dor que piora ao andar ou tossir"] }
+      { "nome": "Apendicite", "sintomas": ["Dor que começa perto do umbigo e vai para a parte de baixo e à direita da barriga", "Enjoo e falta de apetite", "Febre baixa e dor que piora ao andar ou tossir"], "bomSaber": ["Precisa de avaliação médica rápida"] }
     ],
     "curiosidade": "Vive-se normalmente sem o apêndice.",
     "revisado": false

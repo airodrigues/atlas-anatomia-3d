@@ -69,7 +69,7 @@
     "funcao": "Leva o sangue do ventrículo direito para os dois pulmões.",
     "oQueFaz": "É um vaso curto e largo que sai do coração e logo se divide nas artérias pulmonares direita e esquerda. É a única artéria grande do corpo que leva sangue pobre em oxigênio.",
     "problemas": [
-      { "nome": "Embolia pulmonar (coágulo que entope a artéria do pulmão)", "sintomas": ["Falta de ar que começa de repente", "Dor no peito que piora ao respirar fundo", "Tosse, às vezes com sangue"] }
+      { "nome": "Embolia pulmonar (coágulo que entope a artéria do pulmão)", "sintomas": ["Falta de ar que começa de repente", "Dor no peito que piora ao respirar fundo", "Tosse, às vezes com sangue"], "bomSaber": ["É uma emergência"] }
     ],
     "revisado": false
   },
@@ -78,7 +78,7 @@
     "funcao": "Faz a curva da aorta sobre o coração e dá origem às artérias da cabeça e dos braços.",
     "oQueFaz": "Dele saem três ramos: o tronco braquiocefálico, a carótida comum esquerda e a subclávia esquerda. Sensores na sua parede avisam o cérebro sobre a pressão arterial.",
     "problemas": [
-      { "nome": "Aneurisma do arco da aorta (dilatação)", "sintomas": ["Rouquidão ou tosse persistente", "Dor no peito ou nas costas"], "bomSaber": ["Costuma não dar sintomas"] }
+      { "nome": "Aneurisma do arco da aorta (dilatação)", "sintomas": ["Rouquidão ou tosse persistente", "Dor no peito ou nas costas"], "bomSaber": ["Costuma não dar sintomas", "A ruptura é uma emergência"] }
     ],
     "revisado": false
   },
@@ -87,7 +87,7 @@
     "funcao": "Leva o sangue pelo tórax, dando ramos para a parede do peito, o esôfago e os brônquios.",
     "oQueFaz": "É o trecho da aorta que desce encostado na coluna, atrás do coração, até atravessar o diafragma.",
     "problemas": [
-      { "nome": "Dissecção de aorta (rasgo na parede)", "sintomas": ["Dor súbita e muito forte no peito ou nas costas, como um rasgo", "Suor frio e desmaio", "Pulso diferente entre os dois braços"] }
+      { "nome": "Dissecção de aorta (rasgo na parede)", "sintomas": ["Dor súbita e muito forte no peito ou nas costas, como um rasgo", "Suor frio e desmaio", "Pulso diferente entre os dois braços"], "bomSaber": ["É uma emergência"] }
     ],
     "revisado": false
   },
@@ -96,7 +96,7 @@
     "funcao": "Leva o sangue para os órgãos da barriga e, ao se dividir, para a bacia e as pernas.",
     "oQueFaz": "Desce à frente da coluna lombar. Dela saem as artérias do estômago, do fígado, do baço, dos intestinos e dos rins. Na altura do umbigo se divide nas duas artérias ilíacas comuns.",
     "problemas": [
-      { "nome": "Aneurisma de aorta abdominal (dilatação)", "sintomas": ["Sensação de algo pulsando na barriga", "Dor forte e súbita na barriga ou nas costas quando rompe"], "bomSaber": ["Costuma não dar sintomas"] }
+      { "nome": "Aneurisma de aorta abdominal (dilatação)", "sintomas": ["Sensação de algo pulsando na barriga", "Dor forte e súbita na barriga ou nas costas quando rompe"], "bomSaber": ["Costuma não dar sintomas", "A ruptura é uma emergência"] }
     ],
     "revisado": false
   },
@@ -141,7 +141,7 @@
     "funcao": "Liga entre si as artérias que chegam ao cérebro, criando caminhos alternativos para o sangue.",
     "oQueFaz": "Fica na base do cérebro. Une as duas carótidas internas e o sistema das artérias vertebrais por meio de pequenas artérias comunicantes. Se um vaso entope devagar, os outros podem compensar em parte.",
     "problemas": [
-      { "nome": "Aneurisma cerebral", "sintomas": ["Dor de cabeça súbita e muito forte quando rompe", "Rigidez na nuca, vômitos ou desmaio"], "bomSaber": ["Costuma não dar sintomas enquanto não rompe"] }
+      { "nome": "Aneurisma cerebral", "sintomas": ["Dor de cabeça súbita e muito forte quando rompe", "Rigidez na nuca, vômitos ou desmaio"], "bomSaber": ["Costuma não dar sintomas enquanto não rompe", "A ruptura é uma emergência"] }
     ],
     "revisado": false
   },

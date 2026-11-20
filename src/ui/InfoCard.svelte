@@ -31,13 +31,17 @@
 
   const WIDTH = 320;
   const left = $derived(Math.max(8, Math.min(x + 20, window.innerWidth - WIDTH - 16)));
-  const top = $derived(Math.max(8, Math.min(y + 20, window.innerHeight - 320)));
+  // a altura varia muito (nome longo, linha em inglês, "bom saber"): o limite de baixo usa a altura medida,
+  // deixando livre a faixa do rodapé; as últimas linhas são justamente o "bom saber" e a dica de clique
+  let height = $state(0);
+  const FOOTER = 36;
+  const top = $derived(Math.max(8, Math.min(y + 20, window.innerHeight - height - FOOTER)));
 </script>
 
 {#if hovered && info}
   {@const name = displayName(engine, hovered.id)}
   {@const entry = info.own ?? info.inherited}
-  <div class="card" data-testid="info-card" style:left="{left}px" style:top="{top}px" style:width="{WIDTH}px">
+  <div class="card" data-testid="info-card" bind:clientHeight={height} style:left="{left}px" style:top="{top}px" style:width="{WIDTH}px">
     <h2>{name.text}</h2>
     {#if name.ingles}<span class="tag" data-testid="tag-ingles">{TAG_INGLES}</span>{/if}
     {#if name.tecnico}<p class="tech" data-testid="nome-ingles">{ROTULO_INGLES}: {name.tecnico}</p>{/if}

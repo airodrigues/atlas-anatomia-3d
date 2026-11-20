@@ -258,6 +258,29 @@ test('bom saber: observações ficam numa linha própria, fora da lista de sinto
   // problema sem observação não mostra a linha
   const first = panel.getByTestId('problema').filter({ hasText: 'Dissecção da aorta' });
   await expect(first.getByTestId('bom-saber')).toHaveText('Bom saber: É uma emergência');
-  await atlas(page, `(a.home(), a.focus('heart'))`);
+  await atlas(page, `(a.home(), a.focus('femur-l'))`);
+  await expect(panel.locator('h2')).toHaveText('Fêmur (lado esquerdo)');
   await expect(panel.getByTestId('problema').first().getByTestId('bom-saber')).toHaveCount(0);
+  // mesma condição, mesmo alerta: o infarto é emergência na ficha do coração e na do ventrículo
+  await atlas(page, `(a.home(), a.focus('left-ventricle'))`);
+  await expect(panel.getByTestId('problema').filter({ hasText: 'Infarto' }).getByTestId('bom-saber')).toContainText('emergência');
+});
+
+test('o cartão cabe na tela mesmo perto da borda de baixo, com nome longo e "bom saber"', async ({ page }) => {
+  await open(page);
+  // aproxima a perna para que o tornozelo fique na parte de baixo da tela
+  await atlas(page, `a.view([0.1, 0.45, 0.02], 0.9)`);
+  await page.waitForTimeout(900);
+  const height = page.viewportSize()!.height;
+  const card = page.getByTestId('info-card');
+  // 1) peça com ficha própria; 2) vaso ou nervo que herda (nome traduzido, linha em inglês, "relacionado a")
+  for (const cond of [`id === 'tibia-l'`, `!a.info(id).own && ['veins', 'arteries', 'nerves'].includes(a.layerOf(id))`]) {
+    const [x, y, id] = await pointWhere(page, 'tibia-l', cond, 0.85);
+    expect(y).toBeGreaterThan(height * 0.55); // o ponto está mesmo na metade de baixo
+    await moveTo(page, x, y, id);
+    await expect(card.getByTestId('dica-clique')).toBeVisible();
+    const box = (await card.boundingBox())!;
+    expect(box.y + box.height).toBeLessThanOrEqual(height - 30); // inteiro, e acima da faixa do rodapé
+    expect(box.y).toBeGreaterThanOrEqual(0);
+  }
 });
