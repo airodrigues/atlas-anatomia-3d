@@ -48,18 +48,25 @@ Formato: data · decisão · motivo.
 
 ### Classificação (Task 6) — resultado nos dados reais
 - 3.921 estruturas + 407 grupos; ids únicos; 4 estruturas NC (orelha interna).
-- **Inserções musculares:** ~705 objetos com sufixo `.o[n]l/r` (origem) e `.e[n]l/r` (inserção) dentro do esqueleto — áreas onde os músculos se prendem no osso. Viram a camada `attachments` (desligada por padrão), ids com `-origem`/`-insercao`.
+- **Áreas de fixação muscular:** 705 objetos com sufixo `.o[n]l/r` e `.e[n]l/r` dentro do esqueleto — áreas onde os músculos se prendem no osso. Camada `attachments` (desligada por padrão). O campo `attachment` diz origem (`.o`) / inserção (`.e`), mas isso é **inferido** da convenção usual: nem `StaticMethods.cs`, `Settings.cs` nem os scripts Blender do repositório confirmam. Por isso os ids usam o sufixo cru, neutro (`diaphragm-o2-l`, `biceps-brachii-muscle-e-l`).
 - Ossos: 218 · cartilagens: 31 (esqueleto) + 67 (articulações) · dentes: 28 · ligamentos: 308 · cápsulas/bursas: 38 + 78 · músculos: 475 · fáscias: 82 · tendões/bainhas: 48 · artérias: 427 · veias: 232 · coração: 17 · encéfalo/medula/meninges: 287 · nervos: 255 · olho: 32 · orelha: 8 · órgãos viscerais: 118 · linfático: 164 · pele: 250 + 6 pelos · referências: 47.
 
 ### `npm run assets` (Task 9) — primeira execução completa
-- Do zero em ~34 s (com cache do Blender ~20 s). 3.921 estruturas, 407 grupos, 28 chunks × 3 LODs.
+- Do zero em ~34 s (com cache do Blender ~20 s). 3.921 estruturas, 407 grupos, 30 chunks × 3 LODs (valores finais após as camadas Fáscias e Membranas).
 - **LOD0 = 42,7 MB** (alvo 40 MB, limite 70 MB) · todos os LODs = 84,6 MB.
 - Região: braço (|x| > 0,19 m) é testado antes de perna (y < 0,85 m), porque as mãos pendem abaixo de 0,85 m.
 - Chunks pequenos (< 1 MB: coração, linfático, vasos/nervos/ossos dos membros, referências) ficam como aviso — camadas naturalmente pequenas.
-- Maiores chunks LOD0: muscles-trunk 5,3 MB, attachments 4,6 MB, brain 4,3 MB, organs 4,0 MB.
+- Maiores chunks LOD0 (final): muscles-trunk 5,0 MB, attachments 4,6 MB, brain 3,9 MB, organs 3,1 MB, arteries-head 2,3 MB.
 
 ### Visualizador de validação (Task 10)
 - Nova camada **Fáscias** (82 objetos), desligada por padrão: com os músculos ligados, as fáscias cobriam o corpo como um lençol.
-- Validação visual aprovada nas capturas `docs/visual/plano1-alinhamento-*.png` (frente, perfil, costas, costas com músculos): esqueleto dentro dos músculos e da pele, órgãos dentro da caixa torácica, vasos e nervos acompanhando os ossos, pele cobrindo o corpo inteiro (sem buracos visíveis).
+- Validação visual conferida nas capturas `docs/visual/plano1-alinhamento-*.png` (frente, perfil, costas e costas com músculos — as quatro abertas e inspecionadas): esqueleto dentro dos músculos e da pele, órgãos dentro da caixa torácica, vasos e nervos acompanhando os ossos, pele cobrindo o corpo inteiro (sem buracos visíveis).
 - Renderização via ANGLE/D3D11 na RTX 5080; 28 chunks LOD0 carregam em ~1–2 s localmente.
 - Pendências visuais para o Plano 3: cabelo/pelos opacos e escuros; pele com retalhos (invólucro único soldado).
+
+### Revisão final do Plano 1
+- **Camada Membranas** (11 objetos: pleura, omentos maior/menor, mesocólon, mesoapêndice, foice do cérebro, tentório, dura espinhal, plexos coroides), desligada por padrão: a pleura cobria os pulmões e o omento maior cobria os intestinos.
+- **Ids sem colisão:** colisão entre sistemas vira `<id>--<sistema>`; nome repetido no mesmo sistema vira `<id>-2`, `-3`… Resultado final: 0 ids com `--`.
+- **Contagem por camada (final):** fixações 705 · músculos 601 · articulações 413 · artérias 427 · encéfalo/medula 281 · esqueleto 277 · pele 256 · nervos 255 · veias 232 · linfático 164 · órgãos 153 · fáscias 82 · referências 47 · coração 17 · membranas 11.
+- **Objetos descartados pelo Blender além de rótulos e planos de corte** (malhas sem faces — curvas, eixos e auxiliares): "Take a picture" (esqueleto); "Ciliary body-curve.r", "Equator of eyeball.r", "External axis of eyeball", "Internal axis of eyeball.r", "Medulla-path", "Meridians of eyeball.r", "Zonular fibers-curve.r" (nervoso); "Mucosa of stomach", "Oesophagus-profile" (visceral); "Oesophagus-profile" (referências). Explicam a diferença de 3.921 para 3.933.
+- **Build de produção** (`npm run build`) funciona; aviso de bundle de 706 kB (Three.js inteiro) — dividir no Plano 2.

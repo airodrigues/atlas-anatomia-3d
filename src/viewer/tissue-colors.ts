@@ -28,6 +28,7 @@ const COLORS: Record<Tissue, number> = {
   nerve: 0xf2d27a,
   lymph: 0x9bbf4a,
   attachment: 0xc04a7a,
+  membrane: 0xe8c9c0,
   reference: 0x3de8ff,
 };
 
@@ -40,6 +41,7 @@ export const DEFAULT_LAYER_STATE: Record<Layer, boolean> = {
   skin: true,
   muscles: false,
   fasciae: false,
+  membranes: false,
   skeleton: true,
   joints: false,
   organs: true,
@@ -57,6 +59,7 @@ export const LAYER_LABELS: Record<Layer, string> = {
   skin: 'Pele',
   muscles: 'Músculos',
   fasciae: 'Fáscias',
+  membranes: 'Membranas (pleura, peritônio, meninges)',
   skeleton: 'Esqueleto',
   joints: 'Articulações e ligamentos',
   organs: 'Órgãos',

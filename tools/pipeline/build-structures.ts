@@ -22,14 +22,20 @@ export function buildStructures(
   systems: { system: SystemId; nodes: RawNode[] }[],
   collections: Map<string, CollectionRef[]>,
 ): Structure[] {
-  const used = new Set<string>();
+  /** id → sistema que o reservou primeiro. */
+  const used = new Map<string, SystemId>();
   const out: Structure[] = [];
 
+  /**
+   * Colisão entre sistemas → `<id>--<sistema>`; nome repetido no mesmo sistema
+   * (ex.: várias áreas `Longissimus thoracis muscle.el`) → `<id>-2`, `<id>-3`…
+   */
   const uniqueId = (wanted: string, system: SystemId): string => {
-    let id = wanted;
-    if (used.has(id)) id = `${wanted}--${system}`;
-    for (let n = 2; used.has(id); n++) id = `${wanted}--${system}--${n}`;
-    used.add(id);
+    const owner = used.get(wanted);
+    const stem = owner === undefined || owner === system ? wanted : `${wanted}--${system}`;
+    let id = stem;
+    for (let n = 2; used.has(id); n++) id = `${stem}-${n}`;
+    used.set(id, system);
     return id;
   };
 
@@ -51,7 +57,7 @@ export function buildStructures(
       if (parsed.kind === 'label' || parsed.kind === 'cross-section') continue;
       const ancestry = ancestryOf(n);
       const { layer, tissue } = classify(system, parsed.base, ancestry, collections.get(parsed.rawName) ?? [], parsed.attachment);
-      const id = uniqueId(slugify(parsed.base, parsed.side, parsed.attachment), system);
+      const id = uniqueId(slugify(parsed.base, parsed.side, parsed.attachmentTag), system);
       idByKey.set(n.key, id);
       local.push({
         id,

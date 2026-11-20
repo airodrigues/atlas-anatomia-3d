@@ -10,30 +10,37 @@ export interface ParsedName {
   side: Side;
   kind: NameKind;
   isVariant: boolean;
-  /** Área de origem (`.o[n]l/r`) ou inserção (`.e[n]l/r`) de músculo sobre o osso. */
+  /**
+   * Área de fixação muscular sobre o osso (`.o[n]l/r` / `.e[n]l/r`). origem/inserção é INFERIDO da
+   * convenção usual — o código do Z-Anatomy não confirma. Por isso o id usa o sufixo cru (`attachmentTag`).
+   */
   attachment: Attachment;
+  /** Sufixo cru sem o lado, ex.: `o`, `o3`, `e`. */
+  attachmentTag: string | null;
 }
 
 const BLENDER_DUP = /\.\d{3}$/;
 const SUFFIX = /\.(l|r|j|i|g|t|s)$/;
-const ATTACH = /\.([oe])\d*([lr])$/;
+const ATTACH = /\.(([oe])\d*)([lr])$/;
 const COMBINING_MARKS = new RegExp('[\\u0300-\\u036f]', 'g');
 
 export function parseName(raw: string): ParsedName {
   const rawName = raw.trim().replace(BLENDER_DUP, '');
   if (/^Cross Section [XYZ]\b/.test(rawName)) {
-    return { rawName, base: rawName, display: rawName, side: null, kind: 'cross-section', isVariant: false, attachment: null };
+    return { rawName, base: rawName, display: rawName, side: null, kind: 'cross-section', isVariant: false, attachment: null, attachmentTag: null };
   }
 
   let base = rawName;
   let side: Side = null;
   let kind: NameKind = 'structure';
   let attachment: Attachment = null;
+  let attachmentTag: string | null = null;
 
   const att = base.match(ATTACH);
   if (att) {
-    attachment = att[1] === 'o' ? 'origin' : 'insertion';
-    side = att[2] as 'l' | 'r';
+    attachmentTag = att[1]!;
+    attachment = att[2] === 'o' ? 'origin' : 'insertion';
+    side = att[3] as 'l' | 'r';
     base = base.slice(0, -att[0].length);
   }
 
@@ -48,11 +55,11 @@ export function parseName(raw: string): ParsedName {
 
   const isVariant = /^\(.*\)$/.test(base);
   const display = isVariant ? base.slice(1, -1).trim() : base;
-  return { rawName, base, display, side, kind, isVariant, attachment };
+  return { rawName, base, display, side, kind, isVariant, attachment, attachmentTag };
 }
 
-/** Slug ASCII estável: minúsculas, `[a-z0-9]` separados por `-`, com `-origem`/`-insercao` e `-l`/`-r` no fim. */
-export function slugify(base: string, side: Side, attachment: Attachment = null): string {
+/** Slug ASCII estável: minúsculas, `[a-z0-9]` separados por `-`, com `-<tag de fixação>` e `-l`/`-r` no fim. */
+export function slugify(base: string, side: Side, attachmentTag: string | null = null): string {
   const core =
     base
       .normalize('NFD')
@@ -60,6 +67,6 @@ export function slugify(base: string, side: Side, attachment: Attachment = null)
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-+|-+$/g, '') || 'sem-nome';
-  const att = attachment === 'origin' ? '-origem' : attachment === 'insertion' ? '-insercao' : '';
+  const att = attachmentTag ? `-${attachmentTag}` : '';
   return side ? `${core}${att}-${side}` : `${core}${att}`;
 }

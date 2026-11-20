@@ -40,6 +40,7 @@ export type Layer =
   | 'skin'
   | 'muscles'
   | 'fasciae'
+  | 'membranes'
   | 'skeleton'
   | 'joints'
   | 'organs'
@@ -53,13 +54,13 @@ export type Layer =
   | 'references';
 
 export const ALL_LAYERS: readonly Layer[] = [
-  'skin', 'muscles', 'fasciae', 'skeleton', 'joints', 'organs', 'arteries', 'veins', 'heart', 'brain', 'nerves', 'lymph', 'attachments', 'references',
+  'skin', 'muscles', 'fasciae', 'membranes', 'skeleton', 'joints', 'organs', 'arteries', 'veins', 'heart', 'brain', 'nerves', 'lymph', 'attachments', 'references',
 ];
 
 export const ALL_TISSUES = [
   'skin', 'hair', 'muscle', 'tendon', 'fascia', 'ligament', 'bone', 'tooth', 'cartilage', 'joint-capsule',
   'liver', 'spleen', 'kidney', 'lung', 'gut', 'stomach', 'organ', 'gland', 'heart', 'brain', 'eye',
-  'artery', 'vein', 'nerve', 'lymph', 'attachment', 'reference',
+  'artery', 'vein', 'nerve', 'lymph', 'attachment', 'membrane', 'reference',
 ] as const;
 export type Tissue = (typeof ALL_TISSUES)[number];
 

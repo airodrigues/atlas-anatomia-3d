@@ -32,11 +32,16 @@ test('slugify', () => {
   expect(slugify("Muscle of Treitz's", 'r')).toBe('muscle-of-treitz-s-r');
 });
 
-test('slug de inserção não colide com a estrutura', () => {
+test('slug de área de fixação é neutro, mantém o número e não colide', () => {
   const a = parseName('Biceps brachii muscle.el');
-  expect(slugify(a.base, a.side, a.attachment)).toBe('biceps-brachii-muscle-insercao-l');
+  expect(a.attachmentTag).toBe('e');
+  expect(slugify(a.base, a.side, a.attachmentTag)).toBe('biceps-brachii-muscle-e-l');
   const o = parseName('Long plantar ligament.o3r');
-  expect(slugify(o.base, o.side, o.attachment)).toBe('long-plantar-ligament-origem-r');
+  expect(o.attachmentTag).toBe('o3');
+  expect(slugify(o.base, o.side, o.attachmentTag)).toBe('long-plantar-ligament-o3-r');
+  const d1 = parseName('Diaphragm.o1l');
+  const d2 = parseName('Diaphragm.o2l');
+  expect(slugify(d1.base, d1.side, d1.attachmentTag)).not.toBe(slugify(d2.base, d2.side, d2.attachmentTag));
 });
 
 test('slug sempre seguro para nome de arquivo', () => {

@@ -19,6 +19,10 @@ function refine(base: string, ancestry: string[], rules: Rule[], fallback: Tissu
 
 const hasAncestor = (ancestry: string[], re: RegExp) => ancestry.some((a) => re.test(a));
 
+/** Membranas que envolvem órgãos (escondem o que está dentro): pleura, peritônio/omentos, meninges. */
+const MEMBRANE = /pleura|omentum|mesocolon|mesentery|peritone|meninges|^dura$|cranial dura|spinal dura|^pia$|cranial pia|spinal pia|arachnoid/i;
+const isMembrane = (base: string, ancestry: string[]) => MEMBRANE.test(base) || hasAncestor(ancestry, /^meninges$|^peritoneal structures$/i);
+
 const VISCERAL_RULES: Rule[] = [
   [/\bliver\b/i, 'liver'],
   [/stomach/i, 'stomach'],
@@ -48,6 +52,7 @@ export function classify(
   attachment: Attachment = null,
 ): Classification {
   if (attachment) return { layer: 'attachments', tissue: 'attachment' };
+  if ((system === 'visceral' || system === 'nervous') && isMembrane(base, ancestry)) return { layer: 'membranes', tissue: 'membrane' };
   switch (system) {
     case 'skeletal': {
       if (hasAncestor(ancestry, /^(anterior |posterior )?teeth$/i)) return { layer: 'skeleton', tissue: 'tooth' };

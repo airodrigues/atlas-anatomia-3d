@@ -48,6 +48,15 @@ test('áreas de origem/inserção viram camada própria', () => {
   expect(classify('skeletal', 'Biceps brachii muscle', ['Radius'], [], 'insertion')).toEqual({ layer: 'attachments', tissue: 'attachment' });
 });
 
+test.each([
+  ['visceral', 'Pleura', ['Respiratory system']],
+  ['visceral', 'Greater omentum', ['Peritoneal structures', 'Abdominopelvic cavity']],
+  ['visceral', 'Mesocolon', ['Peritoneal structures', 'Abdominopelvic cavity']],
+  ['nervous', 'Cranial dura', ['Dura', 'Meninges', 'Central nervous system']],
+] as const)('membranas que cobrem órgãos viram camada própria: %s %s', (sys, base, anc) => {
+  expect(classify(sys as SystemId, base, [...anc], [])).toEqual({ layer: 'membranes', tissue: 'membrane' });
+});
+
 test('coleção Veins vira veia quando o ancestral não decide', () => {
   expect(classify('cardiovascular', 'Some vessel', [], [{ collection: 'Veins', subgroup: 'Veins-1' }])).toEqual({ layer: 'veins', tissue: 'vein' });
 });

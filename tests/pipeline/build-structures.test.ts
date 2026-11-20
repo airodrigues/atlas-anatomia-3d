@@ -21,6 +21,14 @@ test('ids únicos em colisão entre sistemas', () => {
   expect(s.map((x) => x.id)).toEqual(['iliotibial-tract-l', 'iliotibial-tract-l--joints']);
 });
 
+test('nome repetido no mesmo sistema vira -2, -3 (não --sistema)', () => {
+  const s = buildStructures(
+    [{ system: 'skeletal', nodes: [mesh('Longissimus thoracis muscle.el'), mesh('Longissimus thoracis muscle.el.001'), mesh('Longissimus thoracis muscle.el.002')] }],
+    new Map(),
+  );
+  expect(s.map((x) => x.id)).toEqual(['longissimus-thoracis-muscle-e-l', 'longissimus-thoracis-muscle-e-l-2', 'longissimus-thoracis-muscle-e-l-3']);
+});
+
 test('mesh-pai e empty .t viram hierarquia', () => {
   const s = buildStructures(
     [{ system: 'regions', nodes: [
