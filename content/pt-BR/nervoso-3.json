@@ -1,0 +1,360 @@
+[
+  {
+    "key": "frontal-lobe", "nome": "Lobo frontal", "alvoDoMouse": false,
+    "funcao": "Planeja e decide, controla os movimentos voluntários e participa da fala e do comportamento.",
+    "oQueFaz": "É a parte da frente do cérebro, atrás da testa. A região mais anterior cuida de planejamento, atenção e controle dos impulsos; a faixa de trás comanda os músculos do lado oposto do corpo.",
+    "problemas": [
+      { "nome": "Lesão por AVC ou traumatismo", "sintomas": ["Fraqueza no lado oposto do corpo", "Mudança de personalidade e de comportamento", "Dificuldade para planejar e se organizar"] },
+      { "nome": "Demência frontotemporal", "sintomas": ["Perda da noção de comportamento adequado", "Apatia ou impulsividade", "Dificuldade progressiva com a linguagem"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "precentral-gyrus", "nome": "Giro pré-central (área motora)", "alvoDoMouse": false,
+    "funcao": "Dá a ordem final para os movimentos voluntários do lado oposto do corpo.",
+    "oQueFaz": "É uma faixa do lobo frontal, logo à frente do sulco central. Cada trecho comanda uma parte do corpo; mãos, rosto e língua ocupam mais espaço porque exigem movimentos finos.",
+    "problemas": [
+      { "nome": "AVC na área motora", "sintomas": ["Fraqueza súbita de um lado do corpo", "Boca torta", "Dificuldade para mover a mão ou a perna"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "parietal-lobe", "nome": "Lobo parietal", "alvoDoMouse": false,
+    "funcao": "Recebe o tato, a dor e a posição do corpo e ajuda a nos localizar no espaço.",
+    "oQueFaz": "Fica no alto e atrás do lobo frontal. Junta as informações do tato com as da visão para sabermos onde estão as coisas e o próprio corpo. Também participa da leitura, da escrita e do cálculo.",
+    "problemas": [
+      { "nome": "Lesão por AVC", "sintomas": ["Perda de sensibilidade no lado oposto do corpo", "Ignorar um lado do corpo ou do ambiente", "Dificuldade para escrever, calcular ou se vestir"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "postcentral-gyrus", "nome": "Giro pós-central (área da sensibilidade)", "alvoDoMouse": false,
+    "funcao": "Recebe as sensações de tato, dor, temperatura e posição do lado oposto do corpo.",
+    "oQueFaz": "É uma faixa do lobo parietal, logo atrás do sulco central. Como na área motora, cada trecho corresponde a uma parte do corpo; lábios e pontas dos dedos têm a maior representação.",
+    "problemas": [
+      { "nome": "AVC na área da sensibilidade", "sintomas": ["Dormência de um lado do corpo", "Dificuldade para reconhecer objetos pelo tato", "Formigamento no rosto, no braço ou na perna"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "temporal-lobe", "nome": "Lobo temporal", "alvoDoMouse": false,
+    "funcao": "Processa os sons e a compreensão da fala e participa da memória.",
+    "oQueFaz": "Fica na lateral do cérebro, na altura das orelhas. Na parte de cima chega a audição; na parte de dentro ficam o hipocampo e a amígdala, ligados à memória e às emoções.",
+    "problemas": [
+      { "nome": "Epilepsia do lobo temporal", "sintomas": ["Crises com olhar parado e movimentos automáticos", "Sensação estranha antes da crise, como um cheiro ou um já-vi", "Confusão por alguns minutos depois"] },
+      { "nome": "Lesão por AVC", "sintomas": ["Dificuldade para entender o que os outros falam", "Fala fluente, mas sem sentido", "Problemas de memória"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "occipital-lobe", "nome": "Lobo occipital", "alvoDoMouse": false,
+    "funcao": "Recebe e interpreta as imagens que vêm dos olhos.",
+    "oQueFaz": "É a parte de trás do cérebro. Cada lado recebe a metade oposta do campo de visão dos dois olhos e monta formas, cores e movimento.",
+    "problemas": [
+      { "nome": "Lesão por AVC", "sintomas": ["Perda de metade do campo de visão", "Esbarrar em objetos de um lado", "Dificuldade para reconhecer o que vê"] },
+      { "nome": "Aura visual da enxaqueca", "sintomas": ["Luzes em zigue-zague", "Pontos brilhantes ou manchas na visão", "Dura minutos e some sozinha"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "hippocampus", "nome": "Hipocampo", "alvoDoMouse": false,
+    "funcao": "Forma as memórias novas e ajuda na orientação no espaço.",
+    "oQueFaz": "Fica na parte de dentro do lobo temporal, um de cada lado, e tem a forma de um cavalo-marinho. Transforma o que acabamos de viver em lembranças que duram.",
+    "problemas": [
+      { "nome": "Doença de Alzheimer", "sintomas": ["Esquecimento de fatos recentes", "Repetir as mesmas perguntas", "Perder-se em lugares conhecidos"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "amygdaloid-body", "nome": "Amígdala cerebral", "alvoDoMouse": false,
+    "funcao": "Reconhece ameaças e dispara as reações de medo e de alerta.",
+    "oQueFaz": "É um grupo de núcleos em forma de amêndoa, na parte de dentro do lobo temporal. Liga emoção a lembrança: é por isso que guardamos bem o que nos assustou. Não tem relação com as amígdalas da garganta.",
+    "problemas": [
+      { "nome": "Transtornos de ansiedade e pânico", "sintomas": ["Medo intenso sem perigo real", "Coração acelerado e falta de ar", "Tremor e suor"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "corpus-striatum", "nome": "Corpo estriado (núcleos da base)", "alvoDoMouse": false,
+    "funcao": "Ajusta e dá fluidez aos movimentos e participa da formação de hábitos.",
+    "oQueFaz": "É um conjunto de núcleos no fundo do cérebro: o caudado, o putame e o globo pálido. Recebe do córtex os planos de movimento e os devolve filtrados, facilitando os desejados e freando os indesejados.",
+    "problemas": [
+      { "nome": "Doença de Huntington", "sintomas": ["Movimentos involuntários e bruscos", "Mudanças de humor e de comportamento", "Dificuldade progressiva de raciocínio"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "thalamus", "nome": "Tálamo", "alvoDoMouse": false,
+    "funcao": "É a estação de passagem de quase todas as sensações antes de chegarem ao córtex.",
+    "oQueFaz": "Fica no centro do cérebro, um de cada lado. Tato, dor, visão e audição fazem escala nele. Também participa do estado de alerta e do sono.",
+    "problemas": [
+      { "nome": "AVC do tálamo", "sintomas": ["Perda de sensibilidade em um lado do corpo", "Dor ou queimação persistente nesse lado", "Sonolência e confusão"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "hypothalamus", "nome": "Hipotálamo", "alvoDoMouse": false,
+    "funcao": "Regula a temperatura, a fome, a sede e o sono e comanda a hipófise.",
+    "oQueFaz": "É uma região pequena na base do cérebro. Funciona como um termostato e como ponte entre o sistema nervoso e os hormônios. Na febre, é ele que sobe a temperatura de ajuste do corpo.",
+    "problemas": [
+      { "nome": "Lesão ou tumor na região", "sintomas": ["Sede e urina em excesso", "Alteração do apetite e do peso", "Sono e temperatura desregulados"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "optic-chiasm", "nome": "Quiasma óptico", "alvoDoMouse": false,
+    "funcao": "É o cruzamento onde metade das fibras de cada nervo óptico troca de lado.",
+    "oQueFaz": "Fica na base do cérebro, logo acima da hipófise. Graças ao cruzamento, cada lado do cérebro recebe a metade oposta do campo de visão dos dois olhos.",
+    "problemas": [
+      { "nome": "Compressão por tumor da hipófise", "sintomas": ["Perda da visão lateral dos dois olhos", "Esbarrar em objetos pelos lados", "Dor de cabeça"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "lateral-ventricle", "nome": "Ventrículo lateral", "alvoDoMouse": false,
+    "funcao": "É uma das cavidades do cérebro onde é produzido o líquido que o banha e protege.",
+    "oQueFaz": "Há um em cada hemisfério. O líquido produzido nos plexos corióideos circula pelos ventrículos, envolve o cérebro e a medula e é reabsorvido para o sangue.",
+    "problemas": [
+      { "nome": "Hidrocefalia (acúmulo de líquido)", "sintomas": ["Dor de cabeça e vômitos", "Dificuldade para andar e perda de urina nos idosos", "Aumento da cabeça nos bebês"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "midbrain", "nome": "Mesencéfalo", "alvoDoMouse": false,
+    "funcao": "Liga o cérebro ao resto do tronco encefálico e controla movimentos dos olhos e reflexos.",
+    "oQueFaz": "É a parte de cima do tronco encefálico. Nele fica a substância negra, que produz a dopamina usada pelos núcleos da base para dar fluidez aos movimentos.",
+    "problemas": [
+      { "nome": "Doença de Parkinson (perda de células da substância negra)", "sintomas": ["Tremor em repouso", "Movimentos lentos", "Rigidez e passos curtos"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "pons", "nome": "Ponte", "alvoDoMouse": false,
+    "funcao": "Liga o cérebro ao cerebelo e abriga núcleos de nervos do rosto, da audição e do equilíbrio.",
+    "oQueFaz": "É a parte do meio do tronco encefálico, saliente para a frente. Por ela passam as vias que descem para os movimentos e as que sobem com as sensações.",
+    "problemas": [
+      { "nome": "AVC na ponte", "sintomas": ["Fraqueza nos dois lados do corpo", "Visão dupla", "Dificuldade para falar e engolir"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "medulla-oblongata", "nome": "Bulbo", "alvoDoMouse": false,
+    "funcao": "Controla funções automáticas vitais, como a respiração, os batimentos do coração e a pressão.",
+    "oQueFaz": "É a parte de baixo do tronco encefálico e continua com a medula espinhal. Também comanda os reflexos de engolir, tossir e vomitar. Nele, a maior parte das vias do movimento cruza para o outro lado.",
+    "problemas": [
+      { "nome": "AVC do bulbo", "sintomas": ["Tontura forte e desequilíbrio", "Dificuldade para engolir e rouquidão", "Perda de sensibilidade em um lado do rosto e no lado oposto do corpo"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "white-matter-of-spinal-cord", "nome": "Substância branca da medula", "alvoDoMouse": false,
+    "funcao": "Leva as mensagens entre o cérebro e o corpo: as ordens de movimento descem e as sensações sobem.",
+    "oQueFaz": "É a parte de fora da medula, formada por feixes de fibras nervosas cobertas de mielina, uma capa gordurosa que acelera a condução dos sinais.",
+    "problemas": [
+      { "nome": "Esclerose múltipla", "sintomas": ["Formigamento ou dormência em partes do corpo", "Fraqueza e cansaço", "Visão embaçada ou dupla em surtos"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "grey-matter-of-spinal-cord", "nome": "Substância cinzenta da medula", "alvoDoMouse": false,
+    "funcao": "Recebe as sensações que chegam do corpo e abriga os neurônios que comandam os músculos.",
+    "oQueFaz": "É a parte central da medula e, no corte, tem a forma de uma borboleta. Atrás chegam as sensações; na frente ficam os neurônios motores, de onde saem as fibras para os músculos. Os reflexos passam por ela.",
+    "problemas": [
+      { "nome": "Esclerose lateral amiotrófica (ELA)", "sintomas": ["Fraqueza que avança aos poucos", "Músculos que afinam e tremem sob a pele", "Dificuldade para falar e engolir"] },
+      { "nome": "Poliomielite (paralisia infantil)", "sintomas": ["Febre e dor muscular", "Fraqueza súbita em uma perna ou braço", "Músculo flácido e fino como sequela"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "meninges", "nome": "Meninges", "alvoDoMouse": false,
+    "funcao": "São as três membranas que envolvem e protegem o cérebro e a medula espinhal.",
+    "oQueFaz": "De fora para dentro: a dura-máter, grossa e resistente; a aracnoide, fina como teia; e a pia-máter, colada ao tecido nervoso. Entre as duas últimas circula o líquido que amortece impactos.",
+    "problemas": [
+      { "nome": "Meningite", "sintomas": ["Febre alta e dor de cabeça forte", "Nuca dura", "Vômitos e incômodo com a luz"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "dura", "nome": "Dura-máter", "alvoDoMouse": false,
+    "funcao": "É a membrana mais externa e resistente que protege o cérebro e a medula.",
+    "oQueFaz": "Forra o crânio por dentro e forma dobras que separam partes do cérebro, como a foice, entre os dois hemisférios. Dentro dela correm os canais que recolhem o sangue do cérebro.",
+    "problemas": [
+      { "nome": "Hematoma subdural (sangue sob a dura-máter depois de uma pancada)", "sintomas": ["Dor de cabeça que piora", "Sonolência e confusão", "Fraqueza de um lado do corpo"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "peripheral-nervous-system", "nome": "Sistema nervoso periférico", "alvoDoMouse": false,
+    "funcao": "Liga o cérebro e a medula ao resto do corpo, levando ordens e trazendo sensações.",
+    "oQueFaz": "É formado pelos nervos que saem do crânio e da coluna e pelos gânglios. Uma parte comanda os músculos e traz o tato e a dor; a outra, autônoma, regula órgãos, vasos e glândulas sem que percebamos.",
+    "problemas": [
+      { "nome": "Neuropatia periférica (frequente no diabetes)", "sintomas": ["Formigamento e dormência nos pés e nas mãos", "Queimação que piora à noite", "Perda de sensibilidade e feridas que não são percebidas"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "cranial-nerves", "nome": "Nervos cranianos", "alvoDoMouse": false,
+    "funcao": "São doze pares de nervos que saem do encéfalo e cuidam, sobretudo, da cabeça e do pescoço.",
+    "oQueFaz": "Levam o olfato, a visão, a audição, o equilíbrio e o paladar; movem os olhos, o rosto, a língua e a garganta. Um deles, o vago, desce até os órgãos do tórax e da barriga.",
+    "problemas": [
+      { "nome": "Paralisia de um nervo craniano", "sintomas": ["Visão dupla ou pálpebra caída", "Um lado do rosto sem movimento", "Dificuldade para engolir ou falar"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "olfactory-nerve-i", "nome": "Nervo olfatório", "alvoDoMouse": false,
+    "funcao": "Leva os cheiros do nariz ao cérebro.",
+    "oQueFaz": "É formado por fios muito finos que nascem no teto da cavidade nasal, atravessam uma lâmina de osso cheia de furinhos e chegam ao bulbo olfatório, na base do cérebro.",
+    "problemas": [
+      { "nome": "Perda do olfato", "sintomas": ["Não sentir cheiros", "Comida sem gosto", "Pode surgir depois de gripe, covid ou pancada na cabeça"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "oculomotor-nerve-iii", "nome": "Nervo oculomotor", "alvoDoMouse": false,
+    "funcao": "Move o olho na maioria das direções, levanta a pálpebra e fecha a pupila.",
+    "oQueFaz": "Comanda quatro dos seis músculos que giram o olho, o músculo que ergue a pálpebra de cima e os músculos internos que contraem a pupila e focam de perto.",
+    "problemas": [
+      { "nome": "Paralisia do nervo oculomotor", "sintomas": ["Pálpebra caída", "Visão dupla", "Olho desviado para fora e pupila dilatada"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "vestibulocochlear-nerve-viii", "nome": "Nervo vestibulococlear (da audição e do equilíbrio)", "alvoDoMouse": false,
+    "funcao": "Leva ao cérebro os sinais da audição e do equilíbrio.",
+    "oQueFaz": "Tem duas partes: a coclear, que vem da cóclea com os sons, e a vestibular, que vem do labirinto com a informação de posição e movimento da cabeça.",
+    "problemas": [
+      { "nome": "Neurite vestibular", "sintomas": ["Vertigem forte que dura dias", "Enjoo e vômitos", "Desequilíbrio, sem perda de audição"] },
+      { "nome": "Neurinoma do acústico (tumor benigno do nervo)", "sintomas": ["Perda de audição de um ouvido só", "Zumbido de um lado", "Desequilíbrio"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "hypoglossal-nerve-xii", "nome": "Nervo hipoglosso", "alvoDoMouse": false,
+    "funcao": "Move a língua.",
+    "oQueFaz": "Sai da base do crânio e chega aos músculos da língua por baixo. É essencial para falar, mastigar e engolir.",
+    "problemas": [
+      { "nome": "Paralisia do nervo hipoglosso", "sintomas": ["Língua que desvia para um lado ao ser posta para fora", "Fala enrolada", "Dificuldade para mastigar e engolir"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "inferior-alveolar-nerve", "nome": "Nervo alveolar inferior", "alvoDoMouse": false,
+    "funcao": "Dá sensibilidade aos dentes de baixo, ao lábio inferior e ao queixo.",
+    "oQueFaz": "É um ramo do nervo trigêmeo que corre por dentro de um canal na mandíbula. Sai no queixo com o nome de nervo mentual.",
+    "problemas": [
+      { "nome": "Dormência depois de extração do siso ou de implante", "sintomas": ["Lábio inferior e queixo dormentes de um lado", "Formigamento", "Costuma melhorar em semanas ou meses"] }
+    ],
+    "curiosidade": "É o nervo que o dentista anestesia para tratar os dentes de baixo.",
+    "revisado": false
+  },
+  {
+    "key": "spinal-nerves", "nome": "Nervos espinais", "alvoDoMouse": false,
+    "funcao": "Saem da medula e levam movimento e sensibilidade ao tronco, aos braços e às pernas.",
+    "oQueFaz": "São trinta e um pares. Cada um nasce de duas raízes, uma que traz as sensações e outra que leva as ordens aos músculos, e sai da coluna por um furo entre duas vértebras.",
+    "problemas": [
+      { "nome": "Nervo comprimido na saída da coluna (radiculopatia)", "sintomas": ["Dor que corre pelo braço ou pela perna", "Formigamento em uma faixa da pele", "Fraqueza em alguns músculos"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "cauda-equina", "nome": "Cauda equina", "alvoDoMouse": false,
+    "funcao": "É o feixe de raízes nervosas que desce dentro da coluna depois que a medula termina.",
+    "oQueFaz": "A medula acaba na altura das primeiras vértebras lombares. Daí para baixo, as raízes dos nervos das pernas, da bexiga e do intestino seguem juntas, lembrando um rabo de cavalo.",
+    "problemas": [
+      { "nome": "Síndrome da cauda equina (compressão das raízes)", "sintomas": ["Dormência entre as pernas e nas nádegas", "Dificuldade para urinar ou perda de urina e fezes", "Fraqueza nas duas pernas"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "brachial-plexus", "nome": "Plexo braquial", "alvoDoMouse": false,
+    "funcao": "É a rede de nervos que comanda os músculos e a sensibilidade do ombro, do braço e da mão.",
+    "oQueFaz": "Forma-se com raízes que saem da coluna no pescoço, passa entre a clavícula e a primeira costela e chega à axila. Dali partem os nervos mediano, ulnar, radial, axilar e musculocutâneo.",
+    "problemas": [
+      { "nome": "Lesão por estiramento (em acidentes de moto ou no parto)", "sintomas": ["Braço fraco ou sem movimento", "Perda de sensibilidade no braço e na mão", "Dor em queimação"] },
+      { "nome": "Síndrome do desfiladeiro torácico (compressão perto da clavícula)", "sintomas": ["Formigamento no braço e nos dedos", "Dor no ombro e no pescoço", "Piora com os braços erguidos"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "axillary-nerve", "nome": "Nervo axilar", "alvoDoMouse": false,
+    "funcao": "Comanda o músculo deltoide, que levanta o braço para o lado, e dá sensibilidade à lateral do ombro.",
+    "oQueFaz": "Sai do plexo braquial e contorna o osso do braço logo abaixo da articulação do ombro, por trás.",
+    "problemas": [
+      { "nome": "Lesão em luxação do ombro ou fratura do úmero", "sintomas": ["Dificuldade para levantar o braço para o lado", "Dormência em uma área na lateral do ombro", "Ombro que afina com o tempo"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "long-thoracic-nerve", "nome": "Nervo torácico longo", "alvoDoMouse": false,
+    "funcao": "Comanda o músculo serrátil anterior, que mantém a escápula colada às costelas.",
+    "oQueFaz": "Desce pela lateral do tórax, por cima do músculo que comanda. Por ser superficial e comprido, pode ser lesado por pancadas ou cirurgias na axila.",
+    "problemas": [
+      { "nome": "Escápula alada", "sintomas": ["Osso da escápula saltado para trás", "Dificuldade para levantar o braço acima da cabeça", "Dor no ombro"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "intercostal-nerves", "nome": "Nervos intercostais", "alvoDoMouse": false,
+    "funcao": "Dão movimento aos músculos entre as costelas e sensibilidade à pele do tórax e da barriga.",
+    "oQueFaz": "Cada um corre embaixo de uma costela, junto com uma artéria e uma veia, dando a volta no tronco como um cinto.",
+    "problemas": [
+      { "nome": "Herpes-zóster (cobreiro)", "sintomas": ["Dor em queimação em uma faixa de um lado do tronco", "Bolhas agrupadas sobre pele vermelha", "Dor que pode continuar depois das bolhas sumirem"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "femoral-nerve", "nome": "Nervo femoral", "alvoDoMouse": false,
+    "funcao": "Comanda os músculos que esticam o joelho e dá sensibilidade à frente da coxa e à parte de dentro da perna.",
+    "oQueFaz": "Sai do plexo lombar, passa pela virilha ao lado da artéria femoral e se espalha pelo quadríceps.",
+    "problemas": [
+      { "nome": "Lesão ou compressão do nervo femoral", "sintomas": ["Joelho que falha ao subir escadas", "Dormência na frente da coxa", "Coxa que afina"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "lateral-femoral-cutaneous-nerve", "nome": "Nervo cutâneo lateral da coxa", "alvoDoMouse": false,
+    "funcao": "Dá sensibilidade à pele da lateral da coxa.",
+    "oQueFaz": "É um nervo só de sensibilidade. Passa por baixo do ligamento da virilha, perto do osso da bacia, onde pode ser apertado por cintos, roupas justas ou pelo aumento da barriga.",
+    "problemas": [
+      { "nome": "Meralgia parestésica (nervo apertado na virilha)", "sintomas": ["Queimação na lateral da coxa", "Dormência ou formigamento nessa área", "Piora ao ficar muito tempo em pé"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "pudendal-nerve", "nome": "Nervo pudendo", "alvoDoMouse": false,
+    "funcao": "Dá sensibilidade à região genital e ao ânus e comanda os músculos que seguram urina e fezes.",
+    "oQueFaz": "Sai do plexo sacral, contorna um osso da bacia e entra no períneo por um canal estreito.",
+    "problemas": [
+      { "nome": "Neuralgia do pudendo", "sintomas": ["Dor ou queimação na região genital ou no ânus", "Piora ao ficar sentado", "Alívio ao ficar em pé ou deitado"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "tibial-nerve", "nome": "Nervo tibial", "alvoDoMouse": false,
+    "funcao": "Comanda os músculos da panturrilha e da planta do pé e dá sensibilidade à sola.",
+    "oQueFaz": "É um dos dois ramos do nervo ciático. Desce por trás do joelho e da perna e passa atrás do osso de dentro do tornozelo, por um túnel estreito.",
+    "problemas": [
+      { "nome": "Síndrome do túnel do tarso (nervo apertado no tornozelo)", "sintomas": ["Formigamento ou queimação na sola do pé", "Dor que piora ao ficar em pé ou andar", "Dormência nos dedos do pé"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "common-fibular-nerve", "nome": "Nervo fibular comum", "alvoDoMouse": false,
+    "funcao": "Comanda os músculos que levantam o pé e os dedos e dá sensibilidade ao peito do pé.",
+    "oQueFaz": "É o outro ramo do nervo ciático. Contorna a cabeça da fíbula, logo abaixo do joelho, onde fica quase sob a pele e pode ser comprimido ao cruzar as pernas ou por um gesso.",
+    "problemas": [
+      { "nome": "Pé caído", "sintomas": ["Dificuldade para levantar a ponta do pé", "Arrastar o pé ou levantar muito o joelho ao andar", "Dormência no peito do pé"] }
+    ],
+    "revisado": false
+  },
+  {
+    "key": "sympathetic-trunk", "nome": "Tronco simpático", "alvoDoMouse": false,
+    "funcao": "Faz parte do sistema que prepara o corpo para o esforço e o susto.",
+    "oQueFaz": "É uma cadeia de gânglios de cada lado da coluna, do pescoço à bacia. Suas fibras aceleram o coração, dilatam as pupilas, contraem vasos da pele e ativam as glândulas de suor.",
+    "problemas": [
+      { "nome": "Hiperidrose (suor excessivo)", "sintomas": ["Mãos, pés ou axilas molhados sem calor nem esforço", "Piora com o nervosismo", "Constrangimento ao cumprimentar ou escrever"] }
+    ],
+    "revisado": false
+  }
+]
