@@ -270,3 +270,12 @@ Toda chave decidida · chave desconhecida, repetida ou que já tem ficha · term
 - **Mesma condição, mesmo alerta:** a migração só separou o alerta onde ele já estava escrito, e por isso ele existia nas fichas antigas e faltava nas novas da mesma condição. Copiei a linha em 9 casos: infarto (coração, ventrículo esquerdo), embolia pulmonar (tronco pulmonar), dissecção (aorta torácica), engasgo (epiglote), apendicite (apêndice) e aneurisma (arco, aorta abdominal, cerebral). **Não acrescentei alerta a condições que nunca tiveram um** (AVC, meningite, descolamento de retina, trombose): isso é conteúdo médico novo e fica para o dono decidir.
 - **Cartão sempre inteiro na tela:** o limite de baixo passou a usar a altura medida do cartão (antes era um número fixo), porque "Bom saber" e a dica de clique são as últimas linhas. Teste com o cartão perto da borda de baixo, em peça com ficha e em peça que herda.
 - Testes: 168 de lógica/pipeline, 56 de navegador, build.
+
+### Alerta de emergência como regra do build (pedido do dono, 2026-11-20)
+- **O alerta deixou de depender de alguém lembrar.** `ALERTA_OBRIGATORIO` (em `tools/content/schema.ts`) lista as condições que são urgentes pelo próprio nome; o build reprova o problema que casa com a lista e não traz uma linha de alerta em "Bom saber". A regra pegava o alerta fora do lugar, mas não a falta dele.
+- **35 alertas acrescentados**, sempre com frases que já existiam nas fichas:
+  - "É uma emergência": AVC em todos os nomes e fichas (18), meningite, epiglotite, descolamento de retina, tromboses (venosa profunda, cerebral, da jugular, das veias cavas — 7), hematoma subdural, lesão da medula, síndrome da cauda equina e lesão de artéria em fratura ou luxação (2).
+  - Costocondrite nas fichas de costelas e esterno: a mesma linha que já estava na ficha das cartilagens ("Dor no peito com falta de ar ou suor frio é outro quadro e é uma emergência").
+- **Ficaram de fora, de propósito:** condições crônicas com forma aguda ou urgentes "só se acontecer X" — asma, glaucoma, hérnias (quando encarceram), insuficiência adrenal, hipertensão portal, epilepsia, isquemia mesentérica, pancreatite, arterite temporal. Elas pediriam frases condicionais novas, que são conteúdo médico a mais.
+- **Limite:** isto é triagem escrita sem revisão de profissional de saúde. **A ausência da linha não quer dizer "não é urgente"**; o aviso geral do site precisa dizer isso.
+- Testes: 169 de lógica/pipeline, 57 de navegador, build.

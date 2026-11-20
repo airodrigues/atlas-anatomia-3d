@@ -80,7 +80,7 @@
     "oQueFaz": "As veias têm paredes mais finas que as artérias e, em muitas delas, pequenas válvulas que impedem o sangue de voltar para trás, principalmente nas pernas.",
     "problemas": [
       { "nome": "Varizes", "sintomas": ["Veias dilatadas e tortuosas", "Sensação de peso", "Inchaço no fim do dia"] },
-      { "nome": "Trombose venosa (coágulo dentro da veia)", "sintomas": ["Inchaço de um lado só", "Dor", "Pele quente e avermelhada"] }
+      { "nome": "Trombose venosa (coágulo dentro da veia)", "sintomas": ["Inchaço de um lado só", "Dor", "Pele quente e avermelhada"], "bomSaber": ["É uma emergência"] }
     ],
     "revisado": false
   },
@@ -100,7 +100,7 @@
     "funcao": "Recebe as informações do corpo, decide o que fazer e envia os comandos.",
     "oQueFaz": "É formado pelo encéfalo, dentro do crânio, e pela medula espinhal, dentro da coluna. Controla movimentos, sentidos, memória, emoções e funções automáticas como a respiração.",
     "problemas": [
-      { "nome": "AVC (derrame)", "sintomas": ["Fraqueza ou dormência de um lado do corpo", "Fala enrolada ou dificuldade para entender", "Boca torta"] }
+      { "nome": "AVC (derrame)", "sintomas": ["Fraqueza ou dormência de um lado do corpo", "Fala enrolada ou dificuldade para entender", "Boca torta"], "bomSaber": ["É uma emergência"] }
     ],
     "revisado": false
   },

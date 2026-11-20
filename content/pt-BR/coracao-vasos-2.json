@@ -123,7 +123,7 @@
     "funcao": "Leva sangue para a maior parte do cérebro e para o olho.",
     "oQueFaz": "Sobe pelo pescoço sem dar ramos, entra no crânio por um canal no osso temporal e, lá dentro, origina a artéria do olho e as artérias cerebrais anterior e média.",
     "problemas": [
-      { "nome": "AVC isquêmico (derrame por entupimento)", "sintomas": ["Fraqueza súbita de um lado do corpo", "Boca torta", "Fala enrolada ou dificuldade para entender"] }
+      { "nome": "AVC isquêmico (derrame por entupimento)", "sintomas": ["Fraqueza súbita de um lado do corpo", "Boca torta", "Fala enrolada ou dificuldade para entender"], "bomSaber": ["É uma emergência"] }
     ],
     "revisado": false
   },
@@ -132,7 +132,7 @@
     "funcao": "Irriga a maior parte da face lateral do cérebro, incluindo áreas do movimento, da sensibilidade e da fala.",
     "oQueFaz": "É o maior ramo da carótida interna. Corre para o lado, entra no sulco lateral do cérebro e se espalha sobre os lobos frontal, parietal e temporal.",
     "problemas": [
-      { "nome": "AVC isquêmico (derrame por entupimento)", "sintomas": ["Fraqueza súbita no rosto e no braço de um lado", "Dificuldade para falar ou entender", "Perda de sensibilidade de um lado do corpo"] }
+      { "nome": "AVC isquêmico (derrame por entupimento)", "sintomas": ["Fraqueza súbita no rosto e no braço de um lado", "Dificuldade para falar ou entender", "Perda de sensibilidade de um lado do corpo"], "bomSaber": ["É uma emergência"] }
     ],
     "revisado": false
   },
@@ -150,7 +150,7 @@
     "funcao": "Leva sangue para a parte de trás do cérebro, o cerebelo e o tronco encefálico.",
     "oQueFaz": "Nasce da subclávia e sobe por dentro de furos das vértebras do pescoço. Dentro do crânio, as duas vertebrais se unem e formam a artéria basilar.",
     "problemas": [
-      { "nome": "AVC da circulação posterior", "sintomas": ["Tontura forte e desequilíbrio", "Visão dupla", "Dificuldade para falar ou engolir"] }
+      { "nome": "AVC da circulação posterior", "sintomas": ["Tontura forte e desequilíbrio", "Visão dupla", "Dificuldade para falar ou engolir"], "bomSaber": ["É uma emergência"] }
     ],
     "revisado": false
   },
@@ -159,7 +159,7 @@
     "funcao": "Irriga o tronco encefálico, o cerebelo e a parte de trás do cérebro.",
     "oQueFaz": "Forma-se pela união das duas artérias vertebrais e sobe pela frente da ponte. No topo se divide nas duas artérias cerebrais posteriores, que levam sangue à área da visão.",
     "problemas": [
-      { "nome": "AVC do tronco encefálico", "sintomas": ["Tontura forte e visão dupla", "Fraqueza nos dois lados do corpo", "Dificuldade para falar e engolir"] }
+      { "nome": "AVC do tronco encefálico", "sintomas": ["Tontura forte e visão dupla", "Fraqueza nos dois lados do corpo", "Dificuldade para falar e engolir"], "bomSaber": ["É uma emergência"] }
     ],
     "revisado": false
   },
@@ -195,7 +195,7 @@
     "funcao": "É a artéria do braço; leva o sangue da axila até o cotovelo.",
     "oQueFaz": "Desce pela parte de dentro do braço, junto ao bíceps. Na dobra do cotovelo se divide nas artérias radial e ulnar, que seguem para o antebraço e a mão.",
     "problemas": [
-      { "nome": "Lesão em fraturas perto do cotovelo", "sintomas": ["Mão fria e pálida", "Pulso fraco no punho", "Dor forte no antebraço"] }
+      { "nome": "Lesão em fraturas perto do cotovelo", "sintomas": ["Mão fria e pálida", "Pulso fraco no punho", "Dor forte no antebraço"], "bomSaber": ["É uma emergência"] }
     ],
     "curiosidade": "É nela que se mede a pressão arterial com o aparelho de braço.",
     "revisado": false
@@ -224,7 +224,7 @@
     "oQueFaz": "É a maior veia do corpo. Forma-se pela união das duas veias ilíacas comuns e sobe à direita da aorta, recebendo as veias dos rins e do fígado.",
     "problemas": [
       { "nome": "Compressão pelo útero no fim da gravidez", "sintomas": ["Tontura ao deitar de barriga para cima", "Queda de pressão e mal-estar", "Melhora ao deitar de lado"] },
-      { "nome": "Trombose que sobe das veias das pernas", "sintomas": ["Inchaço nas duas pernas", "Dor nas pernas", "Veias da barriga mais aparentes"] }
+      { "nome": "Trombose que sobe das veias das pernas", "sintomas": ["Inchaço nas duas pernas", "Dor nas pernas", "Veias da barriga mais aparentes"], "bomSaber": ["É uma emergência"] }
     ],
     "revisado": false
   },
@@ -251,7 +251,7 @@
     "funcao": "Leva de volta ao coração o sangue da perna.",
     "oQueFaz": "É a veia profunda da coxa; acompanha a artéria femoral. Válvulas na sua parede impedem o sangue de descer, e os músculos da perna, ao se contrair, ajudam a empurrá-lo para cima.",
     "problemas": [
-      { "nome": "Trombose venosa profunda (coágulo na veia)", "sintomas": ["Inchaço de uma perna só", "Dor na coxa ou na panturrilha", "Pele quente e avermelhada"] }
+      { "nome": "Trombose venosa profunda (coágulo na veia)", "sintomas": ["Inchaço de uma perna só", "Dor na coxa ou na panturrilha", "Pele quente e avermelhada"], "bomSaber": ["É uma emergência"] }
     ],
     "revisado": false
   },
@@ -260,7 +260,7 @@
     "funcao": "Recolhe o sangue da perna e do pé e o leva para a veia femoral.",
     "oQueFaz": "Fica atrás do joelho, junto à artéria poplítea. Forma-se pela união das veias que sobem da panturrilha e recebe a veia safena parva.",
     "problemas": [
-      { "nome": "Trombose venosa profunda (coágulo na veia)", "sintomas": ["Inchaço da perna abaixo do joelho", "Dor na panturrilha, que piora ao andar", "Pele quente e avermelhada"] }
+      { "nome": "Trombose venosa profunda (coágulo na veia)", "sintomas": ["Inchaço da perna abaixo do joelho", "Dor na panturrilha, que piora ao andar", "Pele quente e avermelhada"], "bomSaber": ["É uma emergência"] }
     ],
     "revisado": false
   },
@@ -297,7 +297,7 @@
     "funcao": "Recolhem o sangue do cérebro e o levam até as veias jugulares.",
     "oQueFaz": "São canais dentro da dura-máter, a membrana resistente que forra o crânio. Também recebem o líquido que banha o cérebro, devolvendo-o ao sangue.",
     "problemas": [
-      { "nome": "Trombose venosa cerebral (coágulo em um seio)", "sintomas": ["Dor de cabeça que piora ao longo dos dias", "Visão embaçada", "Convulsão ou fraqueza de um lado do corpo"] }
+      { "nome": "Trombose venosa cerebral (coágulo em um seio)", "sintomas": ["Dor de cabeça que piora ao longo dos dias", "Visão embaçada", "Convulsão ou fraqueza de um lado do corpo"], "bomSaber": ["É uma emergência"] }
     ],
     "revisado": false
   },

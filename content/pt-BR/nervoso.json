@@ -6,7 +6,7 @@
     "funcao": "Comanda o corpo: pensa, sente, guarda memórias e controla os movimentos.",
     "oQueFaz": "O encéfalo fica dentro do crânio e tem três partes principais: o cérebro, que cuida do pensamento, dos sentidos e dos movimentos voluntários; o cerebelo, do equilíbrio e da coordenação; e o tronco encefálico, das funções automáticas, como respirar.",
     "problemas": [
-      { "nome": "AVC (derrame)", "sintomas": ["Fraqueza ou dormência de um lado do corpo", "Fala enrolada ou dificuldade para entender", "Boca torta"] },
+      { "nome": "AVC (derrame)", "sintomas": ["Fraqueza ou dormência de um lado do corpo", "Fala enrolada ou dificuldade para entender", "Boca torta"], "bomSaber": ["É uma emergência"] },
       { "nome": "Enxaqueca", "sintomas": ["Dor de cabeça latejante", "Enjoo", "Incômodo com luz e barulho"] },
       { "nome": "Doença de Alzheimer", "sintomas": ["Esquecimento de fatos recentes", "Dificuldade para achar palavras", "Desorientação"] },
       { "nome": "Epilepsia", "sintomas": ["Crises com movimentos involuntários", "Perda de consciência", "Momentos de \"desligamento\""] }

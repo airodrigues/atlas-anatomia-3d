@@ -41,6 +41,37 @@ const NOT_A_SYMPTOM =
   /emergência|precisa de avaliação|não d[áa]r? (outros )?sintomas?|nenhum sintoma|\bsem (outros )?sintomas\b|\bcostumam? não\b|\b(some|somem|melhora|melhoram|passa|passam|para) sozinh[oa]s?\b|\bem algu(ns|mas) (dias|semanas|meses)\b/i;
 
 /**
+ * Condições que são urgentes pelo próprio nome: o problema precisa trazer, em "bom saber", uma linha de alerta.
+ * Sem esta regra o alerta ficava só nas fichas em que alguém lembrou de escrever, e a ausência parecia "não é urgente".
+ * Ficam de fora, de propósito, condições crônicas com forma aguda (asma, glaucoma, hérnias, epilepsia).
+ */
+export const ALERTA_OBRIGATORIO: RegExp[] = [
+  /\bAVC\b/,
+  /\binfarto\b/i,
+  /^Meningite\b/,
+  /^Epiglotite\b/,
+  /^Descolamento de retina\b/,
+  /^Trombose\b/,
+  /^Embolia pulmonar\b/,
+  /^Dissecção d[ae] aorta\b/,
+  /^Aneurisma\b/,
+  /^Engasgo\b/,
+  /^Apendicite\b/,
+  /^Torção do testículo\b/,
+  /^Ruptura do baço\b/,
+  /^Traumatismo craniano\b/,
+  /^Hematoma subdural\b/,
+  /^Compressão por inchaço\b/,
+  /^Lesão da medula\b/,
+  /^Síndrome da cauda equina\b/,
+  /^Obstrução súbita da artéria\b/,
+  /^Lesão em fraturas\b/, // lesão de artéria em fratura ou luxação
+  /^Costocondrite\b/, // o alerta aqui é sobre a dor no peito que NÃO é costocondrite
+];
+/** O que conta como linha de alerta. */
+export const E_ALERTA = /emergência|avaliação médica/i;
+
+/**
  * Regras de redação das fichas: nos problemas e na função não há números (prevalência não é verificável aqui),
  * nem "mais comum / principal", nem orientação de tratamento; observação vai em "bom saber", não entre os sintomas.
  * Devolve os defeitos (vazio = passa).
@@ -55,6 +86,9 @@ export function lintWording(e: Entry): string[] {
     if (TREATMENT.test(t)) bad('orientação de tratamento', t);
   }
   for (const p of e.problemas) for (const s of p.sintomas) if (NOT_A_SYMPTOM.test(s)) bad('observação entre os sintomas (mova para "bom saber")', s);
+  for (const p of e.problemas) {
+    if (ALERTA_OBRIGATORIO.some((re) => re.test(p.nome)) && !(p.bomSaber ?? []).some((b) => E_ALERTA.test(b))) bad('falta o alerta de emergência em "bom saber"', p.nome);
+  }
   if (RANKING.test(e.funcao) && /risco|problema|doença|causa/i.test(e.funcao)) bad('"principal/mais comum" ligado a risco ou doença na função', e.funcao);
   for (const t of [e.funcao, e.oQueFaz]) if (TREATMENT.test(t)) bad('orientação de tratamento', t);
   return out;

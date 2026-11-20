@@ -138,3 +138,19 @@ test('redação: observação não fica entre os sintomas, e o bom saber segue a
   expect(lintWording(entry('x', { problemas: [{ nome: 'P', sintomas: ['a', 'b'], bomSaber: ['Atinge 30% das pessoas'] }] })).join()).toMatch(/número/);
   expect(lintWording(entry('x', { problemas: [{ nome: 'P', sintomas: ['a', 'b'], bomSaber: ['Tome um remédio'] }] })).join()).toMatch(/tratamento/);
 });
+
+test('alerta obrigatório: condição que é emergência pelo nome não passa sem a linha de alerta', () => {
+  const com = (nome: string, bomSaber?: string[]) => lintWording(entry('x', { problemas: [{ nome, sintomas: ['a', 'b'], bomSaber }] })).join();
+  expect(com('AVC isquêmico (derrame por entupimento)')).toMatch(/falta o alerta/);
+  expect(com('Lesão por AVC')).toMatch(/falta o alerta/);
+  expect(com('Meningite')).toMatch(/falta o alerta/);
+  expect(com('Trombose venosa profunda (coágulo na veia)')).toMatch(/falta o alerta/);
+  expect(com('Descolamento de retina', ['Costuma não doer'])).toMatch(/falta o alerta/); // observação qualquer não vale como alerta
+  expect(com('Meningite', ['É uma emergência'])).toBe('');
+  expect(com('Apendicite', ['Precisa de avaliação médica rápida'])).toBe('');
+  expect(com('Doença das coronárias e infarto', ['O infarto é uma emergência'])).toBe('');
+  // nomes que só contêm a palavra de passagem, ou condições crônicas, não são obrigados
+  expect(com('Inflamação da membrana (como pleurite, peritonite ou meningite)')).toBe('');
+  expect(com('Tromboflebite (inflamação com coágulo)')).toBe('');
+  expect(com('Asma')).toBe('');
+});

@@ -4,7 +4,7 @@
     "funcao": "Cuida do pensamento, da memória, da fala, dos sentidos e dos movimentos voluntários.",
     "oQueFaz": "É a maior parte do encéfalo, dividida em dois hemisférios. A camada de fora, o córtex, tem áreas especializadas: visão atrás, movimento e planejamento na frente, audição e linguagem dos lados.",
     "problemas": [
-      { "nome": "AVC (derrame)", "sintomas": ["Fraqueza ou dormência de um lado do corpo", "Fala enrolada", "Boca torta"] },
+      { "nome": "AVC (derrame)", "sintomas": ["Fraqueza ou dormência de um lado do corpo", "Fala enrolada", "Boca torta"], "bomSaber": ["É uma emergência"] },
       { "nome": "Doença de Alzheimer", "sintomas": ["Esquecimento de fatos recentes", "Dificuldade para achar palavras", "Desorientação"] },
       { "nome": "Epilepsia", "sintomas": ["Crises com movimentos involuntários", "Perda de consciência", "Momentos de \"desligamento\""] }
     ],
@@ -16,7 +16,7 @@
     "oQueFaz": "O cerebelo fica na parte de trás e de baixo do encéfalo. Ele ajusta a força e a precisão dos movimentos e ajuda a aprender gestos, como andar de bicicleta.",
     "problemas": [
       { "nome": "Ataxia (falta de coordenação)", "sintomas": ["Andar cambaleante", "Dificuldade em movimentos finos", "Fala arrastada"] },
-      { "nome": "AVC no cerebelo", "sintomas": ["Tontura forte e súbita", "Desequilíbrio", "Enjoo e vômitos"] }
+      { "nome": "AVC no cerebelo", "sintomas": ["Tontura forte e súbita", "Desequilíbrio", "Enjoo e vômitos"], "bomSaber": ["É uma emergência"] }
     ],
     "revisado": false
   },
@@ -25,7 +25,7 @@
     "funcao": "Controla funções automáticas, como respirar, engolir e manter o coração batendo.",
     "oQueFaz": "Liga o cérebro à medula espinhal. Por ele passam quase todos os sinais entre o cérebro e o corpo, e dele saem a maioria dos nervos da cabeça.",
     "problemas": [
-      { "nome": "AVC do tronco encefálico", "sintomas": ["Visão dupla", "Dificuldade para engolir ou falar", "Tontura e desequilíbrio"] },
+      { "nome": "AVC do tronco encefálico", "sintomas": ["Visão dupla", "Dificuldade para engolir ou falar", "Tontura e desequilíbrio"], "bomSaber": ["É uma emergência"] },
       { "nome": "Compressão por inchaço ou pancada na cabeça", "sintomas": ["Sonolência", "Vômitos", "Respiração irregular"], "bomSaber": ["É uma emergência"] }
     ],
     "revisado": false
@@ -35,7 +35,7 @@
     "funcao": "Leva os comandos do cérebro para o corpo e traz as sensações de volta.",
     "oQueFaz": "A medula passa por dentro da coluna vertebral. Dela saem os nervos para o tronco, os braços e as pernas. Também comanda reflexos rápidos, como tirar a mão de algo quente.",
     "problemas": [
-      { "nome": "Lesão da medula (trauma)", "sintomas": ["Perda de força abaixo do ponto lesado", "Perda de sensibilidade", "Dificuldade para controlar urina e fezes"] },
+      { "nome": "Lesão da medula (trauma)", "sintomas": ["Perda de força abaixo do ponto lesado", "Perda de sensibilidade", "Dificuldade para controlar urina e fezes"], "bomSaber": ["É uma emergência"] },
       { "nome": "Compressão por hérnia de disco", "sintomas": ["Dor nas costas que vai para braço ou perna", "Formigamento", "Fraqueza"] }
     ],
     "revisado": false
