@@ -208,12 +208,18 @@ Toda chave decidida · chave desconhecida, repetida ou que já tem ficha · term
 
 **Limite:** essas verificações pegam deslize de digitação; não dizem se o termo está certo.
 
-### Medição externa (amostra sorteada com semente 20261120, estratificada por arquivo)
-- Comparação com os rótulos em português do Wikidata, só em itens de anatomia (com identificador FMA ou TA98) cujo nome em inglês é idêntico ao da fonte.
-- **1ª rodada:** amostra de 112 nomes; 40 buscas falharam por limite de taxa do Wikidata; 45 nomes acharam item de anatomia; **21 tinham rótulo em português**. Desses, **15 idênticos e 6 variantes válidas do mesmo termo** (ex.: "Artéria circunflexa da escápula" × "Artéria escapular circunflexa"; "Músculo braquial" × "músculo braquial anterior"; "Orelha interna" × "ouvido interno"; "Cartilagem aritenóidea" × "aritenoide"). **Nenhum erro.**
-- A amostra comparável é pequena (21) e o Wikidata cobre melhor os termos comuns do que os raros; não mede o subconjunto mais arriscado (ligamentos do carpo e do tarso, sulcos do córtex, bainhas e bolsas).
-- **Releitura própria:** 80 pares sorteados com outra semente, lidos um a um, sem erro encontrado. Da auto-revisão do conjunto saíram 5 correções ("espinotetal", "Sulco intermédio primeiro", dois nomes de orelha, "vesícula seminal") e 1 exceção.
-- **Não houve revisão por especialista.** A afirmação que se sustenta é: nenhum erro achado nas duas amostras; não "sem erros".
+### Medição externa (dicionário inteiro contra o Wikidata)
+- Uma consulta baixou os 5.276 itens do Wikidata com identificador da Terminologia Anatômica (TA98); 1.432 têm rótulo em português. O cruzamento foi feito pelo rótulo principal em inglês, idêntico ao nome da fonte (sem usar apelidos, que trazem homônimos).
+- **423 dos 2.113 nomes do dicionário são comparáveis. 349 (82,5%) são idênticos** ao rótulo em português, ignorando maiúsculas, acentos e parênteses.
+- **As 74 diferenças, lidas uma a uma:**
+  - 58 são outra forma do mesmo termo, em geral a de Portugal ou a popular contra a da Terminologia Anatômica brasileira ("Arco da aorta" × "arco aórtico", "Linfonodo" × "gânglio linfático", "Cílios" × "pestana", "Músculo infraespinal" × "infraespinhal", "Trígono femoral" × "triângulo femoral");
+  - 8 só diferem em singular/plural (o Wikidata rotula no singular conceitos que a fonte traz no plural);
+  - 7 são itens do Wikidata que apontam para outra estrutura ou trazem rótulo duvidoso ("Palmar branch of ulnar nerve" → "Palmar curto"; "Occipital lobe" → "lóbulo occipital");
+  - 1 trouxe um nome mais conhecido, que acrescentei: "Músculo puboanal (puborretal)".
+- **Nenhum erro meu encontrado nos 423.** Limite desta medição: o Wikidata cobre os termos comuns; quase não cobre o subconjunto mais arriscado (ligamentos do carpo e do tarso, sulcos do córtex, bainhas tendíneas e bolsas), que segue sem conferência externa.
+- Uma primeira tentativa por amostra (112 nomes, uma busca por nome) esbarrou no limite de taxa do Wikidata e só comparou 21 nomes (15 idênticos, 6 variantes); foi substituída pela consulta única acima.
+- **Releitura própria:** 80 pares sorteados, lidos um a um, sem erro encontrado. Da auto-revisão do conjunto saíram 5 correções ("espinotetal", "Sulco intermédio primeiro", dois nomes de orelha, "vesícula seminal") e 1 exceção.
+- **Não houve revisão por especialista.** O que se sustenta é: nenhum erro achado em 423 nomes conferidos por fora e 80 relidos; não "sem erros".
 
 ### Números (Edge, WebGPU)
 - Testes: 156 de lógica/pipeline, 52 de navegador, benchmark nas duas resoluções, build (página 59,5 kB + motor 1,0 MB). Desempenho sem mudança (só texto).
