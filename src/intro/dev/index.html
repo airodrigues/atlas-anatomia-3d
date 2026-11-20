@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abertura — página de desenvolvimento</title>
+    <link rel="icon" href="data:," />
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; }
+      canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+      #leitura { position: fixed; top: 8px; left: 10px; font: 12px system-ui, sans-serif; opacity: 0.6; font-variant-numeric: tabular-nums; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <canvas id="tela"></canvas>
+    <div id="leitura"></div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

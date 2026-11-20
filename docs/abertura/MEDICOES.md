@@ -49,3 +49,22 @@ Leitura:
 4. Vale também para quem volta: a pré-tela pulsa enquanto o atlas se prepara, e depois vem o trecho final.
 
 Isso muda o design (§6.1 e §7.2) e será mostrado ao dono na Tarefa 10.
+
+## Tarefa 6 — o desenhista do produto, sequência inteira (20/11/2026)
+
+Página de desenvolvimento (`/src/intro/dev/`), Edge, WebGPU, 2560 × 1440, tocando do começo ao fim, só a abertura. Script: `tools/intro/medir.cjs`.
+
+| Ato | Média por quadro | Pior quadro | Partículas |
+|---|---|---|---|
+| Nuvem | 8,4 a 12,5 | 33 | 600 mil |
+| Estrela | 4,2 a 4,4 | 9 | 600 mil |
+| Explosão | 4,2 a 6,4 | 13 | 600 mil |
+| Sol e Terra | 4,2 a 5,2 | 12 | 600 mil |
+| Vida | 4,2 a 4,4 | 14 | 600 mil |
+| Amanhecer | 4,2 a 10,8 | 12 | 600 mil |
+
+Dentro da meta (nenhum quadro acima de 50 ms). Os atos da explosão e do Sol e Terra ainda estavam com valores provisórios nesta medição.
+
+Ajuste feito por causa da medição: com o gás em 6× o tamanho do grão, a média da nuvem passava de 14 ms e a qualidade adaptável descia para 300 mil partículas logo no primeiro ato. Com o gás em 5× (e cada nuvem proporcionalmente mais forte), a sequência inteira fica em 600 mil.
+
+A troca de formas no meio da sequência (10 trocas) não aparece nos piores quadros.
