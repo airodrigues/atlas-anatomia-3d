@@ -55,6 +55,15 @@
   let flashStyle = $state('opacity: 0');
   let canvasHidden = $state(false);
   let gone = $state(false);
+  /** A pré-tela fica na tela enquanto `phase` é 'pre-tela' e mais um instante, dissolvendo. */
+  let preVisible = $state(true);
+  let preFading = $state(false);
+  $effect(() => {
+    if (phase === 'pre-tela' || preFading) return;
+    preFading = true;
+    const id = setTimeout(() => (preVisible = false), 900);
+    return () => clearTimeout(id);
+  });
 
   const vars = [
     `--fundo: ${PALETTE.preTela.fundo}`,
@@ -221,6 +230,7 @@
         manual = true;
         playing = false;
         short = false;
+        preVisible = false; // salto direto para um instante: a pré-tela some na hora, sem dissolver
         t = Math.min(DURATION, Math.max(0, x));
         if (phase !== 'fim') phase = 'tocando';
         const f = frameAt(t);
@@ -307,8 +317,8 @@
     <div class="contador2">{counter2}</div>
     <div class="legenda">{caption}</div>
   </div>
-  {#if phase === 'pre-tela'}
-    <div class="pre-tela">
+  {#if preVisible}
+    <div class="pre-tela" class:saindo={preFading}>
       <div class="ponto"></div>
       <div class="nome">Atlas Anatomia 3D</div>
     </div>
@@ -396,6 +406,12 @@
     justify-content: center;
     gap: 28px;
     background: var(--fundo);
+    transition: opacity 0.9s ease-out;
+  }
+  /* o ponto se abre na nuvem: a pré-tela se dissolve sobre a animação que já começou */
+  .pre-tela.saindo {
+    opacity: 0;
+    pointer-events: none;
   }
   .ponto {
     width: 14px;

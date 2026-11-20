@@ -113,8 +113,9 @@ export function frameAt(time: number): Frame {
   const yearsAgo = yearsAt(t);
   let counter2 = '';
   if (act.id === 'estrela') counter2 = `idade da estrela: ${(((t - act.start) / (act.end - act.start)) * 10).toFixed(1).replace('.', ',')} milhões de anos`;
-  else if (t >= LIFE[0]!.start && t < FLASH_START) {
-    for (const f of LIFE) if (t >= f.start) counter2 = f.label;
+  else if (t < FLASH_START) {
+    // o rótulo troca no meio da transição, quando a forma nova já domina a tela
+    for (const f of LIFE) if (t >= f.start + FORM / 2) counter2 = f.label;
   }
   return {
     act: act.id,
