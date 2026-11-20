@@ -187,3 +187,25 @@ test('teto de espera: se o atlas demora, a figura se forma e respira até ele fi
   await expect.poll(() => estado(page), { timeout: 15_000 }).toBe('fim');
   expect(await feitos(page)).toBe(1);
 });
+
+test('som: sem arquivo de trilha não há botão; com trilha, o botão liga a música no instante da animação e "Pular" a encerra', async ({ page }) => {
+  await abrir(page, '?atlas=300');
+  await page.waitForFunction(() => (window as any).__intro.state() === 'tocando');
+  await page.waitForTimeout(800);
+  await expect(page.getByRole('button', { name: 'Ativar som' })).toHaveCount(0);
+
+  await abrir(page, '?atlas=300&som');
+  await page.waitForFunction(() => (window as any).__intro.state() === 'tocando');
+  await page.waitForFunction(() => (window as any).__intro.info().t > 2);
+  expect((await page.evaluate(() => (window as any).__intro.sound())).paused).toBe(true); // muda até a pessoa pedir
+  await page.getByRole('button', { name: 'Ativar som' }).click();
+  await expect(page.getByRole('button', { name: 'Desativar som' })).toBeVisible();
+  await page.waitForTimeout(1500);
+  const s = await page.evaluate(() => ({ som: (window as any).__intro.sound(), t: (window as any).__intro.info().t }));
+  expect(s.som.paused).toBe(false);
+  expect(s.som.volume).toBeGreaterThan(0.5);
+  expect(Math.abs(s.som.time - s.t)).toBeLessThan(0.5); // a música entra no ponto em que a animação está
+  await page.getByRole('button', { name: 'Pular' }).click();
+  await expect(page.getByRole('button', { name: /som/ })).toHaveCount(0);
+  await page.waitForFunction(() => (window as any).__intro.sound()?.paused !== false, null, { timeout: 5000 });
+});

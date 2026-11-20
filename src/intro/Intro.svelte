@@ -20,6 +20,7 @@
   import { cssRgba, PALETTE } from './palette.ts';
   import { createParticleStage, type ParticleStage } from './particles.ts';
   import { createShapeStore, type ShapeStore } from './shape-store.ts';
+  import { createSoundtrack, type Soundtrack } from './soundtrack.ts';
   import { DURATION, FLASH_RISE, FLASH_START, frameAt, HANDOFF, SEGMENTS, SHORT_FORM, shortFrameAt, type Frame, type ShapeId } from './timeline.ts';
 
   interface Props {
@@ -36,8 +37,10 @@
     startPaused?: boolean;
     /** Tempo máximo de pré-tela esperando o atlas (ms). */
     atlasCapMs?: number;
+    /** Arquivo da trilha sonora. Se não existir, o botão "Ativar som" não aparece. */
+    musicUrl?: string;
   }
-  let { mode, atlas, forceWebGL = false, onDone, store: injectedStore, count, startAt = 0, startPaused = false, atlasCapMs = 8000 }: Props = $props();
+  let { mode, atlas, forceWebGL = false, onDone, store: injectedStore, count, startAt = 0, startPaused = false, atlasCapMs = 8000, musicUrl = `${import.meta.env.BASE_URL}intro/musica.mp3` }: Props = $props();
 
   /** Quanto a figura humana fica parada antes do clarão, na versão curta (s). */
   const SHORT_HOLD = 0.6;
@@ -78,6 +81,10 @@
   ].join('; ');
 
   let skip: () => void = () => {};
+  /** A trilha carregou e a sequência completa está na tela: o botão de som aparece. */
+  let soundOffered = $state(false);
+  let soundOn = $state(false);
+  let toggleSound: () => void = () => {};
 
   onMount(() => {
     let disposed = false;
@@ -96,6 +103,20 @@
     let last = performance.now();
     let raf = 0;
     const store = injectedStore ?? createShapeStore(600_000);
+    // a trilha só existe na sequência completa; a versão curta (2–3 s) é muda
+    let sound: Soundtrack | null = short ? null : createSoundtrack(musicUrl);
+    sound?.available.then((ok) => {
+      if (ok && !disposed && !short && phase !== 'fim') soundOffered = true;
+    });
+    toggleSound = () => {
+      if (sound) soundOn = sound.toggle();
+    };
+    /** A música sai de cena (clarão, "Pular" ou falha). */
+    const endSound = (ms: number): void => {
+      sound?.fadeOut(ms);
+      soundOffered = false;
+      soundOn = false;
+    };
 
     const done = (): void => {
       if (doneCount) return;
@@ -104,6 +125,7 @@
       hook.ready = true; // quem espera pelo gancho não fica preso quando a abertura desiste cedo
       playing = false;
       markSeen();
+      endSound(300);
       stage?.dispose();
       stage = null;
       if (!injectedStore) store.dispose();
@@ -155,6 +177,7 @@
         h.setRendering(true);
       }
       const ms = REVEAL_MS[h?.theme ?? 'claro'];
+      endSound(ms);
       const c = PALETTE.clarao;
       flashStyle = `opacity: 0; background: ${cssRgba(c.meio, 1)}; transition: opacity ${ms}ms ease-out`;
       textOpacity = 0;
@@ -173,6 +196,8 @@
       const now = performance.now();
       const dt = Math.min(1, (now - last) / 1000);
       last = now;
+      // a música acompanha o relógio da sequência completa e para junto com ela
+      if (!short) sound?.sync(t, playing && !hidden && phase !== 'pre-tela', 1 - 0.5 * frameAt(t).flash);
       if (!stage || !playing || hidden) return;
       const { f, time } = frameNow();
       // se as formas do trecho ainda não chegaram, o relógio espera
@@ -207,6 +232,7 @@
     skip = () => {
       if (phase === 'clarao' || phase === 'fim' || short) return;
       short = true;
+      endSound(500);
       manual = false;
       ts = 0;
       flashAt = null;
@@ -255,6 +281,7 @@
         return { backend: stage?.backend ?? '', t: +(short ? ts : t).toFixed(2), act: frameNow().f.act, count: stage?.count ?? 0, avgMs: +s.avgMs.toFixed(2), worstMs: Math.round(s.worstMs) };
       },
       state: (): IntroState => phase,
+      sound: () => sound?.info() ?? null,
       doneCount: (): number => doneCount,
     };
     (window as unknown as { __intro?: typeof hook }).__intro = hook;
@@ -303,6 +330,8 @@
       cancelAnimationFrame(raf);
       document.removeEventListener('visibilitychange', onVisibility);
       stage?.dispose();
+      sound?.dispose();
+      sound = null;
       if (!injectedStore) store.dispose();
       delete (window as unknown as { __intro?: typeof hook }).__intro;
     };
@@ -325,6 +354,9 @@
   {/if}
   {#if phase !== 'clarao' && phase !== 'fim'}
     <button class="pular" onclick={() => skip()}>Pular</button>
+    {#if soundOffered}
+      <button class="som" aria-pressed={soundOn} onclick={() => toggleSound()}>{soundOn ? 'Desativar som' : 'Ativar som'}</button>
+    {/if}
   {/if}
 </div>
 
@@ -427,7 +459,8 @@
     text-transform: uppercase;
     opacity: 0.7;
   }
-  .pular {
+  .pular,
+  .som {
     position: absolute;
     right: 24px;
     bottom: 24px;
@@ -441,8 +474,13 @@
     cursor: pointer;
     opacity: 0.75;
   }
-  .pular:hover {
+  .pular:hover,
+  .som:hover {
     opacity: 1;
+  }
+  /* o botão de som fica à esquerda do "Pular" */
+  .som {
+    right: 96px;
   }
   @keyframes batimento {
     0%, 100% { transform: scale(1); opacity: 0.75; }

@@ -36,6 +36,21 @@ const real = createShapeStore(600_000);
 const falha = q.get('falha') as ShapeId | null;
 const store: ShapeStore = falha ? { ...real, get: (id) => (id === falha ? Promise.reject(new Error(`falha de propósito em ${id}`)) : real.get(id)) } : real;
 
+// ?som: trilha de teste (um acorde grave gerado aqui mesmo), para experimentar o botão "Ativar som" sem o arquivo de verdade
+function trilhaDeTeste(): string {
+  const taxa = 11025, n = taxa * 75;
+  const wav = new DataView(new ArrayBuffer(44 + n));
+  const txt = (o: number, s: string): void => { for (let i = 0; i < s.length; i++) wav.setUint8(o + i, s.charCodeAt(i)); };
+  txt(0, 'RIFF'); wav.setUint32(4, 36 + n, true); txt(8, 'WAVEfmt '); wav.setUint32(16, 16, true); wav.setUint16(20, 1, true); wav.setUint16(22, 1, true);
+  wav.setUint32(24, taxa, true); wav.setUint32(28, taxa, true); wav.setUint16(32, 1, true); wav.setUint16(34, 8, true); txt(36, 'data'); wav.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) {
+    const s = i / taxa;
+    const v = Math.sin(s * 6.283 * 110) * 0.5 + Math.sin(s * 6.283 * 165) * 0.3 + Math.sin(s * 6.283 * 220.5) * 0.2;
+    wav.setUint8(44 + i, 128 + Math.round(v * 60 * (0.6 + 0.4 * Math.sin(s * 0.8))));
+  }
+  return URL.createObjectURL(new Blob([wav.buffer], { type: 'audio/wav' }));
+}
+
 mount(Intro, {
   target: document.getElementById('abertura')!,
   props: {
@@ -46,6 +61,7 @@ mount(Intro, {
       falso.dataset.entregue = 'sim';
     },
     store,
+    ...(q.has('som') ? { musicUrl: trilhaDeTeste() } : {}),
     ...(q.has('n') ? { count: Number(q.get('n')) } : {}),
     startAt: Number(q.get('t') ?? 0),
     startPaused: q.has('pausa'),
