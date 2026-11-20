@@ -96,7 +96,8 @@ export function buildStructures(
       s.center = b ? centerOf(b) : null;
       return b;
     };
-    for (const s of local) if (s.isGroup && s.parent === null) boxOf(s);
+    // Todos os grupos (inclusive os pendurados sob um mesh, como `Cheek.t`)
+    for (const s of local) if (s.isGroup && !s.bbox) boxOf(s);
 
     out.push(...local);
   }

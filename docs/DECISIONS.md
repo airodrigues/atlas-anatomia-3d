@@ -57,3 +57,9 @@ Formato: data · decisão · motivo.
 - Região: braço (|x| > 0,19 m) é testado antes de perna (y < 0,85 m), porque as mãos pendem abaixo de 0,85 m.
 - Chunks pequenos (< 1 MB: coração, linfático, vasos/nervos/ossos dos membros, referências) ficam como aviso — camadas naturalmente pequenas.
 - Maiores chunks LOD0: muscles-trunk 5,3 MB, attachments 4,6 MB, brain 4,3 MB, organs 4,0 MB.
+
+### Visualizador de validação (Task 10)
+- Nova camada **Fáscias** (82 objetos), desligada por padrão: com os músculos ligados, as fáscias cobriam o corpo como um lençol.
+- Validação visual aprovada nas capturas `docs/visual/plano1-alinhamento-*.png` (frente, perfil, costas, costas com músculos): esqueleto dentro dos músculos e da pele, órgãos dentro da caixa torácica, vasos e nervos acompanhando os ossos, pele cobrindo o corpo inteiro (sem buracos visíveis).
+- Renderização via ANGLE/D3D11 na RTX 5080; 28 chunks LOD0 carregam em ~1–2 s localmente.
+- Pendências visuais para o Plano 3: cabelo/pelos opacos e escuros; pele com retalhos (invólucro único soldado).

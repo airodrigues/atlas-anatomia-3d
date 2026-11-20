@@ -1,12 +1,8 @@
 import { BUDGET, EXPECTED_STRUCTURES } from './config.ts';
 import type { ChunkReport } from './optimize.ts';
-import type { Layer, Structure } from './types.ts';
+import type { Manifest, Structure } from './types.ts';
 
-export interface Manifest {
-  chunks: { name: string; layer: Layer; lods: Omit<ChunkReport, 'chunk'>[] }[];
-  totalBytes: number;
-  lod0Bytes: number;
-}
+export type { Manifest };
 
 const MB = (b: number) => `${(b / 1e6).toFixed(1)} MB`;
 

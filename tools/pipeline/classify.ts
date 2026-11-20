@@ -55,7 +55,7 @@ export function classify(
       return { layer: 'skeleton', tissue: cart ? 'cartilage' : 'bone' };
     }
     case 'muscular': {
-      if (/fascia|retinaculum/i.test(base) || hasAncestor(ancestry, /^fasciae\b/i)) return { layer: 'muscles', tissue: 'fascia' };
+      if (/fascia|retinaculum/i.test(base) || hasAncestor(ancestry, /^fasciae\b/i)) return { layer: 'fasciae', tissue: 'fascia' };
       if (/bursa/i.test(base) || hasAncestor(ancestry, /^bursae\b/i)) return { layer: 'muscles', tissue: 'joint-capsule' };
       if (/tendon|aponeurosis|sheath/i.test(base) || hasAncestor(ancestry, /^tendon sheaths\b/i)) return { layer: 'muscles', tissue: 'tendon' };
       return { layer: 'muscles', tissue: 'muscle' };

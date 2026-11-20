@@ -38,6 +38,7 @@ test('mesh-pai e empty .t viram hierarquia', () => {
   const cheekMesh = s.find((x) => !x.isGroup && x.base === 'Cheek')!;
   expect(cheekMesh.parent).toBe(cheekGroup.id);
   expect(cheekMesh.id).not.toBe(cheekGroup.id); // colisão de id resolvida
+  expect(cheekGroup.center).toEqual([0, 1, 0]); // grupo sob mesh também ganha bbox/centro
 });
 
 test('chave de origem, sufixo .001, lado, centro e licença preenchidos', () => {

@@ -14,16 +14,8 @@ export const BRANCH = 'PC-Version';
 export const BLENDER_PATH =
   process.env.BLENDER_PATH ?? 'C:\\Program Files\\Blender Foundation\\Blender 4.5\\blender.exe';
 
-export type SystemId =
-  | 'skeletal'
-  | 'muscular'
-  | 'cardiovascular'
-  | 'nervous'
-  | 'joints'
-  | 'regions'
-  | 'lymphoid'
-  | 'visceral'
-  | 'references';
+import type { SystemId } from './types.ts';
+export type { SystemId };
 
 export const FBX_DIR_IN_REPO = 'Resources/Models/FBX';
 

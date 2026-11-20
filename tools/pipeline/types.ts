@@ -1,4 +1,14 @@
-import type { SystemId } from './config.ts';
+/** Tipos compartilhados entre pipeline (Node) e site (navegador). Não importar nada de Node aqui. */
+export type SystemId =
+  | 'skeletal'
+  | 'muscular'
+  | 'cardiovascular'
+  | 'nervous'
+  | 'joints'
+  | 'regions'
+  | 'lymphoid'
+  | 'visceral'
+  | 'references';
 
 export type Side = 'l' | 'r' | null;
 export type NameKind = 'structure' | 'label' | 'group' | 'cross-section';
@@ -29,6 +39,7 @@ export interface SystemNodes {
 export type Layer =
   | 'skin'
   | 'muscles'
+  | 'fasciae'
   | 'skeleton'
   | 'joints'
   | 'organs'
@@ -42,7 +53,7 @@ export type Layer =
   | 'references';
 
 export const ALL_LAYERS: readonly Layer[] = [
-  'skin', 'muscles', 'skeleton', 'joints', 'organs', 'arteries', 'veins', 'heart', 'brain', 'nerves', 'lymph', 'attachments', 'references',
+  'skin', 'muscles', 'fasciae', 'skeleton', 'joints', 'organs', 'arteries', 'veins', 'heart', 'brain', 'nerves', 'lymph', 'attachments', 'references',
 ];
 
 export const ALL_TISSUES = [
@@ -59,7 +70,7 @@ export interface Structure {
   rawName: string;
   display: string;
   base: string;
-  system: import('./config.ts').SystemId;
+  system: SystemId;
   layer: Layer;
   tissue: Tissue;
   side: Side;
@@ -77,4 +88,19 @@ export interface Structure {
   credit?: string;
   chunk: string;
   lods: number[];
+}
+
+export interface ChunkLod {
+  lod: number;
+  file: string;
+  bytes: number;
+  tris: number;
+  /** Triângulos deste LOD / triângulos do LOD0 do chunk. */
+  ratio: number;
+}
+
+export interface Manifest {
+  chunks: { name: string; layer: Layer; lods: ChunkLod[] }[];
+  totalBytes: number;
+  lod0Bytes: number;
 }

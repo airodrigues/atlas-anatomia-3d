@@ -5,16 +5,10 @@ import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { cloneDocument, dedup, mergeDocuments, meshopt, prune, simplify, unpartition, weld } from '@gltf-transform/functions';
 import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 import { LOD_RATIOS, TINY_DIAGONAL_M, type SystemId } from './config.ts';
-import type { Structure } from './types.ts';
+import type { ChunkLod, Structure } from './types.ts';
 
-export interface ChunkReport {
+export interface ChunkReport extends ChunkLod {
   chunk: string;
-  lod: number;
-  file: string;
-  bytes: number;
-  tris: number;
-  /** Triângulos deste LOD / triângulos do LOD0 do chunk. */
-  ratio: number;
 }
 
 export async function createIO(): Promise<NodeIO> {
