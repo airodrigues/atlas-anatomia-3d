@@ -1,5 +1,6 @@
 import * as THREE from 'three/webgpu';
 import { emissive, mrt, output, pass, vec4 } from 'three/tsl';
+import { renderScale } from './color-math.ts';
 
 export type Backend = 'webgpu' | 'webgl2';
 
@@ -23,7 +24,7 @@ export interface RenderContext {
 export async function createRenderer(canvas: HTMLCanvasElement, opts: { forceWebGL?: boolean } = {}): Promise<RenderContext> {
   const renderer = new THREE.WebGPURenderer({ canvas, antialias: false, forceWebGL: opts.forceWebGL ?? false, powerPreference: 'high-performance' });
   await renderer.init();
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; // AgX testado no Plano 3: apagava as cores; o dono pediu cores vivas
   const backend: Backend = (renderer.backend as { isWebGPUBackend?: boolean }).isWebGPUBackend ? 'webgpu' : 'webgl2';
 
   const scene = new THREE.Scene();
@@ -44,7 +45,8 @@ export async function createRenderer(canvas: HTMLCanvasElement, opts: { forceWeb
   const resize = () => {
     const w = Math.max(1, canvas.clientWidth);
     const h = Math.max(1, canvas.clientHeight);
-    renderer.setPixelRatio(window.devicePixelRatio);
+    // superamostragem (até 1,5×) com teto de pixels — é o nosso anti-serrilhado junto com o FXAA
+    renderer.setPixelRatio(window.devicePixelRatio * renderScale(w, h, window.devicePixelRatio));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();

@@ -29,6 +29,8 @@ export interface EngineStats {
   drawCalls: number;
   triangles: number;
   structures: number;
+  /** Resolução real de renderização (com superamostragem). */
+  renderSize: [number, number];
   loadedChunks: number;
   totalChunks: number;
 }
@@ -86,6 +88,7 @@ export interface AtlasTestHook {
   setTheme(id: ThemeId): void;
   setShadows(on: boolean): void;
   setVariation(on: boolean): void;
+  setAO(on: boolean): void;
   /** Enquadra um ponto: alvo (m), distância (m) e ângulo horizontal (graus; 0 = frente). */
   view(target: [number, number, number], distance: number, degrees?: number): void;
 }
@@ -117,7 +120,7 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
   env.apply(THEMES[themeId]);
 
   ctx.pipeline.outputColorTransform = false; // tom e espaço de cor são aplicados dentro do pós (antes do FXAA)
-  const post = buildPostFx(ctx.scenePass, U);
+  const post = buildPostFx(ctx.scenePass, camera, U);
   ctx.pipeline.outputNode = post.node;
   const applyPostTheme = () => {
     post.bloomPass.strength.value = THEMES[themeId].bloom.strength;
@@ -237,6 +240,7 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
 
   const nextFrame = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
   const _v = new THREE.Vector3();
+  const _size = new THREE.Vector2();
 
   const activeLayers = () => ALL_LAYERS.filter((l) => layers.isOn(l));
   const hook = {
@@ -309,6 +313,7 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     drawCalls: lastInfo.drawCalls,
     triangles: lastInfo.triangles,
     structures: store.loadedCount,
+    renderSize: renderer.getDrawingBufferSize(_size).toArray() as [number, number],
     loadedChunks: hook.loadedChunks,
     totalChunks: hook.totalChunks,
   });
@@ -335,6 +340,9 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     controls.target.set(...target);
     camera.position.set(target[0] + Math.sin(a) * distance, target[1] + distance * 0.06, target[2] + Math.cos(a) * distance);
     controls.update();
+  };
+  hook.setAO = (on) => {
+    post.aoStrength.value = on ? 1 : 0;
   };
   hook.setVariation = (on) => {
     U.variationK.value = on ? 1 : 0;

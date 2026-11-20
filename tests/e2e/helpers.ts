@@ -25,7 +25,7 @@ export async function pixelStats(
   clip: Clip,
   near?: [number, number, number],
   tol = 60,
-): Promise<{ luma: number; maxLuma: number; cyan: number; near: number; mean: [number, number, number]; maxNearDelta: number; meanNearDelta: number }> {
+): Promise<{ luma: number; maxLuma: number; cyan: number; near: number; mean: [number, number, number]; maxNearDelta: number; meanNearDelta: number; warm: number }> {
   const png = (await page.screenshot({ clip })).toString('base64');
   return page.evaluate(async ([b64, near, tol]) => {
     const img = new Image();
@@ -41,6 +41,7 @@ export async function pixelStats(
     let maxLuma = 0;
     let cyan = 0;
     let nearCount = 0;
+    let warm = 0;
     let maxNearDelta = 0;
     let meanNearDelta = 0;
     const mean: [number, number, number] = [0, 0, 0];
@@ -53,6 +54,7 @@ export async function pixelStats(
       mean[1] += d[i + 1]! / n;
       mean[2] += d[i + 2]! / n;
       if (d[i + 2]! > 180 && d[i + 1]! > 150 && d[i]! < 130) cyan++;
+      if (d[i]! > 170 && d[i]! > d[i + 2]! + 40 && d[i + 1]! > 90) warm++; // laranja/quente (não o vermelho puro das artérias)
       if (near) {
         const delta = Math.abs(d[i]! - near[0]) + Math.abs(d[i + 1]! - near[1]) + Math.abs(d[i + 2]! - near[2]);
         maxNearDelta = Math.max(maxNearDelta, delta);
@@ -60,7 +62,7 @@ export async function pixelStats(
         if (Math.abs(d[i]! - near[0]) <= tol && Math.abs(d[i + 1]! - near[1]) <= tol && Math.abs(d[i + 2]! - near[2]) <= tol) nearCount++;
       }
     }
-    return { luma: luma / n, maxLuma, cyan, near: nearCount, mean, maxNearDelta, meanNearDelta };
+    return { luma: luma / n, maxLuma, cyan, near: nearCount, mean, maxNearDelta, meanNearDelta, warm };
   }, [png, near ?? null, tol] as const);
 }
 

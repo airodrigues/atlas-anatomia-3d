@@ -35,6 +35,8 @@
     <dd>{s.fps.toFixed(0)}</dd>
     <dt>Quadro (média / p95)</dt>
     <dd>{s.avgMs.toFixed(1)} / {s.p95Ms.toFixed(1)} ms</dd>
+    <dt>Resolução</dt>
+    <dd>{s.renderSize[0]}×{s.renderSize[1]}</dd>
     <dt>Detecção</dt>
     <dd>{s.pickMs.toFixed(1)} ms</dd>
     <dt>Comandos de desenho</dt>

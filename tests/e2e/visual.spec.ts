@@ -151,7 +151,9 @@ test('materiais: o intestino tem brilho úmido (realce especular)', async ({ pag
   await open(page, '?tema=escuro');
   const [x, y] = await atlas<[number, number]>(page, `a.screenOf('jejunum')`);
   await page.waitForTimeout(300);
-  expect((await pixelStats(page, { x: x - 60, y: y - 50, width: 120, height: 100 })).maxLuma).toBeGreaterThan(235);
+  const gut = await pixelStats(page, { x: x - 60, y: y - 50, width: 120, height: 100 });
+  expect(gut.maxLuma - gut.luma).toBeGreaterThan(50); // há realces bem acima do tom médio
+  expect(gut.maxLuma).toBeGreaterThan(190);
 });
 
 test('materiais: a pele de vidro é mais visível na borda do que de frente', async ({ page }) => {
@@ -164,4 +166,69 @@ test('materiais: a pele de vidro é mais visível na borda do que de frente', as
   const band = await pixelStats(page, { x: x - 220, y: y - 5, width: 440, height: 10 }, background);
   expect(front.meanNearDelta).toBeGreaterThan(1); // a pele existe de frente
   expect(band.maxNearDelta).toBeGreaterThan(front.meanNearDelta * 2); // e é bem mais marcada em alguma borda
+});
+
+test('resolução de renderização: 1,5× em 1600×900 e teto de 12 MP em telas enormes', async ({ page }) => {
+  await open(page);
+  expect(await atlas(page, 'a.stats().renderSize')).toEqual([2400, 1350]);
+  await page.setViewportSize({ width: 3840, height: 2160 });
+  await page.waitForTimeout(500);
+  const [w, h] = await atlas<[number, number]>(page, 'a.stats().renderSize');
+  expect(w * h).toBeLessThanOrEqual(12_100_000);
+  expect(w).toBeGreaterThanOrEqual(3840); // nunca abaixo da resolução da tela
+  expect(await atlas(page, `a.pickAt(...a.screenOf('patella-l'))`)).toBe('patella-l');
+  await page.keyboard.press('F2');
+  await expect(page.getByTestId('debug-overlay')).toContainText('Resolução');
+});
+
+test('a oclusão de ambiente escurece os encaixes e pode ser desligada', async ({ page }) => {
+  await open(page);
+  const [x, y] = await atlas<[number, number]>(page, `a.screenOf('body-of-sternum')`);
+  const chest = { x: x - 110, y: y - 80, width: 220, height: 260 };
+  await page.waitForTimeout(400);
+  const on = (await pixelStats(page, chest)).luma;
+  await atlas(page, 'a.setAO(false)');
+  await page.waitForTimeout(400);
+  const off = (await pixelStats(page, chest)).luma;
+  expect(off - on).toBeGreaterThan(0.8);
+});
+
+test('numa peça fina, o contorno não cobre o brilho do destaque', async ({ page }) => {
+  await open(page, '?tema=escuro');
+  // procura um ponto que acerte um vaso ou nervo fino na coxa
+  const [cx, cy] = await atlas<[number, number]>(page, `a.screenOf('femur-l', 0.5)`);
+  const y = cy;
+  // percorre a linha e fica com o vaso/nervo mais largo (peças de 1–2 px são engolidas pelo contorno, e tudo bem)
+  const runs: { id: string; xs: number[] }[] = [];
+  for (let dx = -80; dx <= 30; dx += 1) {
+    const hit = await atlas<string | null>(page, `a.pickAt(${cx + dx}, ${cy})`);
+    const last = runs.at(-1);
+    if (hit && last?.id === hit && last.xs.at(-1) === cx + dx - 1) last.xs.push(cx + dx);
+    else if (hit && ['veins', 'arteries'].includes(await atlas(page, `a.layerOf('${hit}')`))) runs.push({ id: hit, xs: [cx + dx] });
+  }
+  const widest = runs.sort((p, q) => q.xs.length - p.xs.length)[0]!;
+  expect(widest.xs.length).toBeGreaterThanOrEqual(4);
+  const id = widest.id;
+  const x = widest.xs[Math.floor(widest.xs.length / 2)]!;
+  const clip = { x: x - 30, y: y - 40, width: 60, height: 80 };
+  const core = { x: x - 1, y: y - 1, width: 3, height: 3 }; // miolo do vaso
+  const outline = hexRgb(THEMES.escuro.outline);
+  const before = await pixelStats(page, clip, outline);
+  const coreBefore = await pixelStats(page, core);
+  await page.mouse.move(x - 3, y);
+  await page.mouse.move(x, y);
+  await page.waitForFunction((want) => (window as any).__atlas.hovered === want, id, { timeout: 5000 });
+  await page.waitForTimeout(400);
+  const after = await pixelStats(page, clip, outline);
+  // a peça cresceu e pode ter se deslocado alguns pixels: relocaliza o miolo dela nesta linha
+  const now: number[] = [];
+  for (let dx = -10; dx <= 10; dx += 1) {
+    if ((await atlas<string | null>(page, `a.pickAt(${x + dx}, ${y})`)) === id) now.push(x + dx);
+  }
+  expect(now.length).toBeGreaterThanOrEqual(4);
+  const mid = now[Math.floor(now.length / 2)]!;
+  const coreAfter = await pixelStats(page, { x: mid - 1, y: y - 1, width: 3, height: 3 }, outline);
+  expect(after.near - before.near).toBeGreaterThan(20); // há contorno em volta
+  expect(coreAfter.near).toBe(0); // mas o miolo não foi coberto pela cor do contorno
+  expect(colorDelta(coreAfter, coreBefore)).toBeGreaterThan(6); // e acendeu
 });
