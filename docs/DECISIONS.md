@@ -123,9 +123,10 @@ Formato: data · decisão · motivo.
 ### Resultado do Plano 3 — números medidos (Edge, WebGPU, todas as 3.921 estruturas, visual completo)
 | Cenário | Resolução real | Quadro médio | FPS equivalente | Detecção sob o mouse |
 |---|---|---|---|---|
-| 2560×1440, escala 1 | 3674×2067 (9 MP) | 6,2 ms | 162 | 5,4 ms |
-| 3840×2160 (escala 2) | 3999×2250 (9 MP) | 6,3 ms | 160 | 8,8 ms |
+| 2560×1440, escala 1 | 3840×2160 (8,3 MP, superamostragem 1,5×) | 6,3 ms | 159 | 6,5 ms |
+| 3840×2160 (escala 2) | 4000×2250 (9,0 MP, superamostragem 1,04×) | 6,6 ms | 152 | 8,1 ms |
 
+- Resoluções lidas de `stats().renderSize` no benchmark (`perf/REPORT.md`); os tempos variam ±5% entre execuções.
 - Abertura: blocos das camadas iniciais em ~1,1 s; tela fluida em ~3,5 s (compilação dos programas de GPU).
 - Pacote do site: página 50 kB + motor (Three.js) 1,0 MB carregado à parte.
 
@@ -135,13 +136,14 @@ Formato: data · decisão · motivo.
 - **Presets de tecido como uniforms**: tecidos com o mesmo tipo de relevo compartilham o programa de GPU (abertura caiu de 7,6 s para ~3,5 s).
 - **Teto de renderização em 9 MP** (o plano dizia 12): com 12 MP a detecção em 4K ficava em 17,6 ms (> 16 ms).
 - **Sombra recalculada só quando algo muda** (peça em destaque, camada, bloco, tema, modo): metade dos triângulos por quadro com a cena parada.
-- **Holográfico com materiais opacos de borda luminosa** (sem mistura aditiva, que somaria ids). **Atlas** = 55% iluminado + 45% cor própria.
+- **Holográfico com materiais opacos** (sem mistura aditiva, que somaria ids), com cores próprias por tema (`holo` na ficha): no escuro, miolo escuro com borda ciano luminosa; no claro, modelo monocromático claro (a primeira versão virava uma silhueta marrom ilegível). **Atlas** = 55% iluminado + 45% cor própria.
 - **Contorno só por fora da peça**; em peças de 1–2 px o contorno domina (acendem na cor do contorno).
 - **Pele de vidro** com opacidade por ângulo (de frente 6–10%, na borda 50–60%), sem verniz.
 - Câmera inicial em y = 1,0 m a 3,2 m, para a plataforma aparecer.
 
 ### Segue adiado (dito em voz alta)
-- SSR, névoa volumétrica, DOF (Plano 4, modo foco), troca de LOD (6 ms em 4K com tudo ligado), HDRI real e texturas CC0 (se algum tecido não convencer), invólucro de pele soldado (as emendas dos retalhos não aparecem com o vidro por ângulo nas capturas conferidas).
+- SSR, névoa volumétrica, DOF (Plano 4, modo foco), troca de LOD (6 ms em 4K com tudo ligado), HDRI real e texturas CC0 (se algum tecido não convencer), invólucro de pele soldado — **defeito visível:** as bordas dos retalhos de pele aparecem como linhas finas ovais na cintura, nos braços e no pescoço (visíveis nas capturas de tórax e close dos dois temas).
+- `setLayerOpacity` agora também atualiza quem projeta sombra; a sombra sob demanda tem teste (forçar o recálculo não muda a imagem após camada, modo, tema, opacidade e fim de destaque).
 - Peças longas e finas se deslocam alguns pixels ao crescer em torno do centro da caixa.
 - Manchas vermelho-escuras em alguns músculos: superfícies sobrepostas na geometria de origem.
 - Nomes ainda em inglês; rótulo do hover provisório (Plano 4).

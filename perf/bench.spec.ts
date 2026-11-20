@@ -14,6 +14,7 @@ const CONFIGS = [
 interface Result {
   date: string;
   label: string;
+  renderSize: [number, number];
   structures: number;
   triangles: number;
   drawCalls: number;
@@ -31,7 +32,7 @@ function writeReport(): void {
   for (const c of CONFIGS) {
     const r = read(`perf/last-${c.key}.json`);
     const base = read(`perf/baseline-${c.key}.json`);
-    if (!r) continue;
+    if (!r || !r.renderSize) continue; // resultado ausente ou de um formato antigo
     lines.push(
       `## ${r.label}`,
       '',
@@ -39,6 +40,7 @@ function writeReport(): void {
       '',
       '| Métrica | Valor | Referência |',
       '|---|---|---|',
+      `| Resolução real de renderização | ${r.renderSize[0]}×${r.renderSize[1]} (${((r.renderSize[0] * r.renderSize[1]) / 1e6).toFixed(1)} MP) | teto de 9 MP |`,
       `| Estruturas na tela | ${r.structures} | — |`,
       `| Triângulos por quadro | ${r.triangles.toLocaleString('pt-BR')} | — |`,
       `| Comandos de desenho | ${r.drawCalls} | (orçamento trocado por tempo de quadro) |`,
@@ -84,6 +86,7 @@ for (const cfg of CONFIGS) {
       const result: Result = {
         date: new Date().toISOString(),
         label: cfg.label,
+        renderSize: full.renderSize,
         structures: full.structures,
         triangles: full.triangles,
         drawCalls: full.drawCalls,

@@ -74,3 +74,11 @@ test('modo Atlas: toda camada tem cor, e artérias × veias são bem diferentes'
   expect(ATLAS_COLORS.arteries >> 16).toBeGreaterThan(180); // vermelho
   expect(ATLAS_COLORS.veins & 255).toBeGreaterThan(180); // azul
 });
+
+test.each(Object.keys(THEMES) as ThemeId[])('tema %s: o modo Holográfico tem cores próprias e legíveis', (id) => {
+  const { holo, background } = THEMES[id];
+  expect(contrastRatio(holo.base, holo.rim)).toBeGreaterThanOrEqual(3); // borda destaca do miolo
+  // o corpo não some no fundo nem vira uma mancha escura sobre fundo claro
+  const sameSide = relativeLuminance(holo.base) > 0.3 === relativeLuminance(background.top) > 0.3;
+  expect(sameSide).toBe(true);
+});

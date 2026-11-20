@@ -93,6 +93,8 @@ export interface AtlasTestHook {
   setShadows(on: boolean): void;
   setVariation(on: boolean): void;
   setAO(on: boolean): void;
+  /** Força o recálculo da sombra (os testes conferem que isso não muda a imagem). */
+  refreshShadows(): void;
   mode: ViewMode;
   setMode(mode: ViewMode): void;
   /** Enquadra um ponto: alvo (m), distância (m) e ângulo horizontal (graus; 0 = frente). */
@@ -148,6 +150,13 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
   const dim = uniform(0);
   const materials = new MaterialFactory({ stateTexture, dim, theme: U });
   const store = new BatchStore(scene, materials, registry, (batch) => env.setShadowFlags(batch));
+  /** Opacidade de camada: muda o material e quem projeta/recebe sombra. */
+  const setLayerOpacity = (layer: Layer, opacity: number) => {
+    materials.setLayerOpacity(layer, opacity);
+    for (const batch of store.all) env.setShadowFlags(batch);
+    env.invalidateShadows();
+  };
+
 
   const gltfLoader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const fetchChunk = async (file: string): Promise<THREE.Mesh[]> => {
@@ -283,7 +292,7 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     layerOf: (id) => registry.byId(id)?.layer ?? null,
     displayOf: (id) => registry.byId(id)?.display ?? '',
     scaleOf: (id) => store.currentMatrix(registry.gidOf(id))[0]! / store.baseMatrix(registry.gidOf(id))[0]!,
-    setLayerOpacity: (layer, opacity) => materials.setLayerOpacity(layer, opacity),
+    setLayerOpacity,
     setLayer: (layer: Layer, on: boolean) => layers.set(layer, on),
   } as AtlasTestHook;
   window.__atlas = hook;
@@ -365,6 +374,7 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
   };
   Object.defineProperty(hook, 'mode', { get: () => viewMode });
   hook.setMode = setMode;
+  hook.refreshShadows = () => env.invalidateShadows();
   hook.setAO = (on) => {
     post.aoStrength.value = on ? 1 : 0;
   };
@@ -404,7 +414,7 @@ export async function createEngine(canvas: HTMLCanvasElement, opts: { forceWebGL
     setLayer: (layer, on) => layers.set(layer, on),
     layerProgress: (layer) => loader.progress(layer),
     onProgress: (cb) => loader.onProgress(cb),
-    setLayerOpacity: (layer, opacity) => materials.setLayerOpacity(layer, opacity),
+    setLayerOpacity,
     highlight: (ids) => highlight.setTarget(ids.flatMap((id) => registry.meshGidsOf(id))),
     stats,
     get theme() {

@@ -304,3 +304,44 @@ test('modo Holográfico: as peças são escuras por dentro e luminosas na borda'
   const right = (await pixelStats(page, { x: patella.xs.at(-1)! - 3, y: cy - 3, width: 4, height: 6 })).luma;
   expect(Math.max(left, right) - inner).toBeGreaterThan(15);
 });
+
+test('a sombra sob demanda acompanha as mudanças (forçar o recálculo não altera a imagem)', async ({ page }) => {
+  await open(page);
+  const body = { x: 560, y: 80, width: 480, height: 760 };
+  const stable = async (what: string) => {
+    await page.waitForTimeout(500);
+    const before = await pixelStats(page, body);
+    await atlas(page, 'a.refreshShadows()');
+    await page.waitForTimeout(300);
+    expect(colorDelta(await pixelStats(page, body), before), what).toBeLessThan(0.6);
+  };
+  await atlas(page, `a.setLayer('muscles', true)`);
+  await atlas(page, 'a.whenIdle()');
+  await stable('após ligar músculos');
+  await atlas(page, `a.setLayer('muscles', false)`);
+  await stable('após desligar músculos');
+  await atlas(page, `a.setMode('atlas')`);
+  await stable('após trocar de modo');
+  await atlas(page, `a.setMode('realista')`);
+  await atlas(page, `a.setTheme('escuro')`);
+  await stable('após trocar de tema');
+  await atlas(page, `a.setLayerOpacity('skin', 1)`);
+  await stable('após deixar a pele opaca');
+  await atlas(page, `a.setLayerOpacity('skin', 0.2)`);
+  await hoverOn(page, 'patella-l');
+  await page.mouse.move(100, 40);
+  await stable('após o fim do destaque');
+});
+
+test('trocar de modo com o mouse sobre uma peça mantém o destaque', async ({ page }) => {
+  const logs = watchConsole(page);
+  await open(page);
+  await hoverOn(page, 'patella-l');
+  for (const mode of ['atlas', 'holografico', 'realista']) {
+    await atlas(page, `a.setMode('${mode}')`);
+    await page.waitForTimeout(500);
+    expect(await atlas(page, 'a.hovered'), mode).toBe('patella-l');
+    expect(await atlas<number>(page, `a.scaleOf('patella-l')`), mode).toBeGreaterThan(1.04);
+  }
+  expect(logs).toEqual([]);
+});

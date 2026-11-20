@@ -22,6 +22,9 @@ export function createThemeUniforms() {
     floorRing: uniform(new THREE.Color()),
     floorGlow: uniform(0),
     accent: uniform(new THREE.Color()),
+    holoBase: uniform(new THREE.Color()),
+    holoRim: uniform(new THREE.Color()),
+    holoGlow: uniform(0),
     /** 1 = variação de tom por peça ligada (0 só para comparação em teste). */
     variationK: uniform(1),
   };
@@ -43,4 +46,7 @@ export function applyThemeUniforms(U: ThemeUniforms, t: Theme): void {
   U.floorRing.value.setHex(t.floor.ring);
   U.floorGlow.value = t.floor.glow;
   U.accent.value.setHex(t.ui.accent);
+  U.holoBase.value.setHex(t.holo.base);
+  U.holoRim.value.setHex(t.holo.rim);
+  U.holoGlow.value = t.holo.glow;
 }

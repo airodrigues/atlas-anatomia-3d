@@ -29,6 +29,8 @@ export interface Theme {
   };
   /** Pele de vidro: opacidade de frente e na borda (Fresnel). */
   skin: { color: number; opacityFacing: number; opacityEdge: number };
+  /** Modo Holográfico: cor do miolo, cor da borda e quanto a borda emite luz. */
+  holo: { base: number; rim: number; glow: number };
   ui: { text: number; textDim: number; panel: number; panelBorder: number; accent: number; footerBand: number };
 }
 
@@ -58,6 +60,7 @@ export const THEMES: Record<ThemeId, Theme> = {
       rim: { color: 0xbfe6ff, intensity: 0.9, position: [-2, 1.8, -2] },
     },
     skin: { color: 0xd9a383, opacityFacing: 0.1, opacityEdge: 0.6 },
+    holo: { base: 0xe3edf4, rim: 0x00608f, glow: 0 },
     ui: { text: 0x10202c, textDim: 0x3c4c58, panel: 0xf2f6f9, panelBorder: 0x7fa3ba, accent: 0x00608f, footerBand: 0xe9eef2 },
   },
   escuro: {
@@ -85,6 +88,7 @@ export const THEMES: Record<ThemeId, Theme> = {
       rim: { color: 0x3de8ff, intensity: 1.4, position: [-2, 1.5, -2] },
     },
     skin: { color: 0x9fd8e8, opacityFacing: 0.06, opacityEdge: 0.5 },
+    holo: { base: 0x021018, rim: 0x3de8ff, glow: 0.9 },
     ui: { text: 0xd8eef5, textDim: 0x8fa9b5, panel: 0x08121c, panelBorder: 0x1f5f6e, accent: 0x3de8ff, footerBand: 0x05090f },
   },
 };

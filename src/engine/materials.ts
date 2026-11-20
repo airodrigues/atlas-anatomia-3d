@@ -183,11 +183,13 @@ export class MaterialFactory {
       mat.colorNode = flat.mul(0.55).mul(dimmed);
       mat.emissiveNode = flat.mul(0.45).mul(dimmed).add(glow);
     } else if (mode === 'holografico') {
-      // peça escura com a borda luminosa na cor de destaque do tema (opaco: os ids continuam exatos)
-      const rimLight = U.accent.mul(edge.pow(2.6));
-      mat.colorNode = U.accent.mul(0.03).mul(dimmed);
-      mat.emissiveNode = rimLight.mul(0.9).mul(dimmed).add(glow);
-      bloomSource = glow.add(rimLight.mul(0.1).mul(dimmed));
+      // miolo liso com a borda marcada nas cores do tema (opaco: os ids continuam exatos);
+      // no tema escuro a borda também emite luz e vai para o bloom
+      const rimMask = edge.pow(2.6);
+      const rimLight = U.holoRim.mul(rimMask).mul(U.holoGlow).mul(dimmed);
+      mat.colorNode = mix(U.holoBase, U.holoRim, rimMask.mul(0.9)).mul(dimmed);
+      mat.emissiveNode = rimLight.add(glow);
+      bloomSource = glow.add(rimLight.mul(0.11));
     } else {
       // realista: preset com leve variação por peça (ou o vidro do tema, na pele)
       const tint = float(1).add(hash(gid).sub(0.5).mul(PU.variation).mul(U.variationK));
