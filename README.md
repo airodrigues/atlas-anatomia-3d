@@ -1,4 +1,4 @@
-# Atlas Anatomia 3D
+# ![Atlas Anatomia 3D](./.github/capa.jpg)
 
 Um atlas para explorar o corpo humano no navegador. Alterne as camadas do modelo para observar, por exemplo, como os vasos passam entre os músculos. Os nomes e os textos em português ficam separados das malhas 3D.
 
